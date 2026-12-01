@@ -11,11 +11,9 @@ If you want to get started right away, feel free to skip this introduction and h
 
 !! 1. TiddlyFlashcards
 
-> ''Write your understanding into tiddlers.''
-> ''Create flashcards worth remembering.''
-> ''Use Anki to review.''
+> Creating flashcards in Tiddlywiki while staying in flow, tehn sync them to anki.
 
-TiddlyFlashcards is more than just a plugin. It's a workflow that connects TiddlyWiki with Anki, making it easier to turn understanding into long-term memory.
+TiddlyFlashcards is not about implementing spaced repetition inside TiddlyWiki. It is about a genuinely smooth workflow: you make flashcards in TiddlyWiki, and they sync one way into Anki.
 
 Rather than replacing either tool, TiddlyFlashcards combines their strengths in a single learning workflow.
 

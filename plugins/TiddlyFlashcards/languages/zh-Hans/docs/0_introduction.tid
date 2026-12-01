@@ -1,0 +1,98 @@
+title: $:/languages/zh-Hans/plugins/uzvg/TiddlyFlashcards/Docs/Introduction
+caption: 0. 介绍
+tags: $:/tags/TFDoc
+order: 0
+
+\import $:/plugins/uzvg/TiddlyFlashcards/ui/readme-nav
+
+<<page-navigator>>
+
+这一章讲 TiddlyFlashcards 的设计理念和工作流程。想直接上手，可以跳到 ➡ <<readme-link index:"1">>。
+
+!! 1. 介绍：
+
+> 在 TiddlyWiki 里保持心流做卡片，再同步到 Anki 复习。
+
+TiddlyFlashcards 不打算在 TiddlyWiki 里做间隔重复。它只做一件事：让你在写笔记的地方顺手把卡片做出来，单向同步给 Anki；复习仍然留在 Anki。
+
+|tc-max-width|k
+| !组件 | !功能 |
+|TiddlyWiki |笔记的保存、组织与链接 |
+|TiddlyFlashcards |在笔记下方制作和管理卡片，并单向同步到 Anki |
+|Anki |间隔重复与复习 |
+
+!! 2. 快速预览：
+
+<details>
+  <summary><strong>1. TiddlyWiki 端界面预览</strong></summary>
+  <<readme-img img:"$:/plugins/uzvg/TiddlyFlashcards/images/TiddlyFlashcardsOnTWSide.png" caption:"TiddlyWiki 中的卡片编辑器">>
+</details>
+
+<details>
+  <summary><strong>2. Anki 端界面预览</strong></summary>
+  <<readme-img img:"$:/plugins/uzvg/TiddlyFlashcards/images/TiddlyFlashcardsOnAnkiSide.png" caption:"在 Anki 中复习">>
+</details>
+
+!! 3. 为什么要把笔记组织和制卡分开？
+
+因为这是两种不同的认知活动：
+
+> 笔记决定你想保存什么，卡片决定你想内化什么。
+
+制卡有一条重要原则：先理解，后制卡。自己还没弄懂的东西，不该做成卡片——对它的理解和上下文，应该先留在笔记里。
+
+把两件事混在一起，常见的做法都不太理想：
+
+; 1. 边写边制卡：
+: 写作时既要组织内容、又要组织结构，还要自问自答地出题，认知负担陡增，写作思路和心流也随之中断。
+; 2. 写完再回头插入卡片：
+: 卡片散落在正文中，不好集中复习，也不好管理——卡片的状态、修改和删除都得进编辑界面手动处理。
+
+!! 4. 关于 AI 制卡：
+
+> 制卡的目的不是快速产出大量带标准答案的卡片，而是把一部分外部信息内化成自己的。
+
+我并不排斥使用 AI，我的技术笔记大多是它帮忙整理的。但制卡这件事，我坚持自己动手，原因有两个：
+
+; 1. 提问和回答本身就是学习。
+: 只有我自己知道盲点在哪，所以“提问”这一步没人能替；组织答案的过程，既检验我是否真的理解了，也帮我在已有的知识网络里找到记忆锚点。把笔记直接交给 AI 自动制卡，就像一盘做好的菜先让机器人嚼过再端到你面前——尝到的都是别人的味道。
+
+; 2. AI 生成的卡片不珍惜。
+: 批量生产的东西，不值得主动复习，删掉也不心疼——easy come, easy go。只有自己写的卡片，才会一遍遍回头看。
+
+!! 5. TiddlyFlashcards 的工作流程：
+
+我的原则是先理解，后记忆：学习是把新信息接到已有的知识上，让外部输入真正变成你能用的东西。所以我把“理解”和“记忆”分成两件事，再用下面这套流程把它们连起来。
+
+!!! 1. 在 TiddlyWiki 里记录和理解
+
+先按平时的习惯写笔记：探索想法、收集资料、把相关的知识点连起来。这一步只管理解，不用想着制卡，也不必担心打断心流。
+
+笔记可以手写，也可以交给 AI——我的很多技术笔记就是 AI 整理的：一句 prompt，它就能把一次讨论变成一篇完整的笔记。
+
+!!! 2. 用 TiddlyFlashcards 制卡
+
+笔记写好之后，往下滚到当前条目里的卡片编辑器：
+
+* 找出值得记住的部分，把它们变成一问一答；
+* 一个条目可以放多张卡片，每张卡片可以用不同的 Anki 笔记类型；
+* 卡片可以单独预览、编辑、删除，也可以单独暂停和恢复；
+* 每张卡片都还挂在原来的条目上，随时能回去查看完整上下文。
+
+!!! 3. 同步到 Anki
+
+同步是单向的：卡片数据只从 TiddlyWiki 流向 Anki。TiddlyWiki 始终是制作和管理卡片的主场，插件只负责把卡片送过去，不往回取。
+
+所以想改卡片，请回到 TiddlyWiki 里改。由 TiddlyFlashcards 管理的卡片，你在 Anki 端做的任何修改——改字段、换牌组、删除——都不会回传，下一次同步时会被 TiddlyWiki 的数据重新覆盖。
+
+!!! 4. 在 Anki 里复习
+
+间隔重复和复习排期交给 Anki。你只需要专注回忆，让那些你决定要记住的东西，慢慢变牢。
+
+!! 延伸阅读
+
+如果你对这套工作流程背后的理念感兴趣，推荐阅读：
+
+* [[20 Rules of Knowledge Formulation — SuperMemo Guru|https://supermemo.guru/wiki/20_rules_of_knowledge_formulation]] —— Piotr Wozniak 著，讲的是如何组织知识，才能形成有效的长期记忆。
+
+<<page-navigator>>

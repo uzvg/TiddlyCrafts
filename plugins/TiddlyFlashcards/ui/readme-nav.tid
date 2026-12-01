@@ -2,7 +2,7 @@ title: $:/plugins/uzvg/TiddlyFlashcards/ui/readme-nav
 code-body: yes
 
 \procedure explicitStateTiddler() $:/state/TiddlyFlashcards/Readme-index
-\function get-current-language() [{$:/language}match[/$:/languages/zh-Hans]else[$:/languages/en-GB]]
+\function get-current-language() [{$:/language}match[$:/languages/zh-Hans]else[$:/languages/en-GB]]
 \function get-next-tab() [all[shadows]tag[$:/tags/TFDoc]prefix<get-current-language>!is[draft]nsort[order]after<currentTab>]
 \function get-previous-tab() [all[shadows]tag[$:/tags/TFDoc]prefix<get-current-language>!is[draft]nsort[order]before<currentTab>]
 

@@ -2,19 +2,18 @@ title: $:/plugins/uzvg/TiddlyFlashcards/transformers/to_tw/cloze
 code-body: yes
 tags: $:/tags/TFTransformer ToTw
 
-\procedure cloze(id,text)
+\procedure clz(text, id:"c1",)
 <span class="tf-cloze" data-cloze-id=`$(id)$`>
     <$transclude $variable="text" $mode="inline"/>
 <span>
 \end
 
-\procedure clz(text,id:c1) <<cloze id=<<id>> text=<<text>>>>
-\procedure c1(text) <<cloze id="c1" text=<<text>>>>
-\procedure c2(text) <<cloze id="c2" text=<<text>>>>
-\procedure c3(text) <<cloze id="c3" text=<<text>>>>
-\procedure c4(text) <<cloze id="c4" text=<<text>>>>
-\procedure c5(text) <<cloze id="c5" text=<<text>>>>
-\procedure c6(text) <<cloze id="c6" text=<<text>>>>
-\procedure c7(text) <<cloze id="c7" text=<<text>>>>
-\procedure c8(text) <<cloze id="c8" text=<<text>>>>
-\procedure c9(text) <<cloze id="c9" text=<<text>>>>
+\procedure c1(text) <<clz id="c1" text=<<text>>>>
+\procedure c2(text) <<clz id="c2" text=<<text>>>>
+\procedure c3(text) <<clz id="c3" text=<<text>>>>
+\procedure c4(text) <<clz id="c4" text=<<text>>>>
+\procedure c5(text) <<clz id="c5" text=<<text>>>>
+\procedure c6(text) <<clz id="c6" text=<<text>>>>
+\procedure c7(text) <<clz id="c7" text=<<text>>>>
+\procedure c8(text) <<clz id="c8" text=<<text>>>>
+\procedure c9(text) <<clz id="c9" text=<<text>>>>

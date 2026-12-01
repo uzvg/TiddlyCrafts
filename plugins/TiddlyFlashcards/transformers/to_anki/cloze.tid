@@ -2,7 +2,7 @@ title: $:/plugins/uzvg/TiddlyFlashcards/transformers/to_anki/cloze
 code-body: yes
 tags: $:/tags/TFTransformer ToAnki
 
-\procedure clz(id,text)
+\procedure clz(text, id:"c1")
 \whitespace trim
 \rules except transcludeinline transcludeblock
 <$wikify name="wikifiedText" text=<<text>> output="html" mode="inline">

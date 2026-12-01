@@ -1,0 +1,51 @@
+title: $:/languages/zh-Hans/plugins/uzvg/TiddlyFlashcards/Docs/SyncingCards
+caption: 4. 同步卡片
+tags: $:/tags/TFDoc
+order: 4
+
+\import $:/plugins/uzvg/TiddlyFlashcards/ui/readme-nav
+
+<<page-navigator>>
+
+卡片准备好之后，就可以把它们导入 Anki 了。
+
+!! 1. 执行同步
+
+# 打开 Anki。
+# 打开 <kbd>工具</kbd> ➡ <kbd>TiddlyFlashcards Sync</kbd>。
+
+<<readme-img img:"$:/plugins/uzvg/TiddlyFlashcards/images/TiddlyFlashcardsSync.png" caption:"TiddlyFlashcards Sync">>
+
+或者按 <kbd>alt+s</kbd>快捷键，即可看到同步报告。
+
+!! 2. 同步做了什么
+
+同步会为新卡片在 Anki 中创建笔记，更新已有笔记的内容，并应用其挂起状态。
+
+牌组和标签不在 Anki 中设置：它们来自卡片所属的条目。要修改它们，请修改对应的条目，然后再次同步。
+
+复习安排保留在 Anki 一侧。已复习过的卡片在原地更新内容后，仍会保留原有的复习历史。
+
+!! 3. 同步是单向的
+
+TiddlyFlashcards 只从 TiddlyWiki 同步到 Anki，不会反向同步。
+
+TiddlyWiki 始终是编写和管理卡片的地方。编辑、删除、挂起或取消挂起等所有改动，都请通过 TiddlyFlashcards 在 TiddlyWiki 中完成。Anki 只负责它最擅长的事：间隔重复与复习。
+
+!! 4. 在 Anki 中做的修改
+
+你对 Anki 中受管理的卡片所做的任何改动，都会在下次同步时被覆盖，包括但不限于：
+
+* 添加与 TiddlyFlashcards 所用笔记类型相同的卡片。
+* 编辑 TiddlyFlashcards 管理的卡片。
+* 删除受管理的卡片。下次同步时它会恢复，但原有的复习安排信息会丢失。
+
+在 Anki 中修改的牌组和标签也会被重置，因为二者都来自卡片所属的条目。
+
+!! 5. 检查清单
+
+* 同步前先在 TiddlyWiki 中保存卡片（<kbd>alt+n</kbd>）。未保存的草稿不会被同步。
+* 之后的修改都在 TiddlyWiki 中进行，而不是在 Anki 中。
+* 若要纠正 Anki 中被改动过的内容，请在 TiddlyWiki 中做纠正，然后再次同步。
+
+<<page-navigator>>

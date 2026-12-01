@@ -1,0 +1,33 @@
+title: $:/languages/zh-Hans/plugins/uzvg/TiddlyFlashcards/Docs/TroubleShootings
+caption: 5. 疑难排查
+tags: $:/tags/TFDoc
+order: 5
+
+\import $:/plugins/uzvg/TiddlyFlashcards/ui/readme-nav
+
+<<page-navigator>>
+
+!! 1. TiddlyWiki export failed:
+
+报错内容：
+
+```
+Failed to export wiki 'WikiSpace'. Sync was cancelled.
+```
+
+出现此错误，说明从 TiddlyWiki 导出的 JSON 卡片数据存在格式问题。绝大多数情况下不会出错，这类问题通常源于插件更新后名称不匹配。
+
+请先确认已安装最新版的 TiddlyFlashcards 插件（Anki 端和 TiddlyWiki 端）。
+
+若问题仍然存在，可用以下命令排查导出的卡片格式具体哪里出了问题：
+
+```
+# 进入你的 TiddlyWiki 工作空间
+cd <WikiFolder>
+
+tiddlywiki --render "$:/plugins/uzvg/TiddlyFlashcards/templates/anki-export" flashcards.json "text/plain"
+```
+
+执行后即可查看导出的 JSON 文件，定位具体问题所在。
+
+<<page-navigator>>

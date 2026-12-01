@@ -1,0 +1,52 @@
+title: $:/languages/zh-Hans/plugins/uzvg/TiddlyFlashcards/Docs/Installation
+caption: 1. 安装
+tags: $:/tags/TFDoc
+order: 1
+
+\import $:/plugins/uzvg/TiddlyFlashcards/ui/readme-nav
+
+<<page-navigator>>
+
+<!-- TODO：导出格式错误问题 troubleshooting（之后处理） -->
+
+TiddlyFlashcards 由两部分组成，tiddlywiki 端跟 Anki端。
+
+!! 1. 准备工作：
+
+请确保你已安装好对应版本的 tiddlywiki 跟 Anki：
+
+* 最新版的[[TiddlyWiki|https://tiddlywiki.com/]] v5.4.1
+* 桌面版 [[Anki|https://apps.ankiweb.net/]]——AnkiDroid 和 AnkiMobile 不支持附加组件
+* tiddlywiki Relink插件：[[$:/plugins/flibbles/relink|https://flibbles.github.io/tw5-relink/#%24%3A%2Fplugins%2Fflibbles%2Frelink]] 和 [[$:/plugins/flibbles/relink-fieldnames|https://flibbles.github.io/tw5-relink/#%24%3A%2Fplugins%2Fflibbles%2Frelink-fieldnames]]
+
+!! 2. 安装 TiddlyWiki 端插件：
+
+安装方式和 ''TiddlyCrafts'' 的其他插件一样，见 [[TiddlyCrafts 首页|https://plugins.uzvg.site]] 的「安装」一节：插件库、拖放、Node.js 三种方式任选。
+
+装好后打开''控制面板'' ➡ ''插件''，确认 ''TiddlyFlashcards'' 已列出，标记为 ''EXPERIMENTAL''（实验性）。
+
+!! 3. 配置 relink 插件：
+
+TiddlyFlashcards 的卡片数据被集中保存在 `$:/Storage/TiddlyFlashcards/` 文件夹下。原 tiddler 被重命名时，为了维持卡片与 `source` 字段记录的源条目（sourceTiddler）之间的映射关系，需要引入 relink：打开它的设置界面，把 `source` 加进「值为标题的字段名」。
+
+```
+source: title
+```
+
+<<readme-img img:"$:/plugins/uzvg/TiddlyFlashcards/images/RelinkConfigurations.png" caption:"把 source 设为值为标题的字段"/>>
+
+!! 4. 安装 Anki 端插件：
+
+# [[安装 Anki|https://apps.ankiweb.net/]] 并启动。
+# 打开''工具'' ➡ ''附加组件'' ➡ ''获取附加组件…''。
+# 粘贴代码 `1985067022`，点击''确定''。
+# 等待附加组件下载完成，然后关闭附加组件窗口。
+# 重启 Anki。
+
+<<readme-img img:"$:/plugins/uzvg/TiddlyFlashcards/images/AnkiInstallAdd-on.png" caption:"安装 Anki 端 TiddlyFlashcards 附加组件"/>>
+
+再打开一次''工具'' ➡ ''附加组件''，确认列表中已出现该附加组件。
+
+重启后，打开附加组件的配置，指向你的 TiddlyWiki 安装位置和 wiki。具体设置见第 2 章。
+
+<<page-navigator>>

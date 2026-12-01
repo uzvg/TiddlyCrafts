@@ -1,0 +1,128 @@
+title: $:/languages/zh-Hans/plugins/uzvg/TiddlyFlashcards/Docs/Settings
+caption: 2. 设置
+tags: $:/tags/TFDoc
+order: 2
+
+\import $:/plugins/uzvg/TiddlyFlashcards/ui/readme-nav
+
+<<page-navigator>>
+
+TiddlyFlashcards 的配置分两处：
+
+# TiddlyWiki 里的插件
+# 和 Anki 里的附加组件。
+
+请先配置 TiddlyWiki 端，因为需要先告诉附加组件你的 TiddlyWiki 装在哪里、wiki 放在哪里。
+
+!! 1. TiddlyWiki 端设置：
+
+打开配置界面： <kbd>$:/ControlPanel</kbd> ➡ <kbd>Settings</kbd> ➡ <kbd>TiddlyFlashcards</kbd>
+
+!!! 1. 显示筛选器（Display Filter）
+
+该配置决定哪些条目的底部会出现 TiddlyFlashcards 的卡片创建与预览界面。
+
+比如：只让打了 `PermanentNotes` 或 `LiteratureNotes` 标签的条目显示面板：
+
+```
+[tag[PermanentNotes]]
+[tag[LiteratureNotes]]
+```
+
+卡片编辑器和卡片预览就会出现在这些条目下方。
+
+> 💡 如果某个条目匹配了 `Display Filter`，但你仍不想在它的底部显示 TiddlyFlashcards 界面，可以将它的 `tf-hide` 字段设为 `1`。这样即使该条目匹配筛选器，界面也不会显示。
+
+!!! 2. DeckMapping 规则
+
+该筛选器规则决定导出的卡片进入哪个 Anki 牌组。
+
+下文将每张卡片所属的条目称作 `sourceTiddler`。TiddlyFlashcards 本质上是用下面的筛选器生成牌组名的：
+
+```
+[<sourceTiddler>]
+:cascade[[$:/config/TiddlyFlashcards/DeckMappingRules]get[text]]
++[!is[blank]else[TFDefault]]
+```
+
+可以看到，这里用到的是 `cascade` 筛选器前缀。
+
+具体来说，卡片从 TiddlyWiki 导入 Anki 时只能保存到一个牌组。此时 DeckMappingRules 会从上到下依次匹配 `sourceTiddler`，取第一个非空结果作为目标牌组；若没有任何规则匹配，卡片会落入 `TFDefault` 牌组。
+
+; 举例：
+: 将所有标签为 `CSS` 的条目的卡片都放到 `CSS` 牌组中：
+
+```
+[tag[CSS]then[CSS]]
+```
+
+同时，这些 `CSS` 条目中还有一部分打上了 `flexbox` 标签，你想把它们从 `CSS` 牌组中单独分出、放进新的 `flexbox` 牌组，就可以这样写 DeckMappingRules：
+
+```
+[tag[flexbox]then[flexbox]]
+[tag[CSS]then[CSS]]
+```
+
+由于 `flexbox` 规则比 `CSS` 规则先匹配到结果，最终卡片会被放入 `flexbox` 牌组。
+
+> 👉 如果还是不理解，可以直接复制筛选器内容去问 AI，了解 TiddlyWiki `cascade` 筛选器前缀的相关内容。
+
+!!! 3. TagMapping 规则
+
+TagMappingRules 决定每张卡片从所属条目继承哪些标签。大多数人用不到这一项。
+
+具体筛选器原理是：
+
+```
+[<sourceTiddler>tags[]subfilter<TagMappingRules>]
+```
+
+`sourceTiddler` 是所属条目，`TagMappingRules` 是你在设置页填入的筛选器。留空则标签原样传递。
+
+例如，去掉那些只对笔记本身有意义、对卡片没有意义的标签：
+
+```
+[remove[Books]]
+```
+
+或者一次去掉多个：
+
+```
+[remove[LiteratureNotes PermanentNotes]]
+```
+
+这样，这些条目的卡片发送到 Anki 时就不会带上这些标签。
+
+!!! 4. CardListSize
+
+卡片列表每页显示多少张预览卡片，默认 `6` 张，可按需调整。
+
+> 💡 如果想单独调整某个条目的卡片显示数量，可以设置它的 `tf-list-size` 字段，该值会覆盖默认值。
+
+!! 2. Anki 端设置：
+
+装好 Anki 附加组件后打开它的配置：<kbd>工具</kbd> ➡  <kbd>附加组件</kbd> ➡ <kbd>TiddlyFlashcards</kbd> ➡ <kbd>配置</kbd>。
+
+<<readme-img img:"$:/plugins/uzvg/TiddlyFlashcards/images/TiddlyFlashcardsAnkiSettings.png" caption:"TiddlyFlashcards 的 Anki 设置">>
+
+!!! 1. TiddlyWiki Binary
+
+你的 TiddlyWiki 可执行文件的绝对路径。类 Unix 系统上可用 `which tiddlywiki` 查看。填好后点 ''test'' 确认路径可用。
+
+!!! 2. TiddlyWiki 插件路径
+
+你的 `$TIDDLYWIKI_PLUGIN_PATH` 环境变量的值。有些 Node.js 用户会把所有 TiddlyWiki 插件放在同一个文件夹里，这个选项是为兼容以 Node.js 方式安装插件的用户准备的；如果你不使用 `Node.js plugin folder` 方式管理插件，可以直接忽略。
+
+参见 [[Node.js 上的环境变量|https://tiddlywiki.com/#Environment%20Variables%20on%20Node.js]]。
+
+!!! 3. 添加一个 TiddlyWiki
+
+TiddlyFlashcards 支持两种工作区：`folder` 和 `html`，请按实际部署添加对应的一种。
+
+> 💡 ''API URL'' 是你的 TiddlyWiki 本地服务监听的本地端口。它预留给未来直接跳转到指定条目的接口，目前尚未实现，留空即可。
+
+!!! 4. 保存
+
+点击 ''save''，Anki 端就配置好了。接下来，开始制作你的第一张卡片吧。
+
+<<page-navigator>>

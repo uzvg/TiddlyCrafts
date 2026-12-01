@@ -1,0 +1,8 @@
+title: $:/languages/zh-Hans/plugins/uzvg/TiddlyFlashcards/Docs/Credits
+caption: 7. 致谢
+tags: $:/tags/TFDoc
+order: 7
+
+!! Credits：
+
+本插件的开发，受到tiddlywiki 插件➡ [[sobjornstad/TiddlyRemember|https://github.com/sobjornstad/TiddlyRemember]]启发。

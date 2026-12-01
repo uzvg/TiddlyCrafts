@@ -1,0 +1,92 @@
+title: $:/languages/zh-Hans/plugins/uzvg/TiddlyFlashcards/Docs/CreatingCards
+caption: 3. 制作卡片
+tags: $:/tags/TFDoc
+order: 3
+
+\import $:/plugins/uzvg/TiddlyFlashcards/ui/readme-nav
+
+<<page-navigator>>
+
+!! 1. 键盘快捷键：
+
+TiddlyFlashcards 的卡片创建界面没有提供任何创建按钮，只有以下这些便捷的快捷键；稍加练习，你就能获得非常流畅的制卡体验：
+
+| !操作 | !快捷键 |
+|切换到下一个（右侧）标签页 |<kbd>alt+l</kbd> |
+|切换到上一个（左侧）标签页 |<kbd>alt+h</kbd> |
+|聚焦到下一个（下方）字段 |<kbd>alt+j</kbd> |
+|聚焦到上一个（上方）字段 |<kbd>alt+k</kbd> |
+|保存卡片 |<kbd>alt+n</kbd> |
+|丢弃草稿 |<kbd>alt+u</kbd> |
+
+此外，以上快捷键都可以在 <kbd>~$:/Control Panel</kbd> ➡ <kbd>Keyboard Shortcuts</kbd> 中重新绑定。
+
+!! 2. 制作卡片：
+
+每种笔记类型都对应 Anki 的一种内置类型，所以几乎不需要额外学习：
+
+| !TiddlyFlashcards 笔记类型 | !Anki 笔记类型 | !字段 | !说明 |
+|TFBasic |Basic |Front, Back |普通的问答卡片。 |
+|TFCloze |Cloze |Text（必填）, Back Extra |答案以挖空标记的形式藏在文本中，因此一条笔记可以生成多张卡片。详见下文。 |
+|TFType |type in the answer |Front, Back |在 Anki 中复习时需要输入答案，系统会将其与 `Back` 字段比对。 |
+|TFPair |Basic (and reversed card) |Front, Back |生成两张卡片：Front → Back 和 Back → Front。 |
+|TFOptionalPair |Basic (optional reversed card) |Front, Back, Add Reverse |只有当 `Add Reverse` 非空（例如填入 `yes`）时，才会生成反向卡片。 |
+
+选一个标签页，填好字段，然后按 <kbd>alt+n</kbd>。除 `TFCloze` 的 `Back Extra` 和 `TFOptionalPair` 的 `Add Reverse` 外，其余字段都必填。
+
+!! 3. 制作挖空（Cloze）卡片：
+
+挖空笔记的 `Text` 必填，`Back Extra` 可选。`Back Extra` 会显示在答案面，适合用来写解释或标注来源。
+
+`Text` 中至少要有一个有效的挖空标记。最简写法是 `<<clz answer>>`：
+
+```
+The capital of China is <<clz Beijing>>.
+```
+
+它导出到 Anki 后的形式是：
+
+```
+The capital of China is {{c1::Beijing}}.
+```
+
+`<<clz>>` 固定使用 `c1`。若要指定编号，可以使用 `<<c1>>` 到 `<<c9>>`：
+
+```
+The capital of <<c1 China>> is <<c2 Beijing>>.
+```
+
+编号超过 `c9`（即 `c10` 及以上）时，需要通过 `clz` 的 `id` 参数传入自定义标号，如下：
+
+```
+The capital of <<c9 "China">> is <<clz "Beijing" id:"c10">>.
+```
+
+每个编号都会在 Anki 中单独生成一张卡片，而共用一个编号的标记会在同一张卡片上一起揭示。按上面的例子，Anki 会得到两张卡片：一张问国家，一张问首都。
+
+答案中若含空格，请用引号括起来：
+
+```
+<<clz "New York">>
+<<c2 "New York">>
+```
+
+在卡片预览中，挖空答案默认是模糊的，把鼠标悬停在卡片上才会显示。
+
+!! 4. LaTeX：
+
+在 TiddlyWiki 中要正确显示 `LaTeX` 公式，需要先安装官方的 [[KaTeX 插件|https://tiddlywiki.com/#KaTeX%20Plugin]]。预览界面会用它渲染公式，而 Anki 端用 MathJax 渲染导出的公式，因此 Anki 端无需安装插件。
+
+在任何字段中都可以使用 `<<ltx>>`。默认会插入块级公式，比如：
+
+```
+<<ltx "\sum_{n=0}^{\infty} \frac{f^{(n)}(a)}{n!}(x-a)^n">>
+```
+
+把第二个参数设为 `"inline"`，即可插入句子中的行内公式：
+
+```
+The mass-energy equivalence is <<ltx "E = mc^2" "inline">>.
+```
+
+<<page-navigator>>

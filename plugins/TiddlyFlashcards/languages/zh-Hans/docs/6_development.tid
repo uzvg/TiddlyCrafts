@@ -1,0 +1,74 @@
+title: $:/languages/zh-Hans/plugins/uzvg/TiddlyFlashcards/Docs/Developments
+caption: 6. 开发
+tags: $:/tags/TFDoc
+order: 6
+
+\import $:/plugins/uzvg/TiddlyFlashcards/ui/readme-nav
+
+<<page-navigator>>
+
+!! 1. 项目状态：
+
+TiddlyFlashcards 仍处于测试阶段。插件在 ''控制面板'' ➡ ''插件'' 中标记为 ''EXPERIMENTAL''（实验性），部分功能仍在开发和测试中。
+
+功能可能尚不完善。数据格式、字段名和设置都可能随版本变化。请注意备份你的 tiddlywiki工作空间——卡片保存在普通条目中，只要备份 wiki，就能恢复全部卡片。
+
+!! 2. 路线图：
+
+以下功能已列入计划或仍在探索中，大致按重要性而非交付顺序排列。
+
+| !功能 | !状态 | !备注 |
+|将图片插入卡片并同步到 Anki |计划中 |需要保证图片能完整传入 Anki。 |
+|图片遮挡卡片 |计划中 |依赖图片功能的支持。 |
+|从 Anki 卡片跳转回所属条目 |计划中 |`Source` 字段已经保存了条目标题。 |
+|查找并清理孤立的数据条目 |已完成 |删除或重命名笔记后残留的卡片数据，现在可以清理。 |
+|MCP 集成与 AI 辅助制卡 |探索中 |大概率属于外部集成，具体实施还要看 TiddlyWiki 核心的进展。 |
+
+以上事项均未设定时间表，基础功能优先。
+
+!! 3. 卡片存储方式：
+
+每种笔记类型都以纯 JSON 保存，每个源条目对应一个数据条目：
+
+```
+$:/Storage/TiddlyFlashcards/DataTiddlers/<identifier>
+```
+
+JSON 存放在数据条目的 `text` 字段中。每张卡片都包含笔记类型（`modelName`）、版本（`modelVersion`）、`fields` 以及挂起状态（`status`）。所属条目记录在数据条目的 `source` 字段中，因此必须让 relink 知道 `source` 保存的是标题（见 👉 <<readme-link index:"2">>）。
+
+JSON 内部的标题由 `relink-json.js` 更新，它是 Relink 的一个 `relinktext` 模块。其作用范围仅限于 `$:/config/TiddlyFlashcards/Relink/` 下配置的条目和键路径。
+
+要查看数据，可使用卡片列表标题栏中的打开窗口按钮。它会直接跳到对应的数据条目，让你准确看到将要导出的内容。
+
+由于数据是格式化的 JSON 文件，而不是隐藏在界面内部，其他工具也可以读写它。这正是下一节得以实现的原因。
+
+!! 4. 接入 AI 与 MCP：
+
+卡片数据已经是结构化的：笔记类型、命名字段，以及指回源条目的链接。MCP 服务器只需读取这些条目，就能知道有哪些卡片；再写入这些条目，就能提出新卡片的建议。
+
+这一切都无需更改存储格式或同步流程。待基础功能开发并测试完成后，只需在这稳定的基础之上构建集成即可。
+
+!! 5. 源码结构：
+
+下面介绍插件的代码组织方式，供阅读或扩展代码的人参考：
+
+| !路径 | !内容 |
+|`models/` |笔记类型：`TFBasic`、`TFCloze`、`TFType`、`TFPair`、`TFOptionalPair`。 |
+|`transformers/to_anki/` |将 TiddlyWiki 标记转换为 Anki 标记，包括挖空和 LaTeX。 |
+|`transformers/to_tw/` |反向转换，用于读回卡片。 |
+|`actions/` |状态变更：编辑器输入、草稿保存与丢弃、卡片编辑/删除/挂起、配置保存以及通知。 |
+|`ui/` |视图：卡片编辑器、创建编辑器、卡片视图、卡片列表、编辑器标签页和 readme 导航。 |
+|`ui/buttons/` |通过标签嵌入的按钮：卡片按钮和卡片列表标题栏按钮。 |
+|`templates/` |Anki 导出数据与通知消息。 |
+|`languages/zh-Hans/docs/` |你正在阅读的这份指南。 |
+
+如果想了解卡片的结构，请先看 `models/` 下的条目；如果想了解 Anki 收到的是什么，请先看 `transformers/to_anki/`。
+
+!! 6. 反馈与贡献：
+
+* TiddlyWiki 端源码位于 [[uzvg/TiddlyCrafts|https://github.com/uzvg/TiddlyCrafts]]
+* Anki 端源码位于 [[uzvg/TiddlyFlashcards|https://github.com/uzvg/TiddlyFlashcards]]
+* 欢迎在 [[uzvg/TiddlyCrafts/issues|https://github.com/uzvg/TiddlyCrafts/issues]] 反馈问题。
+* 欢迎在 [[TiddlyCrafts discussions|https://github.com/uzvg/TiddlyCrafts/discussions]] 交流讨论。
+
+<<page-navigator>>

@@ -1,5 +1,6 @@
 title: $:/plugins/uzvg/TiddlyFlashcards/ViewTemplate
 tags: $:/tags/ViewTemplate
+list-after: $:/core/ui/ViewTemplate/body
 code-body: yes
 
 \import [[$:/plugins/uzvg/TiddlyFlashcards/ui/editor-tabs]]
@@ -9,10 +10,10 @@ code-body: yes
 <$let
     configTiddler="$:/config/TiddlyFlashcards/DisplayFilter"
     displaySubfilter={{{ [<configTiddler>get[text]] }}}>
-
     <% if [<storyTiddler>!has[tf-hide]subfilter<displaySubfilter>] %>
+
         <<tf-editor-tabs>>
         <<tf-card-list-panel>>
-    <% endif %>
 
+    <% endif %>
 </$let>

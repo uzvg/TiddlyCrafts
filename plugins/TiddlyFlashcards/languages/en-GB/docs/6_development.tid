@@ -1,5 +1,5 @@
 title: $:/languages/en-GB/plugins/uzvg/TiddlyFlashcards/Docs/Developments
-caption: 6. Developments
+caption: 6. Development
 tags: $:/tags/TFDoc
 order: 6
 
@@ -7,62 +7,54 @@ order: 6
 
 <<page-navigator>>
 
-!! 1. Project Status
+!! 1. Project status:
 
-TiddlyFlashcards is still in beta. The plugin is marked ''EXPERIMENTAL'' in ''Control Panel'' ➡ ''Plugins'', and some of the workflow is still being built and tested.
+TiddlyFlashcards is still in beta. The plugin is marked ''EXPERIMENTAL'' in ''Control Panel'' ➡ ''Plugins'', and some features are still being developed and tested.
 
-Expect rough edges. Data formats, field names and settings may change between releases. Keep regular backups of your wiki — cards are stored in ordinary tiddlers, so a backup of the wiki is all you need to recover them.
+Expect rough edges. Data formats, field names and settings may change between releases. Keep backups of your TiddlyWiki workspace—cards are stored in ordinary tiddlers, so a backup of the wiki is all you need to recover all of them.
 
-!! 2. Roadmap
+!! 2. Roadmap:
 
-The features below are planned or under exploration. They are listed in rough order of importance, not of delivery.
+The features below are planned or still being explored. They are listed roughly by importance, not by delivery order.
 
 | !Work | !Status | !Notes |
-|Insert images into cards and sync them to Anki |Planned |Images need to survive the trip to Anki. |
+|Insert images into cards and sync them to Anki |Planned |Images need to reach Anki intact. |
 |Image occlusion cards |Planned |Depends on image support. |
-|Navigate from an Anki card back to its tiddler |Planned |The `Source` field already carries the tiddler title. |
-|Cloze deletions inside LaTeX formulas |Planned |Keeps formulas readable instead of showing raw markers. |
-|Find and clean up orphaned data tiddlers |Planned |Deleted or renamed notes can leave card data behind. |
-|MCP integration and AI-assisted card creation |Exploring |See section 4. |
+|Navigate from an Anki card back to its tiddler |Planned |The `Source` field already stores the tiddler title. |
+|Find and clean up orphaned data tiddlers |Done |Card data left behind after deleting or renaming a note can now be cleaned up. |
+|MCP integration and AI-assisted card creation |Exploring |Most likely an external integration; the details depend on progress in the TiddlyWiki core. |
 
-There are no dates attached to these items. Base functionality comes first.
+None of these items has a schedule. Basic functionality comes first.
 
-!! 3. How Cards Are Stored
+!! 3. How cards are stored:
 
-Each note type is stored as plain JSON, in one data tiddler per source tiddler:
+Each note type is stored as plain JSON, one data tiddler per source tiddler:
 
 ```
 $:/Storage/TiddlyFlashcards/DataTiddlers/<identifier>
 ```
 
-The JSON lives in the data tiddler's `text` field. Each card carries the note type (`modelName`), its version (`modelVersion`), its `fields`, and its suspended state (`status`). The owning tiddler is recorded in the data tiddler's `source` field, which is why relink has to know that `source` holds a title (see 👉 <<readme-link index:"2">>).
+The JSON lives in the data tiddler's `text` field. Each card carries the note type (`modelName`), version (`modelVersion`), `fields`, and suspended state (`status`). The owning tiddler is recorded in the data tiddler's `source` field, so relink must know that `source` holds a title (see 👉 <<readme-link index:"2">>).
 
-Titles inside the JSON itself are updated by `relink-json.js`, a Relink `relinktext` module. It is limited to the tiddlers and key paths configured under `$:/config/TiddlyFlashcards/Relink/` (see 👉 <<readme-link index:"2">>).
+Titles inside the JSON are updated by `relink-json.js`, a Relink `relinktext` module. Its scope is limited to the tiddlers and key paths configured under `$:/config/TiddlyFlashcards/Relink/`.
 
-To inspect it, use the open-window button in the card list header. It jumps straight to the data tiddler, so you can see exactly what will be exported.
+To inspect the data, use the open-window button in the card list header. It jumps straight to the data tiddler, so you can see exactly what will be exported.
 
-Because the data is JSON and not hidden inside the UI, other tools can read and write it. That is what makes the next section possible.
+Because the data is formatted JSON rather than something hidden inside the interface, other tools can read and write it too. That is what makes the next section possible.
 
-!! 4. Why AI and MCP Are Feasible
+!! 4. AI and MCP integration:
 
-Card data is already structured: a note type, named fields, and a link back to the source tiddler. An MCP server only has to read those tiddlers to know what exists, and write them to propose new cards.
+The card data is already structured: a note type, named fields, and a link back to the source tiddler. An MCP server only has to read those tiddlers to know which cards exist, and write them to propose new cards.
 
-That opens a workflow of its own:
+None of this requires changing the storage format or the sync flow. Once the basic features are developed and tested, the integration can simply be built on that stable foundation.
 
-# Read a note in TiddlyWiki.
-# Propose candidate question-and-answer pairs.
-# Let you review and edit them as normal cards.
-# Sync to Anki as usual.
+!! 5. Source layout:
 
-Nothing about this requires changing the storage format or the sync path. It is a matter of building the integration on top of a stable base, once the basic features are finished and tested.
-
-!! 5. Source Layout
-
-For anyone reading or extending the code, the plugin is organised like this:
+For anyone reading or extending the code, the plugin is organized like this:
 
 | !Path | !Contents |
 |`models/` |The note types: `TFBasic`, `TFCloze`, `TFType`, `TFPair`, `TFOptionalPair`. |
-|`transformers/to_anki/` |TiddlyWiki markup to Anki markup: cloze and LaTeX. |
+|`transformers/to_anki/` |TiddlyWiki markup to Anki markup, including cloze and LaTeX. |
 |`transformers/to_tw/` |The reverse direction, used when reading cards back. |
 |`actions/` |State changes: editor input, draft save and discard, card edit/delete/suspend, config save, notifications. |
 |`ui/` |Views: card editor, create editor, card view, card list, editor tabs and readme navigation. |
@@ -72,10 +64,11 @@ For anyone reading or extending the code, the plugin is organised like this:
 
 Start with a `models/` tiddler if you want to understand what a card is, and with `transformers/to_anki/` if you want to understand what Anki receives.
 
-!! 6. Feedback and Contributions
+!! 6. Feedback and contributions:
 
-The source lives at [[uzvg/TiddlyCrafts|https://github.com/uzvg/TiddlyCrafts]], and issues are welcome at [[uzvg/TiddlyCrafts/issues|https://github.com/uzvg/TiddlyCrafts/issues]].
-
-During beta, the most useful reports are the ones that can be reproduced: what you did, what you expected, and what happened instead. If a card exported incorrectly, include the source tiddler and the data tiddler.
+* The TiddlyWiki source is at [[uzvg/TiddlyCrafts|https://github.com/uzvg/TiddlyCrafts]]
+* The Anki source is at [[uzvg/TiddlyFlashcards|https://github.com/uzvg/TiddlyFlashcards]]
+* Report problems at [[uzvg/TiddlyCrafts/issues|https://github.com/uzvg/TiddlyCrafts/issues]]
+* Join the discussion at [[TiddlyCrafts discussions|https://github.com/uzvg/TiddlyCrafts/discussions]]
 
 <<page-navigator>>

@@ -1,0 +1,8 @@
+title: $:/languages/en-GB/plugins/uzvg/TiddlyFlashcards/Docs/Credits
+caption: 7. Credits
+tags: $:/tags/TFDoc
+order: 7
+
+!! Credits:
+
+This plugin was inspired by the TiddlyWiki plugin ➡ [[sobjornstad/TiddlyRemember|https://github.com/sobjornstad/TiddlyRemember]].

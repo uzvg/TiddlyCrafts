@@ -7,47 +7,37 @@ order: 2
 
 <<page-navigator>>
 
-TiddlyFlashcards is configured in two places: the plugin inside TiddlyWiki, and the add-on inside Anki. Do the TiddlyWiki side first, because the add-on has to be told where your TiddlyWiki installation and your wiki live.
+TiddlyFlashcards is configured in two places:
 
-!! 1. Before you start
+# The plugin inside TiddlyWiki
+# and the add-on inside Anki.
 
-TiddlyFlashcards keeps the flashcards of each tiddler in a separate data tiddler, linked back through a `source` field that holds the tiddler's title. Renaming a tiddler must not break that link, so TiddlyWiki needs to know that `source` contains a title.
+Configure the TiddlyWiki side first, because the add-on needs to be told where your TiddlyWiki is installed and where your wiki lives.
 
-Install both plugins:
+!! 1. Settings in TiddlyWiki:
 
-* [[$:/plugins/flibbles/relink|https://flibbles.github.io/tw5-relink/#%24%3A%2Fplugins%2Fflibbles%2Frelink]]
-* [[$:/plugins/flibbles/relink-fieldnames|https://flibbles.github.io/tw5-relink/#%24%3A%2Fplugins%2Fflibbles%2Frelink-fieldnames]]
-
-Then open relink's settings and add `source` to the field names whose values are titles:
-
-```
-source: title
-```
-
-<<readme-img img:"$:/plugins/uzvg/TiddlyFlashcards/images/RelinkConfigurations.png" caption:"Add source as a field whose value is a title">>
-
-!! 2. Settings in TiddlyWiki
+Open the settings page: <kbd>$:/ControlPanel</kbd> ➡ <kbd>Settings</kbd> ➡ <kbd>TiddlyFlashcards</kbd>
 
 !!! 1. Display Filter
 
-Which tiddlers get the card creator at the bottom. The filter is a list: one tiddler selection per line.
+This setting decides which tiddlers get the TiddlyFlashcards card creation and preview interface at the bottom.
 
-To show the panel only on tiddlers tagged `PermanentNotes` or `LiteratureNotes`:
+For example, show the panel only on tiddlers tagged `PermanentNotes` or `LiteratureNotes`:
 
 ```
 [tag[PermanentNotes]]
 [tag[LiteratureNotes]]
 ```
 
-The card creator and the card preview then appear under those tiddlers.
+The card editor and card preview then appear under those tiddlers.
 
-To keep a single tiddler clean even though it matches the filter, give it a `tf-hide` field set to `1`.
+> 💡 If a tiddler matches the `Display Filter` but you still do not want the TiddlyFlashcards interface at its bottom, set its `tf-hide` field to `1`. The interface then stays hidden even though the tiddler matches the filter.
 
 !!! 2. DeckMapping rules
 
-Which Anki deck the exported cards go to. A card takes its deck and its tags from the tiddler it belongs to.
+This filter rule decides which Anki deck the exported cards go into.
 
-That tiddler is called `sourceTiddler` below. TiddlyFlashcards builds the deck name with this filter:
+Below, the tiddler a card belongs to is called `sourceTiddler`. In essence, TiddlyFlashcards builds the deck name with this filter:
 
 ```
 [<sourceTiddler>]
@@ -55,25 +45,47 @@ That tiddler is called `sourceTiddler` below. TiddlyFlashcards builds the deck n
 +[!is[blank]else[TFDefault]]
 ```
 
-When no rule matches, the cards fall back to the `TFDefault` deck.
+As you can see, this uses the `cascade` filter prefix.
+
+Specifically, a card can only be saved to one deck when it is imported from TiddlyWiki to Anki. DeckMappingRules matches `sourceTiddler` from top to bottom and takes the first non-empty result as the target deck; if no rule matches, the card falls into the `TFDefault` deck.
+
+; For example:
+: Put the cards of all tiddlers tagged `CSS` into the `CSS` deck:
+
+```
+[tag[CSS]then[CSS]]
+```
+
+Some of those `CSS` tiddlers are also tagged `flexbox`, and you want to pull them out of the `CSS` deck into a new `flexbox` deck. Write DeckMappingRules like this:
+
+```
+[tag[flexbox]then[flexbox]]
+[tag[CSS]then[CSS]]
+```
+
+Because the `flexbox` rule matches before the `CSS` rule, those cards end up in the `flexbox` deck.
+
+> 👉 If this still does not make sense, copy the filter content into an AI and ask about TiddlyWiki's `cascade` filter prefix.
 
 !!! 3. TagMapping rules
 
-Which tags the cards inherit from their tiddler. Most people never need this one.
+TagMappingRules decides which tags each card inherits from its tiddler. Most people never need this one.
+
+The filter works like this:
 
 ```
 [<sourceTiddler>tags[]subfilter<TagMappingRules>]
 ```
 
-`sourceTiddler` is the owning tiddler; `TagMappingRules` is the filter you typed in the settings page. Left blank, the tags pass through unchanged.
+`sourceTiddler` is the owning tiddler, and `TagMappingRules` is the filter you enter on the settings page. Left blank, tags pass through unchanged.
 
-For example, drop tags that only make sense on your notes:
+For example, remove tags that only make sense on the note itself and not on cards:
 
 ```
 [remove[Books]]
 ```
 
-Or drop several at once:
+Or remove several at once:
 
 ```
 [remove[LiteratureNotes PermanentNotes]]
@@ -83,64 +95,34 @@ Cards from those tiddlers then reach Anki without those tags.
 
 !!! 4. CardListSize
 
-How many preview cards appear on each page of the card list. Six works well for most people.
+How many preview cards the card list shows per page. The default is `6`, adjustable as needed.
 
-For a single tiddler, set its `tf-list-size` field instead.
+> 💡 To adjust the number for a single tiddler, set its `tf-list-size` field; that value overrides the default.
 
-!!! 5. Relink inside card JSON
+!! 2. Settings in Anki:
 
-Relink updates titles in ordinary wikitext, but the card text lives inside JSON. TiddlyFlashcards adds an `application/json` handler so renaming a tiddler also updates the links in its cards. Two settings control it; both are shadow tiddlers, so create a real tiddler with the same title to override them.
+With the Anki add-on installed, open its config: <kbd>Tools</kbd> ➡ <kbd>Add-ons</kbd> ➡ <kbd>TiddlyFlashcards</kbd> ➡ <kbd>config</kbd>.
 
-''`$:/config/TiddlyFlashcards/Relink/Filter`'' selects the JSON tiddlers that are checked. The default only covers card data:
+<<readme-img img:"$:/plugins/uzvg/TiddlyFlashcards/images/TiddlyFlashcardsAnkiSettings.png" caption:"TiddlyFlashcards Anki settings">>
 
-```
-[prefix[$:/Storage/TiddlyFlashcards/DataTiddlers/]]
-```
+!!! 1. TiddlyWiki Binary
 
-''`$:/config/TiddlyFlashcards/Relink/Fields`'' selects the strings inside the JSON that are checked. Patterns are matched against the end of the key path, and `*` matches one path segment. The default only covers the cards' own fields:
-
-```
-fields/*
-```
-
-To check just the front and back, or to include a field name with a space:
-
-```
-fields/Front fields/Back
-```
-
-```
-fields/Front [[fields/Back Extra]]
-```
-
-Use `*` to check every string value. The default deliberately leaves `modelName` and `modelVersion` alone, so renaming a tiddler that happens to share a note type's name does not rewrite the card.
-
-Relink builds its reference index the first time it is used, so reload the wiki after changing either setting.
-
-!! 3. Settings in Anki
-
-With the add-on installed, open its config: ''Tools'' ➡ ''Add-ons'' ➡ ''TiddlyFlashcards'' ➡ ''config''.
-
-<<readme-img img:"$:/plugins/uzvg/TiddlyFlashcards/images/TiddlyFlashcardsAnkiSettings.png" caption:"TiddlyFlashcards Anki Settings">>
-
-!!! 1. TiddlyWiki binary
-
-The absolute path to your TiddlyWiki binary. On Unix-like systems, `which tiddlywiki` prints it. Fill it in, then click ''test'' to confirm the path works.
+The absolute path to your TiddlyWiki executable. On Unix-like systems, use `which tiddlywiki` to find it. Once filled in, click ''test'' to confirm the path works.
 
 !!! 2. TiddlyWiki plugin path
 
-The value of your `$TIDDLYWIKI_PLUGIN_PATH` environment variable. Some Node.js users keep all their TiddlyWiki plugins in one folder.
+The value of your `$TIDDLYWIKI_PLUGIN_PATH` environment variable. Some Node.js users keep all their TiddlyWiki plugins in one folder; this option exists for compatibility with installing plugins the Node.js way. If you do not manage plugins with a `Node.js plugin folder`, you can ignore it.
 
 See [[Environment Variables on Node.js|https://tiddlywiki.com/#Environment%20Variables%20on%20Node.js]].
 
-!!! 3. Add a TiddlyWiki
+!!! 3. Adding a TiddlyWiki
 
-TiddlyFlashcards works with two kinds of workspace, `folder` and `html`. Add the one that matches your setup.
+TiddlyFlashcards supports two kinds of workspace, `folder` and `html`. Add the one that matches your deployment.
 
-''API URL'' is the local port your TiddlyWiki listens on. It is meant for jumping straight to a tiddler, but that feature isn't implemented yet, so leave it empty for now.
+> 💡 ''API URL'' is the local port your TiddlyWiki service listens on. It is reserved for a future feature that jumps straight to a tiddler; it is not implemented yet, so leave it empty.
 
 !!! 4. Save
 
-Click ''save'' and the Anki side is configured. Next, create your first cards: 👉 <<readme-link index:"3">>.
+Click ''save'' and the Anki side is configured. Next, create your first card.
 
 <<page-navigator>>

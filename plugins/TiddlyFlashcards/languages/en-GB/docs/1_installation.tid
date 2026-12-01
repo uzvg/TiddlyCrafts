@@ -7,40 +7,33 @@ order: 1
 
 <<page-navigator>>
 
-TiddlyFlashcards has two parts, installed separately: the TiddlyWiki plugin for creating cards, and the Anki add-on for syncing and reviewing them.
+TiddlyFlashcards has two parts: the TiddlyWiki plugin and the Anki add-on.
 
-''Before you start:''
+!! 1. Preparation:
 
-* [[TiddlyWiki|https://tiddlywiki.com/]] v5.4.1 or later
-* the desktop version of [[Anki|https://apps.ankiweb.net/]] — add-ons are not available in AnkiDroid or AnkiMobile
+Make sure you have installed the matching versions of TiddlyWiki and Anki:
 
-!! Installation in TiddlyWiki:
+* The latest [[TiddlyWiki|https://tiddlywiki.com/]] v5.4.1
+* The desktop version of [[Anki|https://apps.ankiweb.net/]] — add-ons are not supported in AnkiDroid or AnkiMobile
+* The TiddlyWiki relink plugins: [[$:/plugins/flibbles/relink|https://flibbles.github.io/tw5-relink/#%24%3A%2Fplugins%2Fflibbles%2Frelink]] and [[$:/plugins/flibbles/relink-fieldnames|https://flibbles.github.io/tw5-relink/#%24%3A%2Fplugins%2Fflibbles%2Frelink-fieldnames]]
 
-!!! 1. Drag and Drop:
+!! 2. Installing the TiddlyWiki plugin:
 
-# Open the wiki that contains the TiddlyFlashcards plugin in one browser window, and your own wiki in another.
-# Drag the ''$:/plugins/uzvg/TiddlyFlashcards'' tiddler into your own wiki. Keep dragging until the drop zone says ''Drop now'', then release.
-# In the import dialog, click ''Import''.
-# Save your wiki and reload the page.
-# Open ''Control Panel'' ➡ ''Plugins''. You should see the ''TiddlyFlashcards'' plugin, marked as ''EXPERIMENTAL''.
+Installation works the same as for other ''TiddlyCrafts'' plugins; see the "Installation" section of the [[TiddlyCrafts home page|https://plugins.uzvg.site]]: the plugin library, drag and drop, or Node.js methods will all do.
 
-<<readme-img img:"$:/plugins/uzvg/TiddlyFlashcards/images/DragAndDropInstallation.png" caption:"Drag & Drop to install TiddlyFlashcards"/>>
+After installing, open ''Control Panel'' ➡ ''Plugins'' and confirm that ''TiddlyFlashcards'' is listed and marked ''EXPERIMENTAL''.
 
-!!! 2. For Node.js server users:
+!! 3. Configuring the relink plugin:
 
-With a Node.js server, store the plugin inside the wiki folder.
-
-Copy the ''TiddlyFlashcards'' plugin folder into the ''plugins'' directory of your wiki:
+The card data of TiddlyFlashcards is kept together under the `$:/Storage/TiddlyFlashcards/` folder. When an original tiddler is renamed, keeping the mapping between its cards and the source entry recorded in the `source` field (the sourceTiddler) requires relink: open its settings and add `source` to the "field names whose values are titles".
 
 ```
-<wiki>/plugins/TiddlyFlashcards/
+source: title
 ```
 
-Then restart your server (`tiddlywiki <wiki> --listen ...`) and check ''Control Panel'' ➡ ''Plugins''.
+<<readme-img img:"$:/plugins/uzvg/TiddlyFlashcards/images/RelinkConfigurations.png" caption:"Set source as a field whose value is a title">>
 
-For details, see [[Installing custom plugins on Node.js|https://tiddlywiki.com/#Installing%20custom%20plugins%20on%20Node.js]].
-
-!! Installation on Anki:
+!! 4. Installing the Anki add-on:
 
 # [[Install Anki|https://apps.ankiweb.net/]] and launch it.
 # Open ''Tools'' ➡ ''Add-ons'' ➡ ''Get Add-ons…''.
@@ -48,10 +41,10 @@ For details, see [[Installing custom plugins on Node.js|https://tiddlywiki.com/#
 # Wait for the add-on to download, then close the add-ons window.
 # Restart Anki.
 
-<<readme-img img:"$:/plugins/uzvg/TiddlyFlashcards/images/AnkiInstallAdd-on.png" caption:"Install Anki TiddlyFlashcards Add-on"/>>
+<<readme-img img:"$:/plugins/uzvg/TiddlyFlashcards/images/AnkiInstallAdd-on.png" caption:"Install the TiddlyFlashcards add-on on the Anki side">>
 
 Open ''Tools'' ➡ ''Add-ons'' again to confirm that the add-on is listed.
 
-After restarting, open the add-on's config to point it at your TiddlyWiki installation and your wiki. See 👉 <<readme-link index:"2">>.
+After restarting, open the add-on's config to point it at your TiddlyWiki installation and your wiki. See chapter 2 for the details.
 
 <<page-navigator>>

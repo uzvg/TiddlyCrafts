@@ -1,5 +1,5 @@
 title: $:/languages/en-GB/plugins/uzvg/TiddlyFlashcards/Docs/TroubleShootings
-caption: 5. TroubleShootings
+caption: 5. Troubleshooting
 tags: $:/tags/TFDoc
 order: 5
 
@@ -7,8 +7,27 @@ order: 5
 
 <<page-navigator>>
 
-This page is intentionally empty for now.
+!! 1. TiddlyWiki export failed:
 
-TiddlyFlashcards is still in beta. As the plugin gets tested and used, this guide will grow with the problems people actually run into. Check back after later releases.
+Error message:
+
+```
+Failed to export wiki 'WikiSpace'. Sync was cancelled.
+```
+
+This error means the JSON card data exported from TiddlyWiki has a formatting problem. In the vast majority of cases nothing goes wrong; this kind of problem usually comes from a name mismatch after a plugin update.
+
+First confirm that the latest version of the TiddlyFlashcards plugin is installed, on both the Anki side and the TiddlyWiki side.
+
+If the problem remains, use the following command to find out exactly what is wrong with the exported card format:
+
+```
+# Go to your TiddlyWiki workspace
+cd <WikiFolder>
+
+tiddlywiki --render "$:/plugins/uzvg/TiddlyFlashcards/templates/anki-export" flashcards.json "text/plain"
+```
+
+After running it, open the exported JSON file to pinpoint the problem.
 
 <<page-navigator>>

@@ -7,25 +7,21 @@ order: 0
 
 <<page-navigator>>
 
-If you want to get started right away, feel free to skip this introduction and head straight to 👉 <<readme-link index:"1">>.
+This chapter explains the design philosophy and workflow behind TiddlyFlashcards. If you want to get started right away, skip ahead to ➡ <<readme-link index:"1">>.
 
-!! 1. TiddlyFlashcards
+!! 1. Introduction:
 
-> Creating flashcards in Tiddlywiki while staying in flow, tehn sync them to anki.
+> Create cards in TiddlyWiki while staying in flow, then sync them to Anki for review.
 
-TiddlyFlashcards is not about implementing spaced repetition inside TiddlyWiki. It is about a genuinely smooth workflow: you make flashcards in TiddlyWiki, and they sync one way into Anki.
-
-Rather than replacing either tool, TiddlyFlashcards combines their strengths in a single learning workflow.
+TiddlyFlashcards does not try to implement spaced repetition inside TiddlyWiki. It does one thing: let you create cards right where you write your notes, sync them one way to Anki, and leave review in Anki.
 
 |tc-max-width|k
-| !Component | !Main responsibility |
-|TiddlyWiki |Knowledge authoring and organization (flashcards stay in context) |
-|TiddlyFlashcards |Focused flashcard creation and synchronization |
+| !Component | !Role |
+|TiddlyWiki |Saving, organizing and linking notes |
+|TiddlyFlashcards |Creating and managing cards under each note, and syncing them one way to Anki |
 |Anki |Spaced repetition and review |
 
-The idea is simple: separate note-taking from flashcard creation, but keep the two connected.
-
-!! 2. Quick Look
+!! 2. Quick preview:
 
 <details>
   <summary><strong>1. TiddlyFlashcards on the TiddlyWiki side</strong></summary>
@@ -37,72 +33,67 @@ The idea is simple: separate note-taking from flashcard creation, but keep the t
   <<readme-img img:"$:/plugins/uzvg/TiddlyFlashcards/images/TiddlyFlashcardsOnAnkiSide.png" caption:"Reviewing in Anki">>
 </details>
 
-!! 3. Why Separate Note-taking and Flashcard Creation?
+!! 3. Why separate organizing notes from creating cards?
 
-Writing notes and creating flashcards are two different cognitive activities.
+Because they are two different cognitive activities:
 
-When writing notes, I prefer to focus entirely on understanding and organizing knowledge: exploring ideas, explaining concepts in my own words, and building connections between them.
+> Notes decide what you want to keep; cards decide what you want to internalize.
 
-Stopping to think about flashcard questions and answers in the middle of this process interrupts the flow of writing and forces me to switch constantly between two ways of thinking.
+Card creation has one important principle: understand first, create cards later. Something you have not yet understood should not become a card—its understanding and context belong in the note first.
 
-That's why I prefer to separate these activities.
+Mixing the two usually leads to one of two awkward habits:
 
-First, focus on understanding the material and organizing your notes. Once everything is clear, move on to a dedicated flashcard creation session.
+; 1. Creating cards while writing:
+: Writing already demands organizing content and structure, and now you also have to quiz yourself; the cognitive load jumps, and both your line of thought and your flow break.
 
-In that session, concentrate entirely on reviewing what you've written, identifying what is worth remembering, and turning those ideas into questions and answers.
+; 2. Going back to insert cards after writing:
+: Cards end up scattered through the body text, hard to review together and hard to manage—checking a card's state, editing it or deleting it all means opening the editor and working by hand.
 
-This lets you stay in flow while creating flashcards, rather than interrupting your writing.
+!! 4. About AI-generated cards:
 
-!!! From Understanding to Remembering
+> The point of card creation is not to mass-produce cards with standard answers, but to internalize part of the external information as your own.
 
-I prefer to understand something before trying to memorize it.
+I am not against using AI—most of my technical notes are organized with its help. But I insist on creating cards myself, for two reasons:
 
-For me, learning is about connecting new information with existing knowledge, gradually turning external input into something I genuinely understand and can use.
+; 1. Asking and answering are themselves learning.
+: Only I know where my blind spots are, so no one can take over the "asking" step. Organizing the answer both tests whether I truly understand and helps me find memory anchors in my existing knowledge network. Handing notes to AI for automatic card creation is like letting a robot chew a finished dish before serving it to you—all you taste is someone else's flavour.
 
-AI can generate plenty of information, notes, and even flashcards. But generating information is not the same as internalizing it.
+; 2. AI-generated cards are not valued.
+: Things produced in bulk are not worth reviewing on purpose, and deleting them costs nothing—easy come, easy go. Only cards you wrote yourself get revisited again and again.
 
-The important question is not how much information I can collect, but how much of it I can actually make my own.
+!! 5. How TiddlyFlashcards works:
 
-This is why I find it useful to separate understanding from memorization, while keeping them connected through a deliberate workflow.
+My principle is understand first, remember later: learning attaches new information to what you already know, so external input truly becomes something you can use. That is why I split "understanding" and "remembering" into two activities and connect them with the workflow below.
 
-!! 4. How It Works
+!!! 1. Record and understand in TiddlyWiki
 
-!!! 1. Write and organize knowledge in TiddlyWiki
+Write notes as you normally do: explore ideas, collect material, and connect related knowledge. This step is only about understanding; do not think about cards, and do not worry about breaking your flow.
 
-Start by writing your notes as you normally would.
+Notes can be handwritten or produced with AI—many of my technical notes are organized by AI: one prompt turns a discussion into a complete note.
 
-Explore ideas, collect references, and connect related information.
+!!! 2. Create cards with TiddlyFlashcards
 
-Focus on understanding first. You don't need to think about flashcards while writing.
+Once the note is ready, scroll down to the card editor in the current tiddler:
 
-!!! 2. Create flashcards with TiddlyFlashcards
+* Find the parts worth remembering and turn them into question-and-answer pairs;
+* A single tiddler can hold several cards, each using a different Anki note type;
+* Cards can be previewed, edited and deleted individually, and suspended or resumed individually;
+* Every card stays attached to its original tiddler, so you can return to the full context at any time.
 
-Once your notes are ready, scroll down to the card editor in the current tiddler.
+!!! 3. Sync to Anki
 
-Focus on extracting what is worth remembering, and turn those ideas into questions and answers.
+Sync is one-way: card data flows only from TiddlyWiki to Anki. TiddlyWiki is always the home for creating and managing cards; the plugin only sends cards over and never fetches them back.
 
-A single tiddler can contain multiple flashcards, each using a different Anki note type.
+So to change a card, change it in TiddlyWiki. Anything you do to a card managed by TiddlyFlashcards in Anki—editing fields, changing decks, deleting—is not sent back, and the next sync overwrites it with TiddlyWiki data.
 
-Cards can be previewed, edited, deleted, and suspended or unsuspended independently.
+!!! 4. Review in Anki
 
-Each card remains associated with its original tiddler, so you can always return to the complete context when needed.
+Spaced repetition and review scheduling are left to Anki. Just focus on recall, and let the things you decided to remember slowly become solid.
 
-!!! 3. Sync with Anki
+!! Further reading:
 
-Sync your flashcards with Anki.
+If you are interested in the ideas behind this workflow, I recommend:
 
-TiddlyWiki remains your primary place for authoring and managing flashcards, while TiddlyFlashcards handles syncing with Anki.
-
-!!! 4. Review with Anki
-
-Let Anki handle spaced repetition and review scheduling.
-
-Focus on recalling what you've learned and gradually strengthen the memories you've chosen to retain.
-
-!! Further Reading
-
-If you're interested in the ideas behind this workflow, I'd highly recommend reading:
-
-* [[20 Rules of Knowledge Formulation — SuperMemo Guru|https://supermemo.guru/wiki/20_rules_of_knowledge_formulation]] — by Piotr Wozniak; how to formulate knowledge for effective long-term learning.
+* [[20 Rules of Knowledge Formulation — SuperMemo Guru|https://supermemo.guru/wiki/20_rules_of_knowledge_formulation]] — by Piotr Wozniak; how to organize knowledge so that it forms effective long-term memory.
 
 <<page-navigator>>

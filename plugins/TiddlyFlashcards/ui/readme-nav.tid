@@ -10,7 +10,7 @@ code-body: yes
 <$button
   actions="""<$action-setfield $tiddler=<<explicitStateTiddler>> text=<<get-next-tab>>/>"""
   disabled={{{ [<get-next-tab>is[blank]then[yes]else[no]] }}}>
-  Next ➤
+  Next ⮞
 </$button>
 \end readme-next-btn
 

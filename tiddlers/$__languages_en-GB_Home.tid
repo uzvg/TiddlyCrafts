@@ -1,5 +1,5 @@
 created: 20260412133426730
-modified: 20261203161052000
+modified: 20261204173051000
 title: $:/languages/en-GB/Home
 type: text/vnd.tiddlywiki
 
@@ -35,7 +35,7 @@ Drag the button below into your ''TiddlyWiki'' to import it.
 
 ; Step 2: Install Plugins
 
-Open `$:/ControlPanel` ➡ `Plugins` ➡ `TiddlyCrafts Library` to install and update the plugins from the site.
+Open <kbd>$:/ControlPanel</kbd> ➡ <kbd>Plugins</kbd> ➡ <kbd>TiddlyCrafts Library</kbd> to install and update the plugins from the site.
 
 <<twks-alerter type:"caution" text:"Do not install plugins marked ''Deprecated''.">>
 
@@ -45,7 +45,7 @@ Drag-and-drop installation means dragging the tiddler that holds a plugin direct
 
 <<twks-alerter type:"tip" text:"This method only installs the current version of a plugin and cannot check for updates. It's generally used to take a quick look at the plugin code.">>
 
-!!! 3. Node.js (local plugins)
+!!! 3. Node.js (Local Plugins)
 
 If you use the ''Node.js'' edition and want to use the plugins as local folders, clone the repository first:
 

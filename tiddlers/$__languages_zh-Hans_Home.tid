@@ -7,19 +7,19 @@ type: text/vnd.tiddlywiki
 
 <<twks-image "TiddlyCraftsCover.jpg" width:"250px" align:"right">>
 
-大家好，欢迎来到我的 TiddlyWiki 插件工坊 ''TiddlyCrafts''，这里收录的都是我自己编写的 TiddlyWiki 插件。
+大家好，欢迎来到我的 ''TiddlyWiki'' 插件工坊 ''TiddlyCrafts''，这里收录了一些我自己编写的 ''TiddlyWiki'' 插件。
 
-TiddlyWiki 是我最喜欢的知识库管理软件，定制能力相当自由。我用它搭建了个人知识库网站 [[UZVG's WikiSpace|https://uzvg.site]]，不仅如此，我还在尝试用它打造自己的静态个人网站。
+''TiddlyWiki'' 是我最喜欢的知识库管理软件，定制能力相当自由。我用它搭建了个人知识库网站 [[UZVG's WikiSpace|https://uzvg.site]]，不仅如此，我还在尝试用它打造自己的静态个人网站。
 
-TiddlyCrafts 里的许多小插件，就是从 ''WikiSpace'' 中拆分出来、单独打包而成的。
+''TiddlyCrafts'' 里的许多小插件，就是从 ''WikiSpace'' 中拆分出来、单独打包而成的。
 
-后续我会把 ''WikiSpace'' 里用到的其他小组件，陆续封装成独立插件发布到 TiddlyCrafts，希望它们不只对我有帮助，也能帮大家更好地使用 TiddlyWiki。
+后续我会把 ''WikiSpace'' 里用到的其他小组件，陆续封装成独立插件发布到 ''TiddlyCrafts''，希望它们不只对我有帮助，也能帮大家更好地使用 TiddlyWiki。
 
 当然，如果你有什么想法、意见或创意，欢迎到 [[TiddlyCrafts Discussions|https://github.com/uzvg/TiddlyCrafts/discussions]] 一起交流讨论。
 
 !! 安装插件：
 
-TiddlyCrafts 的插件有三种安装方式。
+''TiddlyCrafts'' 的插件有三种安装方式。
 
 !!! 1. 插件库（推荐）
 
@@ -27,7 +27,7 @@ TiddlyCrafts 的插件有三种安装方式。
 
 ; 第一步：安装插件库
 
-把下面的按钮拖进你的 TiddlyWiki 即可导入。
+把下面的按钮拖进你的 ''TiddlyWiki'' 即可导入。
 
 <div style="text-align: center;">
   <$link to="$:/config/TiddlyCraftsPluginLibrary" class="crft-lib">TiddlyCrafts Library</$link>
@@ -41,13 +41,13 @@ TiddlyCrafts 的插件有三种安装方式。
 
 !!! 2. 拖拽安装
 
-拖拽安装，就是把插件所在的 tiddler 直接拖进 TiddlyWiki 导入。翻到本页下方的 <kbd>Plugins</kbd> 标签页，把列表中的插件链接拖进去即可安装。
+拖拽安装，就是把插件所在的 tiddler 直接拖进 ''TiddlyWiki'' 导入。翻到本页下方的 <kbd>Plugins</kbd> 标签页，把列表中的插件链接拖进去即可安装。
 
 <<twks-alerter type:"tip" text:"这种方式只安装当前版本插件，无法检查更新，一般用于临时查看插件代码。">>
 
 !!! 3. Node.js（本地插件）
 
-如果用的是 Node.js 版，想把插件当作本地文件夹使用，可以先克隆仓库：
+如果用的是 ''Node.js'' 版，想把插件当作本地文件夹使用，可以先克隆仓库：
 
 ```
 git clone git@github.com:uzvg/TiddlyCrafts.git

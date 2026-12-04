@@ -1,8 +1,8 @@
 {
-  "title": "$:/plugins/uzvg/twks-alerter",
-  "name": "twks-alerter",
+  "title": "$:/plugins/uzvg/callout",
+  "name": "callout",
   "author": "uzvg",
-  "source": "https://github.com/uzvg/TiddlyCrafts/tree/main/plugins/twks-alerter",
+  "source": "https://github.com/uzvg/TiddlyCrafts/tree/main/plugins/callout",
   "description": "A Callout / Alert Block Procedure",
   "plugin-type": "plugin",
   "version": "0.8.5",

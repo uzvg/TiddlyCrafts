@@ -1,4 +1,4 @@
-title: $:/plugins/uzvg/twks-alerter/readme
+title: $:/plugins/uzvg/callout/readme
 
 \function lingo-base()
 	[[$:/language]get[text]]
@@ -7,4 +7,4 @@ title: $:/plugins/uzvg/twks-alerter/readme
 	+[addsuffix[/]]
 \end
 
-<<lingo "plugins/uzvg/twks-alerter/readme">>
+<<lingo "plugins/uzvg/callout/readme">>

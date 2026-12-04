@@ -37,13 +37,13 @@ type: text/vnd.tiddlywiki
 
 打开 <kbd>$:/ControlPanel</kbd> ➡ <kbd>Plugins</kbd> ➡ <kbd>TiddlyCrafts Library</kbd>，即可安装、更新站点里的插件。
 
-<<twks-alerter type:"caution" text:"标着''已废弃''（Deprecated）的插件不要装。">>
+<<callout type:"caution" text:"标着''已废弃''（Deprecated）的插件不要装。">>
 
 !!! 2. 拖拽安装
 
 拖拽安装，就是把插件所在的 tiddler 直接拖进 ''TiddlyWiki'' 导入。翻到本页下方的 <kbd>Plugins</kbd> 标签页，把列表中的插件链接拖进去即可安装。
 
-<<twks-alerter type:"tip" text:"这种方式只安装当前版本插件，无法检查更新，一般用于临时测试插件功能，查看插件代码。">>
+<<callout type:"tip" text:"这种方式只安装当前版本插件，无法检查更新，一般用于临时测试插件功能，查看插件代码。">>
 
 !!! 3. Node.js（本地插件）
 

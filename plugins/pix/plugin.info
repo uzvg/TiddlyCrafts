@@ -1,8 +1,8 @@
 {
-  "title": "$:/plugins/uzvg/twks-image",
-  "name": "twks-image",
+  "title": "$:/plugins/uzvg/pix",
+  "name": "pix",
   "author": "uzvg",
-  "source": "https://github.com/uzvg/TiddlyCrafts/tree/main/plugins/twks-image",
+  "source": "https://github.com/uzvg/TiddlyCrafts/tree/main/plugins/pix",
   "description": "Displaying images in a styled card layout, click the image will navigate to the image tiddler",
   "plugin-type": "plugin",
   "version": "0.8.4",

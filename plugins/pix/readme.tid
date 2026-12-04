@@ -1,4 +1,4 @@
-title: $:/plugins/uzvg/twks-image/readme
+title: $:/plugins/uzvg/pix/readme
 
 \function lingo-base()
 	[[$:/language]get[text]]
@@ -7,4 +7,4 @@ title: $:/plugins/uzvg/twks-image/readme
 	+[addsuffix[/]]
 \end
 
-<<lingo "plugins/uzvg/twks-image/readme">>
+<<lingo "plugins/uzvg/pix/readme">>

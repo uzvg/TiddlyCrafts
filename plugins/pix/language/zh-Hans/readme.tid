@@ -1,4 +1,8 @@
-title: $:/languages/zh-Hans/plugins/uzvg/twks-image/readme
+title: $:/languages/zh-Hans/plugins/uzvg/pix/readme
+
+!! 重命名说明
+
+该 procedure 原名为 `twks-image`，现更名为 `pix`。请将已有 tiddler 中的 `<<twks-image ...>>` 全部改为 `<<pix ...>>`。
 
 !! 简介：
 
@@ -9,10 +13,10 @@ title: $:/languages/zh-Hans/plugins/uzvg/twks-image/readme
 ```
 # 从内部图片 tiddler 插入图片到内容中：
 # （photo.jpg 是您 TiddlyWiki 中的一个图片 tiddler）
-<<twks-image img:"photo.jpg" caption:"一张美丽的照片" width:"50%" align:"left">>
+<<pix img:"photo.jpg" caption:"一张美丽的照片" width:"50%" align:"left">>
 
 # 从外部 URL 插入图片到内容中：
-<<twks-image img:"https://example.com/photo.jpg" caption:"一张美丽的照片" width:"50%" align:"left">>
+<<pix img:"https://example.com/photo.jpg" caption:"一张美丽的照片" width:"50%" align:"left">>
 ```
 
 !! 参数说明：
@@ -64,19 +68,19 @@ title: $:/languages/zh-Hans/plugins/uzvg/twks-image/readme
 !!! 1. 内部图片 tiddler，居中显示
 
 ```
-<<twks-image img:"MyPhoto.png" width:"40%">>
+<<pix img:"MyPhoto.png" width:"40%">>
 ```
 
 !!! 2. 外部图片，居中显示
 
 ```
-<<twks-image img:"https://example.com/photo.jpg" caption:"山间日落" width:"80%">>
+<<pix img:"https://example.com/photo.jpg" caption:"山间日落" width:"80%">>
 ```
 
 !!! 3. 内部图片 tiddler，左浮动
 
 ```
-<<twks-image img:"MyPhoto.png" align:"left" width:"40%">>
+<<pix img:"MyPhoto.png" align:"left" width:"40%">>
 ```
 
 点击图片可跳转到 `MyPhoto.png` tiddler。如果该 tiddler 存在 `caption` 和 `description` 字段，会自动读取并显示。
@@ -86,7 +90,7 @@ title: $:/languages/zh-Hans/plugins/uzvg/twks-image/readme
 如果您想在多个地方使用同一个图片 tiddler，但希望显示不同的标题和描述，可以在宏中设置内联参数。内联参数的优先级高于 tiddler 自身的字段：
 
 ```
-<<twks-image img:"MyPhoto.png" caption:"自定义标题" description:"风景视图" width:"50%" align:"right">>
+<<pix img:"MyPhoto.png" caption:"自定义标题" description:"风景视图" width:"50%" align:"right">>
 ```
 
 !! 注意事项：

@@ -5,7 +5,7 @@ type: text/vnd.tiddlywiki
 
 !! Introduction:
 
-<<twks-image "TiddlyCraftsCover.jpg" width:"250px" align:"right">>
+<<pix "TiddlyCraftsCover.jpg" width:"250px" align:"right">>
 
 Hi everyone, welcome to my ''TiddlyWiki'' plugin workshop ''TiddlyCrafts'', where I collect some of the ''TiddlyWiki'' plugins I've written myself.
 

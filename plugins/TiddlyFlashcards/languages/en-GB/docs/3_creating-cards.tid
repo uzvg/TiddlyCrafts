@@ -12,14 +12,14 @@ order: 3
 The TiddlyFlashcards card creation interface provides no create button, only the handy shortcuts below; with a little practice you will get a very smooth card-making experience:
 
 | !Action | !Shortcut |
-|Switch to the next (right) tab |<kbd>alt+L</kbd> |
-|Switch to the previous (left) tab |<kbd>alt+H</kbd> |
-|Focus the next (lower) field |<kbd>alt+J</kbd> |
-|Focus the previous (upper) field |<kbd>alt+K</kbd> |
-|Save the card |<kbd>alt+N</kbd> |
-|Discard the draft |<kbd>alt+U</kbd> |
+|Switch to the next (right) tab |<kbd>alt+l</kbd> |
+|Switch to the previous (left) tab |<kbd>alt+h</kbd> |
+|Focus the next (lower) field |<kbd>alt+j</kbd> |
+|Focus the previous (upper) field |<kbd>alt+k</kbd> |
+|Save the card |<kbd>alt+n</kbd> |
+|Discard the draft |<kbd>alt+u</kbd> |
 
-You can also rebind all of the above in <kbd>~$:/Control Panel</kbd> ➡ <kbd>Keyboard Shortcuts</kbd>.
+You can also rebind all of the above in <kbd>$:/Control Panel</kbd> ➡ <kbd>Keyboard Shortcuts</kbd>.
 
 !! 2. Creating cards:
 
@@ -32,7 +32,7 @@ Each note type corresponds to a built-in Anki note type, so there is almost noth
 |TFPair |Basic (and reversed card) |Front, Back |Produces two cards: Front → Back and Back → Front. |
 |TFOptionalPair |Basic (optional reversed card) |Front, Back, Add Reverse |Produces the reverse card only when `Add Reverse` is non-empty, for example `yes`. |
 
-Pick a tab, fill in the fields, then press <kbd>alt+N</kbd>. Every field is required except `Back Extra` on `TFCloze` and `Add Reverse` on `TFOptionalPair`.
+Pick a tab, fill in the fields, then press <kbd>alt+n</kbd>. Every field is required except `Back Extra` on `TFCloze` and `Add Reverse` on `TFOptionalPair`.
 
 !! 3. Creating cloze cards:
 

@@ -3,6 +3,9 @@ caption: 7. Credits
 tags: $:/tags/TFDoc
 order: 7
 
+<<page-navigator>>
+
 !! Credits:
 
-This plugin was inspired by the TiddlyWiki plugin ➡ [[sobjornstad/TiddlyRemember|https://github.com/sobjornstad/TiddlyRemember]].
+* This plugin was inspired by the TiddlyWiki plugin ➡ [[sobjornstad/TiddlyRemember|https://github.com/sobjornstad/TiddlyRemember]].
+* Thanks to [[pmario|https://talk.tiddlywiki.org/u/pmario/summary]] for the kind help with the problems encountered during the development of this plugin.

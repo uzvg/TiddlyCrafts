@@ -3,6 +3,11 @@ caption: 7. 致谢
 tags: $:/tags/TFDoc
 order: 7
 
+\import $:/plugins/uzvg/TiddlyFlashcards/ui/readme-nav
+
+<<page-navigator>>
+
 !! Credits：
 
-本插件的开发，受到tiddlywiki 插件➡ [[sobjornstad/TiddlyRemember|https://github.com/sobjornstad/TiddlyRemember]]启发。
+* 本插件的开发，受到tiddlywiki 插件➡ [[sobjornstad/TiddlyRemember|https://github.com/sobjornstad/TiddlyRemember]]启发。
+* 感谢[[pmario|https://talk.tiddlywiki.org/u/pmario/summary]] 在插件制作过程中对遇到的问题的热心回复。

@@ -11,14 +11,15 @@ This chapter explains the design philosophy and workflow behind TiddlyFlashcards
 
 !! 1. Introduction:
 
+> Leave the friction to knowledge extraction, not card creation.
 > Create cards in TiddlyWiki while staying in flow, then sync them to Anki for review.
 
-TiddlyFlashcards does not try to implement spaced repetition inside TiddlyWiki. It does one thing: let you create cards right where you write your notes, sync them one way to Anki, and leave review in Anki.
+TiddlyFlashcards does not try to implement spaced repetition inside TiddlyWiki. It does one thing: let you turn content you already understand into cards right where you write your notes, without leaving the keyboard, and sync them one-way to Anki. Review stays in Anki.
 
 |tc-max-width|k
 | !Component | !Role |
 |TiddlyWiki |Saving, organizing and linking notes |
-|TiddlyFlashcards |Creating and managing cards under each note, and syncing them one way to Anki |
+|TiddlyFlashcards |Creating and managing cards under each note, and syncing them one-way to Anki |
 |Anki |Spaced repetition and review |
 
 !! 2. Quick preview:
@@ -39,7 +40,7 @@ Because they are two different cognitive activities:
 
 > Notes decide what you want to keep; cards decide what you want to internalize.
 
-Card creation has one important principle: understand first, create cards later. Something you have not yet understood should not become a card—its understanding and context belong in the note first.
+Card creation has one important principle: understand first, create cards later. Never memorize what you do not yet understand. The real friction lies in extracting information from your notes, not in generating cards themselves. If you skip that extraction at the card-creation step and just dump information into cards, it often ends up memorized as a string of meaningless symbols, and review suffers. Leave your understanding of the knowledge—its context and links—in the notes.
 
 Mixing the two usually leads to one of two awkward habits:
 
@@ -51,38 +52,47 @@ Mixing the two usually leads to one of two awkward habits:
 
 !! 4. About AI-generated cards:
 
-> The point of card creation is not to mass-produce cards with standard answers, but to internalize part of the external information as your own.
+> Don't create cards for the sake of creating cards; create them for the sake of learning. The point of card creation is not to mass-produce cards with standard answers, but to internalize part of the external information as your own.
+> The real friction lies in extraction, not in generating cards.
 
 I am not against using AI—most of my technical notes are organized with its help. But I insist on creating cards myself, for two reasons:
 
 ; 1. Asking and answering are themselves learning.
-: Only I know where my blind spots are, so no one can take over the "asking" step. Organizing the answer both tests whether I truly understand and helps me find memory anchors in my existing knowledge network. Handing notes to AI for automatic card creation is like letting a robot chew a finished dish before serving it to you—all you taste is someone else's flavour.
+: Only I know where my blind spots are and where I want to attach the new knowledge, so no one can take over the "asking" step. Organizing the answer both tests whether I truly understand and helps me find memory anchors in my existing knowledge network. Handing notes to AI for automatic card creation is like letting a robot chew a finished dish before serving it to you—you can barely taste a thing.
 
-; 2. AI-generated cards are not valued.
-: Things produced in bulk are not worth reviewing on purpose, and deleting them costs nothing—easy come, easy go. Only cards you wrote yourself get revisited again and again.
+; 2. Cards that come too easily are put down just as easily.
+: Things produced in bulk, made without extraction by your own brain, essentially leave most of the friction to memory instead of extraction, so there are no clear, solid anchors between new and old knowledge. Your brain subconsciously does not value such cards: you are unwilling to review them on purpose, and deleting them costs nothing—easy come, easy go. Only cards you wrote yourself get revisited again and again.
+
+Of course, this is a default principle, not an iron rule. AI also can help you organize notes and check the accuracy of cards you have already made, but only you know the answer to "what to reinforce, from which angle to ask, and which prior knowledge to connect it to".
 
 !! 5. How TiddlyFlashcards works:
 
-My principle is understand first, remember later: learning attaches new information to what you already know, so external input truly becomes something you can use. That is why I split "understanding" and "remembering" into two activities and connect them with the workflow below.
+> Understand first, remember later: learning is the process of linking new knowledge to old knowledge.
+
+That is why I split "understanding" and "remembering" into two activities and connect them with the workflow below.
 
 !!! 1. Record and understand in TiddlyWiki
 
 Write notes as you normally do: explore ideas, collect material, and connect related knowledge. This step is only about understanding; do not think about cards, and do not worry about breaking your flow.
 
-Notes can be handwritten or produced with AI—many of my technical notes are organized by AI: one prompt turns a discussion into a complete note.
+Notes can be handwritten or produced with AI—many of my technical notes are organized by AI: one prompt turns a discussion into a complete note. But the pen can be outsourced; understanding cannot: whether you truly understand will be tested at the card-creation step.
 
 !!! 2. Create cards with TiddlyFlashcards
 
-Once the note is ready, scroll down to the card editor in the current tiddler:
+> Leave the friction to extraction; don't let card creation get in the way of it.
 
-* Find the parts worth remembering and turn them into question-and-answer pairs;
+Once the note is ready, scroll down to the card editor below the current tiddler. The whole card-making process can be done with keyboard shortcuts, without your hands leaving the keyboard:
+
+* Find the parts worth remembering and turn them into question-and-answer pairs; one card focuses on one knowledge point;
 * A single tiddler can hold several cards, each using a different Anki note type;
 * Cards can be previewed, edited and deleted individually, and suspended or resumed individually;
 * Every card stays attached to its original tiddler, so you can return to the full context at any time.
 
 !!! 3. Sync to Anki
 
-Sync is one-way: card data flows only from TiddlyWiki to Anki. TiddlyWiki is always the home for creating and managing cards; the plugin only sends cards over and never fetches them back.
+> Card data has only one source: TiddlyWiki.
+
+Sync is one-way: card data flows only from TiddlyWiki to Anki. This is a deliberate choice—TiddlyWiki is the single source of truth for cards, and one-way sync avoids the conflicts and complexity of two-way sync. The plugin only sends cards over and never fetches them back.
 
 So to change a card, change it in TiddlyWiki. Anything you do to a card managed by TiddlyFlashcards in Anki—editing fields, changing decks, deleting—is not sent back, and the next sync overwrites it with TiddlyWiki data.
 
@@ -90,10 +100,6 @@ So to change a card, change it in TiddlyWiki. Anything you do to a card managed 
 
 Spaced repetition and review scheduling are left to Anki. Just focus on recall, and let the things you decided to remember slowly become solid.
 
-!! Further reading:
-
-If you are interested in the ideas behind this workflow, I recommend:
-
-* [[20 Rules of Knowledge Formulation — SuperMemo Guru|https://supermemo.guru/wiki/20_rules_of_knowledge_formulation]] — by Piotr Wozniak; how to organize knowledge so that it forms effective long-term memory.
+Review guarantees that you can still retrieve it months later; truly making the knowledge your own happens each time you use it. Cards keep the anchors from rusting, until the day you put them to use.
 
 <<page-navigator>>

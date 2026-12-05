@@ -3,6 +3,8 @@ caption: 7. Credits
 tags: $:/tags/TFDoc
 order: 7
 
+\import $:/plugins/uzvg/TiddlyFlashcards/ui/readme-nav
+
 <<page-navigator>>
 
 !! Credits:

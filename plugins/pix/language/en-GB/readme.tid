@@ -11,8 +11,8 @@ A TiddlyWiki procedure for displaying images in a styled card layout, supporting
 !! Usage:
 
 ```
-# Insert image from image tidder into content:
-# (photo.jpg is a image tiddler within your tiddlywiki)
+# Insert image from an image tiddler into content:
+# (photo.jpg is an image tiddler within your TiddlyWiki)
 <<pic img:"photo.jpg" caption:"A beautiful photo" width:"50%" align:"left">>
 
 # Insert image from image url into content:
@@ -24,8 +24,8 @@ A TiddlyWiki procedure for displaying images in a styled card layout, supporting
 |tc-max-width|k
 | !Parameter | !Type | !Default | !Required | !Description |
 |`img` |tiddler title or URL | — | ✅ |The image source. Accepts an external URL (jpg, jpeg, png, gif, svg, webp) or the title of an internal image tiddler. |
-|`caption` |string | — | ❌ |Caption text displayed below the image. If omitted, falls back to the `caption` field of the `img` tiddler. If neither is available, no caption is rendered. |
-|`description` |string | — | ❌ |Used as the image `tooltip` and `alt` attribute for accessibility. If omitted, falls back to the `description` field of the `img` tiddler. |
+|`caption` |string | — | ❌ |Caption text displayed below the image. If omitted, falls back to the `caption` field of the `img` tiddler. The resolved value is also used as the image `alt` text; if no caption is available, `alt` falls back to the `img` value. |
+|`description` |string | — | ❌ |Used as the image `tooltip`. If omitted, falls back to the `description` field of the `img` tiddler. |
 |`width` |CSS value | `"62%"` | ❌ |Controls the width of the image card. Accepts any valid CSS width value, e.g. `"300px"`, `"50%"`, `"100%"`. |
 |`align` |`left` / `center` / `right` | `"center"` | ❌ |Controls the alignment of the image card. `left` and `right` apply float layout so surrounding text wraps around the image. `center` uses `margin: 0 auto`. |
 
@@ -35,25 +35,24 @@ A TiddlyWiki procedure for displaying images in a styled card layout, supporting
 
 The procedure detects the type of the `img` value automatically:
 
-* ''Internal tiddler'' — if `img` is an existing tiddler, the image is rendered and wrapped in a link that navigates to that tiddler.
-* ''External URL'' — if `img` matches the pattern `https?://....(jpg|jpeg|png|gif|svg|webp)` (case-insensitive, query strings supported), the image is rendered directly with no link.
-* ''Neither'' — Show invalid image warning.
+* ''Internal tiddler'' — if `img` is an existing tiddler, the image is wrapped in a link that navigates to that tiddler.
+* ''Non-tiddler'' — treated as a URL; the image is wrapped in a link that opens the original in a new window.
 
 !!! 2. `caption`
 
 Caption resolution follows this priority:
 
-# The `caption` field of the tiddler referenced by `img`.
 # The `caption` parameter passed directly to the procedure.
-# If neither exists, the `<figcaption>` element is not rendered at all.
+# The `caption` field of the tiddler referenced by `img`.
+# If neither exists, the `<figcaption>` element is not rendered at all and `alt` falls back to the `img` value.
 
 !!! 3. `description`
 
 Description resolution follows this priority:
 
-# The `description` field of the tiddler referenced by `img`.
 # The `description` parameter passed directly to the procedure.
-# If neither exists, `tooltip` and `alt` are left empty.
+# The `description` field of the tiddler referenced by `img`.
+# If neither exists, `tooltip` is left empty.
 
 !!! 4. `align`
 
@@ -77,6 +76,8 @@ Description resolution follows this priority:
 <<pic img:"https://example.com/photo.jpg" caption:"Sunset over the mountains" width:"80%">>
 ```
 
+Clicking the image opens the original in a new window.
+
 !!! 3. Internal image tiddler, floated left
 
 ```
@@ -87,7 +88,7 @@ Clicking the image navigates to the `MyPhoto.png` tiddler. Caption and descripti
 
 !!! 4. Overriding tiddler fields inline
 
-If you want to use the same image tiddler in mulitiple place with different caption & description, you could set inline parameters in procedure, Inline parameters take priority over the tiddler's own fields:
+If you want to use the same image tiddler in multiple places with different captions and descriptions, set inline parameters in the procedure. Inline parameters take priority over the tiddler's own fields:
 
 ```
 <<pic img:"MyPhoto.png" caption:"A custom caption" description:"A scenic view" width:"50%" align:"right">>
@@ -96,7 +97,9 @@ If you want to use the same image tiddler in mulitiple place with different capt
 !! Notes:
 
 * For floated images (`align:"left"` or `align:"right"`), if a list follows immediately after the image in the tiddler body, list markers may overlap with the floated card. The bundled CSS handles this automatically by switching to `list-style-position: inside`.
-* For nodejs tiddlywiki, to start TiddlyWiki with lazy loading for image tiddlers use this command:
+* Images use native browser lazy loading (`loading="lazy"`), and height is calculated automatically from the original aspect ratio. If the image tiddler provides a `width` field, it is output as the image `width` attribute; `height` is not read.
+* Put `<<pic ...>>` on its own line with blank lines before and after, so the `<figure>` renders as an independent block element.
+* For Node.js TiddlyWiki, to enable server-side lazy loading for image tiddlers, start it with:
 
 ```
 tiddlywiki --listen root-tiddler=$:/core/save/lazy-images port=8080

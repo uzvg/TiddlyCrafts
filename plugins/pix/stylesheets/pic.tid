@@ -1,44 +1,55 @@
 title: $:/plugins/uzvg/pix/stylesheets/pic.css
 tags: $:/tags/Stylesheet
+type: text/css
 
 .pic-container {
+	box-sizing: border-box;
 	display: flex;
 	flex-direction: column;
 	max-width: 720px;
-	border-radius: 5px 5px 0 0;
-	border: 1px solid <<colour page-background>>;
 	margin: 0;
-	gap: 0;
+	border: 1px solid var(--tpc-page-background);
+	border-radius: 5px 5px 0 0;
+}
+
+/* 没有 caption 时，卡片和图片底部与顶部一样保持圆角 */
+.pic-container:not(:has(> .pic-caption)) {
+	border-radius: 5px;
 }
 
 .pic-wrapper {
-	border-radius: 5px 5px 0 0;
+	display: block;
 	overflow: hidden;
-	flex-shrink: 0;
+	border-radius: 5px 5px 0 0;
 }
 
-.pic-wrapper img {
-	height: auto;
-	width: 100%;
+.pic-container > .pic-wrapper:last-child {
+	border-radius: 5px;
+}
+
+.pic-wrapper > img {
 	display: block;
+	width: 100%;
+	height: auto;
+	transform-origin: center bottom;
 	transition: transform 0.3s ease;
 }
 
-.pic-wrapper:hover img{
+.pic-wrapper:hover > img {
 	transform: scale(1.05);
-}
-
-.pic-caption::before {
-    content: "▶ ";
 }
 
 .pic-caption {
 	padding: 0.5em 1em;
 	text-align: center;
 	font-size: 0.9em;
-	color: <<colour muted-foreground>>;
-	background: <<colour page-background>>;
 	line-height: 1;
+	color: color-mix(in oklab, var(--tpc-foreground) 70%, var(--tpc-page-background));
+	background-color: var(--tpc-page-background);
+}
+
+.pic-caption::before {
+	content: "⮞ ";
 }
 
 .pic-align-left {
@@ -55,12 +66,26 @@ tags: $:/tags/Stylesheet
 	margin: 0 0 1em 1em;
 }
 
-/* 让容易被浮动覆盖的块级结构元素主动清除浮动 */
+/*
+ * 该规则有意作用于整个 tiddler 正文，而不只是 pic。
+ * 浮动图片后的 table/pre/标题等块级元素容易与浮动区域重叠，
+ * 统一 clear 可避免后续内容错位。
+ */
 .tc-tiddler-body :is(table, pre, blockquote, hr, h1, h2, h3, h4, h5, h6, figure) {
 	clear: both;
 }
 
 /* 浮动图片紧邻列表时，列表项改为内部编号以防环绕错位 */
-.tc-tiddler-body p:has(> .pic-align-left) + :is(ol, ul) li {
+.tc-tiddler-body figure.pic-align-left + :is(ol, ul) li {
 	list-style-position: inside;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.pic-wrapper > img {
+		transition: none;
+	}
+
+	.pic-wrapper:hover > img {
+		transform: none;
+	}
 }

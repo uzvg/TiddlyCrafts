@@ -2,7 +2,7 @@ title: $:/languages/en-GB/plugins/uzvg/pix/readme
 
 !! Renamed
 
-This procedure was previously called `twks-image` and is now `pix`. Update existing calls in your tiddlers from `<<twks-image ...>>` to `<<pix ...>>`.
+This procedure was previously called `twks-image` and `pix`, and is now `pic`. Update existing calls in your tiddlers from `<<twks-image ...>>` and `<<pix ...>>` to `<<pic ...>>`.
 
 !! Introduce:
 
@@ -13,10 +13,10 @@ A TiddlyWiki procedure for displaying images in a styled card layout, supporting
 ```
 # Insert image from image tidder into content:
 # (photo.jpg is a image tiddler within your tiddlywiki)
-<<pix img:"photo.jpg" caption:"A beautiful photo" width:"50%" align:"left">>
+<<pic img:"photo.jpg" caption:"A beautiful photo" width:"50%" align:"left">>
 
 # Insert image from image url into content:
-<<pix img:"https://example.com/photo.jpg" caption:"A beautiful photo" width:"50%" align:"left">>
+<<pic img:"https://example.com/photo.jpg" caption:"A beautiful photo" width:"50%" align:"left">>
 ```
 
 !! Parameters:
@@ -68,19 +68,19 @@ Description resolution follows this priority:
 !!! 1. Internal image tiddler, centered
 
 ```
-<<pix img:"MyPhoto.png" width:"40%">>
+<<pic img:"MyPhoto.png" width:"40%">>
 ```
 
 !!! 2. External image, centered
 
 ```
-<<pix img:"https://example.com/photo.jpg" caption:"Sunset over the mountains" width:"80%">>
+<<pic img:"https://example.com/photo.jpg" caption:"Sunset over the mountains" width:"80%">>
 ```
 
 !!! 3. Internal image tiddler, floated left
 
 ```
-<<pix img:"MyPhoto.png" align:"left" width:"40%">>
+<<pic img:"MyPhoto.png" align:"left" width:"40%">>
 ```
 
 Clicking the image navigates to the `MyPhoto.png` tiddler. Caption and description are read automatically from the tiddler's `caption` and `description` fields if they exist.
@@ -90,7 +90,7 @@ Clicking the image navigates to the `MyPhoto.png` tiddler. Caption and descripti
 If you want to use the same image tiddler in mulitiple place with different caption & description, you could set inline parameters in procedure, Inline parameters take priority over the tiddler's own fields:
 
 ```
-<<pix img:"MyPhoto.png" caption:"A custom caption" description:"A scenic view" width:"50%" align:"right">>
+<<pic img:"MyPhoto.png" caption:"A custom caption" description:"A scenic view" width:"50%" align:"right">>
 ```
 
 !! Notes:

@@ -1,7 +1,7 @@
-title: $:/plugins/uzvg/pix/stylesheets/pix.css
+title: $:/plugins/uzvg/pix/stylesheets/pic.css
 tags: $:/tags/Stylesheet
 
-.pix-container {
+.pic-container {
 	display: flex;
 	flex-direction: column;
 	max-width: 720px;
@@ -11,28 +11,28 @@ tags: $:/tags/Stylesheet
 	gap: 0;
 }
 
-.pix-wrapper {
+.pic-wrapper {
 	border-radius: 5px 5px 0 0;
 	overflow: hidden;
 	flex-shrink: 0;
 }
 
-.pix-wrapper img {
+.pic-wrapper img {
 	height: auto;
 	width: 100%;
 	display: block;
 	transition: transform 0.3s ease;
 }
 
-.pix-wrapper:hover img{
+.pic-wrapper:hover img{
 	transform: scale(1.05);
 }
 
-.pix-caption::before {
+.pic-caption::before {
     content: "▶ ";
 }
 
-.pix-caption {
+.pic-caption {
 	padding: 0.5em 1em;
 	text-align: center;
 	font-size: 0.9em;
@@ -41,16 +41,16 @@ tags: $:/tags/Stylesheet
 	line-height: 1;
 }
 
-.pix-align-left {
+.pic-align-left {
 	float: left;
 	margin: 0 1em 1em 0;
 }
 
-.pix-align-center {
+.pic-align-center {
 	margin: 0 auto;
 }
 
-.pix-align-right {
+.pic-align-right {
 	float: right;
 	margin: 0 0 1em 1em;
 }
@@ -61,6 +61,6 @@ tags: $:/tags/Stylesheet
 }
 
 /* 浮动图片紧邻列表时，列表项改为内部编号以防环绕错位 */
-.tc-tiddler-body p:has(> .pix-align-left) + :is(ol, ul) li {
+.tc-tiddler-body p:has(> .pic-align-left) + :is(ol, ul) li {
 	list-style-position: inside;
 }

@@ -94,6 +94,19 @@ title: $:/languages/zh-Hans/plugins/uzvg/pix/readme
 <<pic img:"MyPhoto.png" caption:"自定义标题" description:"风景视图" width:"50%" align:"right">>
 ```
 
+!! 反查引用
+
+使用 `picbacklinks` 筛选器可以找出通过 `<<pic>>` 插入了某张内部图片的 tiddler：
+
+```
+[[MyPhoto.png]picbacklinks[]]
+```
+
+* 只识别字面量图片名：`<<pic img:"MyPhoto.png" ...>>` 和 `<<pic "MyPhoto.png" ...>>`。渲染期才确定的值（例如 `img:<<变量>>`、`img:{{!!字段}}`）无法建立索引；间接调用（片段里再调用 `<<pic>>`）也不会被追踪。
+* 只扫描 wikitext 类型的 tiddler，包括系统 tiddler（例如各语言的 `Home`）。
+* 外部 URL 不是 tiddler，永远不会出现在结果里。
+* 与核心的 `backtranscludes` 不同，这个筛选器依据的是 `<<pic>>` 调用，而不是 `{{...}}` 转写。
+
 !! 注意事项：
 
 * 对于浮动的图片（`align:"left"` 或 `align:"right"`），如果列表紧随图片之后出现在 tiddler 正文中，列表标记可能会与浮动卡片重叠。 bundled CSS 会自动通过将 `list-style-position` 设置为 `inside` 来处理此问题。

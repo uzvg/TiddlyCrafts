@@ -94,6 +94,19 @@ If you want to use the same image tiddler in multiple places with different capt
 <<pic img:"MyPhoto.png" caption:"A custom caption" description:"A scenic view" width:"50%" align:"right">>
 ```
 
+!! Backlinks
+
+Use the `picbacklinks` operator to find the tiddlers that insert an internal image tiddler with `<<pic>>`:
+
+```
+[[MyPhoto.png]picbacklinks[]]
+```
+
+* Only literal image names are detected: `<<pic img:"MyPhoto.png" ...>>` and `<<pic "MyPhoto.png" ...>>`. Values computed at render time (for example `img:<<variable>>` or `img:{{!!field}}`) cannot be indexed, and indirect calls (a snippet that calls `<<pic>>`) are not followed.
+* Scans wikitext tiddlers only, including system tiddlers (for example the language-specific `Home` tiddlers).
+* External URLs are not tiddlers and are never returned.
+* Unlike the core `backtranscludes` operator, the result is driven by `<<pic>>` calls rather than `{{...}}` transclusions.
+
 !! Notes:
 
 * For floated images (`align:"left"` or `align:"right"`), if a list follows immediately after the image in the tiddler body, list markers may overlap with the floated card. The bundled CSS handles this automatically by switching to `list-style-position: inside`.

@@ -4,11 +4,18 @@ type: text/css
 
 /* ================================================================
    callout — 通知提示块组件
-   依赖: data-callout-type (warning|caution|note|tip|important)
-         data-color-scheme (light|dark) — 由调色板自动注入
+
+   DOM:
+   <div class="wksp-callout"
+        data-wksp-callout-type="warning|caution|note|tip|important"
+        data-wksp-callout-scheme="light|dark">      ← 由调色板自动注入
+     <div class="wksp-callout-icon">…</div>
+     <div class="wksp-callout-title">…</div>
+     <div class="wksp-callout-content">…</div>
+   </div>
    ================================================================ */
 
-.callout {
+.wksp-callout {
   display: grid;
   grid-template-columns: auto 1fr;
   grid-template-areas:
@@ -21,28 +28,28 @@ type: text/css
   padding: 0.9em 1em;
 
   /* 样式一：单侧边框，不使用 border-radius（有意为之：圆角需四边均有边框）*/
-  /*border-left: 4px solid var(--callout-border);
+  /*border-left: 4px solid var(--wksp-callout-border);
   border-radius: 0px 4px 4px 0px; */
 
 	/*样式二：四边圆角，没有左侧指示条*/
   border-radius: 4px;
 
-  background-color: var(--callout-bg);
-  color: var(--callout-fg);
+  background-color: var(--wksp-callout-bg);
+  color: var(--wksp-callout-fg);
 }
 
 /* 浅色模式阴影 */
-.callout[data-color-scheme="light"] {
+.wksp-callout[data-wksp-callout-scheme="light"] {
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
 }
 
 /* 深色模式改用内描边替代阴影 */
-.callout[data-color-scheme="dark"] {
+.wksp-callout[data-wksp-callout-scheme="dark"] {
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
 }
 
 /* ---- 图标 -------------------------------------------- */
-.callout-icon {
+.wksp-callout-icon {
   grid-area: icon;
   align-self: center;       /* 与标题文字垂直居中对齐 */
   line-height: 0;           /* 消除 SVG 下方的 inline gap */
@@ -50,13 +57,13 @@ type: text/css
   opacity: 0.85;
 }
 
-.callout-icon > svg {
+.wksp-callout-icon > svg {
   width: 1.25em;
   height: 1.25em;
 }
 
 /* ---- 标题 -------------------------------------------- */
-.callout-title {
+.wksp-callout-title {
   grid-area: title;
   align-self: center;       /* 与图标垂直居中对齐 */
   font-weight: 600;
@@ -66,72 +73,72 @@ type: text/css
 }
 
 /* ---- 内容 -------------------------------------------- */
-.callout-content {
+.wksp-callout-content {
   grid-area: content;
   font-size: 0.95em;
   line-height: 1.65;
 }
 
 /* 消除内容区首尾元素的多余外边距，避免与容器 padding 叠加 */
-.callout-content > :first-child { margin-top: 0; }
-.callout-content > :last-child  { margin-bottom: 0; }
+.wksp-callout-content > :first-child { margin-top: 0; }
+.wksp-callout-content > :last-child  { margin-bottom: 0; }
 
 /* ================================================================
    各 type 配色 — 浅色模式
    ================================================================ */
 
-.callout[data-callout-type="warning"][data-color-scheme="light"] {
-  --callout-bg:     #fff3e0;
-  --callout-border: #ffab40;
-  --callout-fg:     #663c00;
+.wksp-callout[data-wksp-callout-type="warning"][data-wksp-callout-scheme="light"] {
+  --wksp-callout-bg:     #fff3e0;
+  --wksp-callout-border: #ffab40;
+  --wksp-callout-fg:     #663c00;
 }
-.callout[data-callout-type="caution"][data-color-scheme="light"] {
-  --callout-bg:     #ffebee;
-  --callout-border: #e57373;
-  --callout-fg:     #5f2120;
+.wksp-callout[data-wksp-callout-type="caution"][data-wksp-callout-scheme="light"] {
+  --wksp-callout-bg:     #ffebee;
+  --wksp-callout-border: #e57373;
+  --wksp-callout-fg:     #5f2120;
 }
-.callout[data-callout-type="tip"][data-color-scheme="light"] {
-  --callout-bg:     #e8f5e9;
-  --callout-border: #81c784;
-  --callout-fg:     #1b5e20;
+.wksp-callout[data-wksp-callout-type="tip"][data-wksp-callout-scheme="light"] {
+  --wksp-callout-bg:     #e8f5e9;
+  --wksp-callout-border: #81c784;
+  --wksp-callout-fg:     #1b5e20;
 }
-.callout[data-callout-type="note"][data-color-scheme="light"] {
-  --callout-bg:     #e3f2fd;
-  --callout-border: #64b5f6;
-  --callout-fg:     #0d47a1;
+.wksp-callout[data-wksp-callout-type="note"][data-wksp-callout-scheme="light"] {
+  --wksp-callout-bg:     #e3f2fd;
+  --wksp-callout-border: #64b5f6;
+  --wksp-callout-fg:     #0d47a1;
 }
-.callout[data-callout-type="important"][data-color-scheme="light"] {
-  --callout-bg:     #f3e5f5;
-  --callout-border: #9575cd;
-  --callout-fg:     #311b92;
+.wksp-callout[data-wksp-callout-type="important"][data-wksp-callout-scheme="light"] {
+  --wksp-callout-bg:     #f3e5f5;
+  --wksp-callout-border: #9575cd;
+  --wksp-callout-fg:     #311b92;
 }
 
 /* ================================================================
    各 type 配色 — 深色模式
    ================================================================ */
 
-.callout[data-callout-type="warning"][data-color-scheme="dark"] {
-  --callout-bg:     rgba(78, 52, 46, 0.25);
-  --callout-border: #ffab40;
-  --callout-fg:     #ffcc80;
+.wksp-callout[data-wksp-callout-type="warning"][data-wksp-callout-scheme="dark"] {
+  --wksp-callout-bg:     rgba(78, 52, 46, 0.25);
+  --wksp-callout-border: #ffab40;
+  --wksp-callout-fg:     #ffcc80;
 }
-.callout[data-callout-type="caution"][data-color-scheme="dark"] {
-  --callout-bg:     rgba(183, 28, 28, 0.2);
-  --callout-border: #e57373;
-  --callout-fg:     #ffcdd2;
+.wksp-callout[data-wksp-callout-type="caution"][data-wksp-callout-scheme="dark"] {
+  --wksp-callout-bg:     rgba(183, 28, 28, 0.2);
+  --wksp-callout-border: #e57373;
+  --wksp-callout-fg:     #ffcdd2;
 }
-.callout[data-callout-type="tip"][data-color-scheme="dark"] {
-  --callout-bg:     rgba(46, 125, 50, 0.2);
-  --callout-border: #81c784;
-  --callout-fg:     #c8e6c9;
+.wksp-callout[data-wksp-callout-type="tip"][data-wksp-callout-scheme="dark"] {
+  --wksp-callout-bg:     rgba(46, 125, 50, 0.2);
+  --wksp-callout-border: #81c784;
+  --wksp-callout-fg:     #c8e6c9;
 }
-.callout[data-callout-type="note"][data-color-scheme="dark"] {
-  --callout-bg:     rgba(21, 101, 192, 0.2);
-  --callout-border: #64b5f6;
-  --callout-fg:     #bbdefb;
+.wksp-callout[data-wksp-callout-type="note"][data-wksp-callout-scheme="dark"] {
+  --wksp-callout-bg:     rgba(21, 101, 192, 0.2);
+  --wksp-callout-border: #64b5f6;
+  --wksp-callout-fg:     #bbdefb;
 }
-.callout[data-callout-type="important"][data-color-scheme="dark"] {
-  --callout-bg:     rgba(69, 39, 160, 0.2);
-  --callout-border: #9575cd;
-  --callout-fg:     #d1c4e9;
+.wksp-callout[data-wksp-callout-type="important"][data-wksp-callout-scheme="dark"] {
+  --wksp-callout-bg:     rgba(69, 39, 160, 0.2);
+  --wksp-callout-border: #9575cd;
+  --wksp-callout-fg:     #d1c4e9;
 }

@@ -22,14 +22,14 @@ code-body: yes
 
 \function get-callout-title() [<title>!is[blank]else<get-default-title>]
 
-<div class="callout" data-callout-type=<<type>> data-color-scheme=<<get-color-scheme>>>
-	<div class="callout-icon">
+<div class="wksp-callout" data-wksp-callout-type=<<type>> data-wksp-callout-scheme=<<get-color-scheme>>>
+	<div class="wksp-callout-icon">
 		<$transclude $tiddler=<<get-callout-icon>>/>
 	</div>
-  <div class="callout-title">
+  <div class="wksp-callout-title">
 		<<get-callout-title>>
 	</div>
-  <div class="callout-content">
+  <div class="wksp-callout-content">
 		<$transclude $variable="text" $mode="block"/>
 	</div>
 </div>

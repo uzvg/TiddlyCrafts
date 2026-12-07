@@ -2,54 +2,131 @@ title: $:/plugins/uzvg/pix/stylesheets/pic.css
 tags: $:/tags/Stylesheet
 type: text/css
 
+/*
+	Pic：正文中的单图卡片
+
+	.pic-container            <figure>，1px 发丝线 + 2px 方角外框，
+	│                         包裹图片与图注
+	├─ .pic-wrapper           <a>，图片裁剪容器，四角 HUD 准星
+	│  └─ img
+	└─ .pic-caption           <figcaption>，图注：正文排版，居中，
+	                           与图片间以发丝线分隔（可选）
+
+	图注以保证可读性为先：继承正文字体，正常大小写，不做等宽处理。
+	装饰与 gallery / tiddler-feed 同一语言：外框为发丝线 + 方角，
+	图片四角带 HUD 准星；悬停 / 聚焦时边框点亮主题色、准星点亮、
+	卡片带主题色辉光，图片细幅缩放。
+	颜色只读 --tpc-* palette 变量，深浅 palette 自动适配。
+*/
+
 .pic-container {
+	--pic-radius: 2px;
+	--pic-bracket-len: 9px;
+	--pic-accent: var(--tpc-primary);
+	--pic-accent-line: color-mix(in srgb, var(--pic-accent), transparent 55%);
+	--pic-accent-tint: color-mix(in srgb, var(--pic-accent), transparent 84%);
+	--pic-accent-glow: color-mix(in srgb, var(--pic-accent), transparent 72%);
+	--pic-hairline: color-mix(in srgb, var(--tpc-foreground), transparent 85%);
+	--pic-hairline-strong: color-mix(in srgb, var(--tpc-foreground), transparent 65%);
+	--pic-secondary: color-mix(in srgb, var(--tpc-foreground) 72%, var(--tpc-page-background));
+
 	box-sizing: border-box;
 	display: flex;
 	flex-direction: column;
 	max-width: 720px;
 	margin: 0;
-	border: 1px solid var(--tpc-page-background);
-	border-radius: 5px 5px 0 0;
+	border: 1px solid var(--pic-hairline);
+	border-radius: var(--pic-radius);
+	overflow: hidden;
+	transition:
+		border-color .15s linear,
+		box-shadow .15s linear;
 }
 
-/* 没有 caption 时，卡片和图片底部与顶部一样保持圆角 */
-.pic-container:not(:has(> .pic-caption)) {
-	border-radius: 5px;
+.pic-container:is(:hover, :focus-within) {
+	border-color: var(--pic-accent-line);
+	box-shadow:
+		0 0 0 1px var(--pic-accent-tint),
+		0 0 18px -8px var(--pic-accent-glow);
+}
+
+/* 键盘聚焦时给整个卡片描边；放外框上避免被 overflow 裁剪 */
+.pic-container:has(.pic-wrapper:focus-visible) {
+	outline: 1px solid var(--pic-accent);
+	outline-offset: 2px;
 }
 
 .pic-wrapper {
+	position: relative;
 	display: block;
 	overflow: hidden;
-	border-radius: 5px 5px 0 0;
 }
 
-.pic-container > .pic-wrapper:last-child {
-	border-radius: 5px;
+/* HUD 角标：两组伪元素各画两个 L 形角，悬停时点亮为主题色 */
+.pic-wrapper::before,
+.pic-wrapper::after {
+	content: "";
+	position: absolute;
+	inset: 4px;
+	z-index: 1;
+	pointer-events: none;
+	color: var(--pic-hairline-strong);
+	background-repeat: no-repeat;
+	background-image:
+		linear-gradient(currentColor, currentColor),
+		linear-gradient(currentColor, currentColor),
+		linear-gradient(currentColor, currentColor),
+		linear-gradient(currentColor, currentColor);
+	background-size:
+		var(--pic-bracket-len) 1px,
+		1px var(--pic-bracket-len),
+		var(--pic-bracket-len) 1px,
+		1px var(--pic-bracket-len);
+	transition: color .15s linear;
+}
+
+.pic-wrapper::before {
+	background-position:
+		left top,
+		left top,
+		right bottom,
+		right bottom;
+}
+
+.pic-wrapper::after {
+	background-position:
+		right top,
+		right top,
+		left bottom,
+		left bottom;
+}
+
+.pic-container:is(:hover, :focus-within) .pic-wrapper::before,
+.pic-container:is(:hover, :focus-within) .pic-wrapper::after {
+	color: var(--pic-accent);
 }
 
 .pic-wrapper > img {
 	display: block;
 	width: 100%;
 	height: auto;
-	transform-origin: center bottom;
-	transition: transform 0.3s ease;
+	transition: transform .3s cubic-bezier(.2, .7, .3, 1);
 }
 
-.pic-wrapper:hover > img {
-	transform: scale(1.05);
+@media (hover: hover) {
+	.pic-wrapper:hover > img {
+		transform: scale(1.02);
+	}
 }
 
+/* 图注：跟随正文排版，与图片同框，发丝线分隔 */
 .pic-caption {
-	padding: 0.5em 1em;
+	padding: .55em .9em .6em;
+	border-top: 1px solid var(--pic-hairline);
 	text-align: center;
-	font-size: 0.9em;
-	line-height: 1;
-	color: color-mix(in oklab, var(--tpc-foreground) 70%, var(--tpc-page-background));
-	background-color: var(--tpc-page-background);
-}
-
-.pic-caption::before {
-	content: "⮞ ";
+	font-size: .8125rem;
+	line-height: 1.65;
+	color: var(--pic-secondary);
 }
 
 .pic-align-left {
@@ -81,6 +158,9 @@ type: text/css
 }
 
 @media (prefers-reduced-motion: reduce) {
+	.pic-container,
+	.pic-wrapper::before,
+	.pic-wrapper::after,
 	.pic-wrapper > img {
 		transition: none;
 	}

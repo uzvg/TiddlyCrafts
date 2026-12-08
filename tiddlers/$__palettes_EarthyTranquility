@@ -5,12 +5,16 @@ alert-highlight: #fcd86e
 alert-muted-foreground: #c5be9f
 background: #595959
 blockquote-bar: <<colour pre-background>>
-button-background: 
+button-background: #4E4E4E
 button-foreground: <<colour very-muted-foreground>>
-button-border: 
+button-border: #6B6B6B
 code-background: #EEEEEE1A
 code-border: <<colour code-background>>
 code-foreground: <<colour foreground>>
+diff-delete-background: #57302C
+diff-delete-foreground: #F2CCC5
+diff-insert-background: #2F4B37
+diff-insert-foreground: #D2E8D6
 dirty-indicator: #ed5123
 download-background: <<colour tiddler-link-foreground>>
 download-foreground: <<colour background>>
@@ -20,7 +24,7 @@ dropdown-background: <<colour background>>
 dropdown-border: <<colour dropdown-background>>
 dropdown-tab-background-selected: <<colour dropdown-background>>
 dropdown-tab-background: <<colour tab-background>>
-dropzone-background: <<colour sidebar-tiddler-link-foreground-hover>>
+dropzone-background: #F5EFCF88
 external-link-background-hover: inherit
 external-link-background-visited: inherit
 external-link-background: inherit
@@ -33,13 +37,14 @@ highlight-foreground: <<colour foreground>>
 message-background: #616161
 message-border: #727272
 message-foreground: <<colour foreground>>
-modal-backdrop: <<colour foreground>>
+modal-backdrop: #2B2B2B
 modal-background: <<colour tiddler-background>>
 modal-border: <<colour modal-background>>
 modal-footer-background: <<colour table-header-background>>
 modal-footer-border: <<colour modal-header-border>>
 modal-header-border: <<colour table-border>>
 muted-foreground: #b7b6b7
+network-activity-foreground: <<colour primary>>
 notification-background: <<colour background>>
 notification-border: <<colour primary>>
 page-background: #414141
@@ -63,7 +68,7 @@ sidebar-tab-border: <<colour sidebar-tab-background>>
 sidebar-tab-divider: <<colour sidebar-tab-border-selected>>
 sidebar-tab-foreground-selected: <<colour background>>
 sidebar-tab-foreground: <<colour page-background>>
-sidebar-tiddler-link-foreground-hover: <<colour sidebar-tiddler-link-foreground>>88
+sidebar-tiddler-link-foreground-hover: <<colour foreground>>
 sidebar-tiddler-link-foreground: <<colour tiddler-link-foreground>>
 site-title-foreground: <<colour foreground>>
 static-alert-foreground: <<colour muted-foreground>>
@@ -87,12 +92,12 @@ tiddler-controls-foreground: #A18A6E
 tiddler-editor-background: #545454
 tiddler-editor-border-image: #FFFFFF
 tiddler-editor-border: #707173
-tiddler-editor-fields-even: <<colour tiddler-controls-foreground>>88
+tiddler-editor-fields-even: #A18A6E88
 tiddler-editor-fields-odd: 
 tiddler-info-background: <<colour tiddler-editor-background>>
 tiddler-info-border: <<colour tiddler-info-background>>
 tiddler-info-tab-background: <<colour tiddler-info-background>>
-tiddler-link-background: transparent
+tiddler-link-background: <<colour background>>
 tiddler-link-foreground: #F5EFCF
 tiddler-subtitle-foreground: <<colour muted-foreground>>
 tiddler-title-foreground: <<colour foreground>>

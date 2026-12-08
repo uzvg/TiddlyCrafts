@@ -1,2 +1,7 @@
-title: $__palettes_Nightveil
-type: text/plain
+color-scheme: dark
+description: based on Vanilla
+list: #373735 #494A45 #fff5ce #668A90
+name: Nightveil
+tags: $:/tags/Palette
+title: $:/palettes/Nightveil
+type: application/x-tiddler-dictionary

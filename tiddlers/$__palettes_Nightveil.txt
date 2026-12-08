@@ -5,10 +5,16 @@ alert-highlight: #fd4845
 alert-muted-foreground: #737372
 background: #373735
 blockquote-bar: <<colour pre-background>>
+button-background: #494A45
+button-border: #5B5C58
 button-foreground: <<colour muted-foreground>>
 code-background: rgb(237 237 236 / .1)
 code-border: <<colour code-background>>
 code-foreground: <<colour foreground>>
+diff-delete-background: #512B28
+diff-delete-foreground: #F3CBC3
+diff-insert-background: #2C4633
+diff-insert-foreground: #CDE7D2
 dirty-indicator: #fd4845
 download-background: #9F663C
 download-foreground: <<colour foreground>>
@@ -31,7 +37,7 @@ highlight-foreground: <<colour foreground>>
 message-background: <<colour tiddler-background>>
 message-border: <<colour table-border>>
 message-foreground: <<colour foreground>>
-modal-backdrop: <<colour foreground>>
+modal-backdrop: #111312
 modal-background: <<colour tiddler-background>>
 modal-border: <<colour modal-background>>
 modal-footer-background: <<colour table-header-background>>
@@ -80,8 +86,8 @@ tag-background: #9F663C
 tag-foreground: <<colour foreground>>
 tiddler-background: #494A45
 tiddler-border: <<colour tiddler-background>>
-tiddler-controls-foreground-hover: #9F663C
-tiddler-controls-foreground-selected: #272725
+tiddler-controls-foreground-hover: #fff5ce
+tiddler-controls-foreground-selected: #F4AC3B
 tiddler-controls-foreground: #C19C80
 tiddler-editor-background: <<colour background>>
 tiddler-editor-border-image: #FFFFFF
@@ -91,7 +97,7 @@ tiddler-editor-fields-odd:
 tiddler-info-background: <<colour background>>
 tiddler-info-border: #323230
 tiddler-info-tab-background: <<colour tab-background-selected>>
-tiddler-link-background: transparent
+tiddler-link-background: <<colour background>>
 tiddler-link-foreground: #F4AC3B
 tiddler-subtitle-foreground: #A4A5A2
 tiddler-title-foreground: #668A90
@@ -105,4 +111,4 @@ toolbar-delete-button:
 toolbar-cancel-button: 
 toolbar-done-button: 
 untagged-background: #898986
-very-muted-foreground: #010001
+very-muted-foreground: #8A8578

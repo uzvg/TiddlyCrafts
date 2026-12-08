@@ -1,0 +1,143 @@
+alert-background: #FFF3E0
+alert-border: #E8A317
+alert-highlight: #9A6B00
+alert-muted-foreground: #806A38
+background: #FCF8F0
+blockquote-bar: #D2911C
+button-background: #F1E7D7
+button-border: #DCC9A6
+button-foreground: <<colour muted-foreground>>
+code-background: rgba(190,74,44,0.06)
+code-border: rgba(190,74,44,0.16)
+code-foreground: #7A3E1E
+diff-delete-background: rgba(196,61,46,0.12)
+diff-delete-foreground: #9E3327
+diff-equal-background:
+diff-equal-foreground: <<colour foreground>>
+diff-insert-background: rgba(31,157,99,0.12)
+diff-insert-foreground: #176B45
+diff-invisible-background:
+diff-invisible-foreground: <<colour muted-foreground>>
+dirty-indicator: #C43D2E
+download-background: #BE4A2C
+download-foreground: #FCF8F0
+dragger-background: <<colour foreground>>
+dragger-foreground: <<colour background>>
+dropdown-background: #FCF8F0
+dropdown-border: #DCC9A6
+dropdown-tab-background: #F5ECDC
+dropdown-tab-background-selected: #EFE2CC
+dropzone-background: rgba(190,74,44,0.14)
+external-link-background: inherit
+external-link-background-hover: inherit
+external-link-background-visited: inherit
+external-link-foreground: #1E6FB0
+external-link-foreground-hover: #A66A00
+external-link-foreground-visited: #7A5A3A
+footnote-target-background: #EFE2CC
+foreground: #3A2A1C
+highlight-background: #FDBA21
+highlight-foreground: #33220F
+message-background: #F7F0E4
+message-border: #E0D2BC
+message-foreground: <<colour foreground>>
+modal-backdrop: #1A120C
+modal-background: #FCF8F0
+modal-border: #D2C0A4
+modal-footer-background: #F5ECDC
+modal-footer-border: #E0D2BC
+modal-header-border: #EADCC6
+muted-foreground: #7D6448
+network-activity-foreground: #1F9D63
+notification-background: #F5ECDC
+notification-border: #D2C0A4
+page-background: #F5ECDC
+pre-background: #F7EFDF
+pre-border: #E0D2BC
+primary: #BE4A2C
+selection-background: rgba(190,74,44,0.16)
+selection-foreground: #33220F
+select-tag-background: #FCF8F0
+select-tag-foreground: <<colour foreground>>
+sidebar-button-foreground: <<colour button-foreground>>
+sidebar-controls-foreground: #7D6448
+sidebar-controls-foreground-hover: #BE4A2C
+sidebar-foreground: #5E4A38
+sidebar-foreground-shadow: transparent
+sidebar-muted-foreground: #7D6448
+sidebar-muted-foreground-hover: #3A2A1C
+sidebar-tab-background: #F1E7D7
+sidebar-tab-background-selected: #BE4A2C
+sidebar-tab-border: #E0D2BC
+sidebar-tab-border-selected: <<colour sidebar-tab-background-selected>>
+sidebar-tab-divider: #F5ECDC
+sidebar-tab-foreground: #6E5744
+sidebar-tab-foreground-selected: #FCF8F0
+sidebar-tiddler-link-foreground: #6E5744
+sidebar-tiddler-link-foreground-hover: #BE4A2C
+site-title-foreground: #33220F
+stability-deprecated: #C43D2E
+stability-experimental: #A66A00
+stability-legacy: #1E6FB0
+stability-stable: #1F9D63
+static-alert-foreground: <<colour muted-foreground>>
+tab-background: #F1E7D7
+tab-background-selected: #FCF8F0
+tab-border: #E0D2BC
+tab-border-selected: #E0D2BC
+tab-divider: #E0D2BC
+tab-foreground: #6E5744
+tab-foreground-selected: <<colour foreground>>
+table-border: #E0D2BC
+table-footer-background: #F1E7D7
+table-header-background: #F7F0E4
+tag-background: #E8A317
+tag-foreground: #33220F
+testcase-accent-level-1: #BE4A2C
+testcase-accent-level-2: #A66A00
+testcase-accent-level-3: #1F9D63
+tiddler-background: #FCF8F0
+tiddler-border: #E0D2BC
+tiddler-controls-foreground: #A8917A
+tiddler-controls-foreground-hover: #BE4A2C
+tiddler-controls-foreground-selected: #BE4A2C
+tiddler-editor-background: #FDFBF6
+tiddler-editor-border: #E0D2BC
+tiddler-editor-border-image: #FFFFFF
+tiddler-editor-fields-even: #F5ECDC
+tiddler-editor-fields-odd: #FBF7EF
+tiddler-info-background: #F7F0E4
+tiddler-info-border: #E0D2BC
+tiddler-info-tab-background: #F1E7D7
+tiddler-link-background: <<colour background>>
+tiddler-link-foreground: #BE4A2C
+tiddler-subtitle-foreground: #7D6448
+tiddler-title-foreground: #33220F
+toolbar-cancel-button:
+toolbar-close-button:
+toolbar-delete-button:
+toolbar-done-button:
+toolbar-edit-button:
+toolbar-info-button:
+toolbar-new-button:
+toolbar-options-button:
+toolbar-save-button:
+untagged-background: #A8917A
+very-muted-foreground: #A8917A
+wikilist-background: #F5ECDC
+wikilist-button-background: #EFE2CC
+wikilist-button-foreground: #3A2A1C
+wikilist-button-open: #1F9D63
+wikilist-button-open-hover: #176B45
+wikilist-button-remove: #C43D2E
+wikilist-button-remove-hover: #9E3327
+wikilist-button-reveal: #BE4A2C
+wikilist-button-reveal-hover: #8A3E1E
+wikilist-droplink-dragover: rgba(232,163,23,0.18)
+wikilist-info: #7D6448
+wikilist-item: #FCF8F0
+wikilist-title: #33220F
+wikilist-title-svg: <<colour wikilist-title>>
+wikilist-toolbar-background: #F7F0E4
+wikilist-toolbar-foreground: #7D6448
+wikilist-url: #A8917A

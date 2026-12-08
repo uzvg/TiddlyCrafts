@@ -1,0 +1,18 @@
+title: $:/languages/zh-Hans/plugins/uzvg/callout/Docs/Styling
+caption: 3. 样式与配色
+tags: $:/tcf/CalloutDoc
+order: 3
+
+\import $:/plugins/uzvg/callout/ui/readme-nav
+
+<<page-navigator>>
+
+!! 自动切换深浅配色
+
+<<tcf-clt tip "
+
+* 组件内置一套 ''科技 HUD'' 语义色板（浅色 / 深色两套）：warning 琥珀、caution 红、note 青、tip 绿、important 紫。
+* 面板底色、边框与竖条均由类型色和固定底色混合生成，不读取 `--tpc-*` 调色板变量，任意调色板下观感一致。
+* procedure 会读取当前调色板的 `color-scheme` 并注入 `data-tcf-clt-scheme`，切换深浅调色板时两套配色自动跟随切换。">>
+
+<<page-navigator>>

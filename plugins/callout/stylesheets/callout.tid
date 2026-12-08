@@ -3,142 +3,174 @@ tags: $:/tags/Stylesheet
 type: text/css
 
 /* ================================================================
-   callout — 通知提示块组件
+   callout — 提示信息块（科技 HUD 风格）
 
    DOM:
-   <div class="wksp-callout"
-        data-wksp-callout-type="warning|caution|note|tip|important"
-        data-wksp-callout-scheme="light|dark">      ← 由调色板自动注入
-     <div class="wksp-callout-icon">…</div>
-     <div class="wksp-callout-title">…</div>
-     <div class="wksp-callout-content">…</div>
+   <div class="tcf-clt"
+        data-tcf-clt-type="warning|caution|note|tip|important"
+        data-tcf-clt-scheme="light|dark">    ← 由 procedure 依调色板注入
+     <div class="tcf-clt-header">
+       <div class="tcf-clt-icon">…</div>
+       <div class="tcf-clt-title">…</div>
+     </div>
+     <div class="tcf-clt-content">…</div>
    </div>
+
+   配色：内置科技 HUD 语义色板，深色（霓虹）/ 浅色（高饱和）两套，
+   面板底色为不透明固定色 + 类型色混色，不依赖 --tpc-* 调色板变量，
+   任意调色板下观感一致；切换调色板时 procedure 重新注入 scheme 属性，
+   组件自动在两套配色间切换。
+
+   类型语义色：
+     warning   → 琥珀
+     caution   → 红
+     note      → 青
+     tip       → 绿
+     important → 紫（默认值）
+   面板 = 类型色混底 + 左侧 3px 类型色竖条 + 1px 类型色发丝线 + 2px 方角；
+   面板不占满整行，右侧留 2.5em 空白；
+   悬停 / 聚焦时竖条加宽至 4px 并带辉光，底色加深、边框提亮。
+   内部只用留白分隔，不加分隔线、准星等线性装饰。
    ================================================================ */
 
-.wksp-callout {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  grid-template-areas:
-    "icon title"
-    "content content";
-  /* icon 行与 content 行之间的纵向间距 */
-  row-gap: 0.5em;
-  /* icon 与 title 之间的横向间距 */
-  column-gap: 0.75em;
-  padding: 0.9em 1em;
+/* ================================================================
+   配色 token
+   ================================================================ */
 
-  /* 样式一：单侧边框，不使用 border-radius（有意为之：圆角需四边均有边框）*/
-  /*border-left: 4px solid var(--wksp-callout-border);
-  border-radius: 0px 4px 4px 0px; */
-
-	/*样式二：四边圆角，没有左侧指示条*/
-  border-radius: 4px;
-
-  background-color: var(--wksp-callout-bg);
-  color: var(--wksp-callout-fg);
+/* 浅色（默认；调色板缺少 color-scheme 字段时回退到浅色） */
+.tcf-clt {
+  --tcf-clt-scheme-bg: #ffffff;
+  --tcf-clt-scheme-text: #232b36;
+  --tcf-clt-hue-warning: #d97706;
+  --tcf-clt-hue-caution: #e11d48;
+  --tcf-clt-hue-note: #0891b2;
+  --tcf-clt-hue-tip: #059669;
+  --tcf-clt-hue-important: #7c3aed;
+  --tcf-clt-surface-strength: 8%;
+  --tcf-clt-surface-strength-hover: 15%;
+  --tcf-clt-hairline-strength: 30%;
 }
 
-/* 浅色模式阴影 */
-.wksp-callout[data-wksp-callout-scheme="light"] {
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+/* 深色 */
+.tcf-clt[data-tcf-clt-scheme="dark"] {
+  --tcf-clt-scheme-bg: #0b0f14;
+  --tcf-clt-scheme-text: #d6dee8;
+  --tcf-clt-hue-warning: #f5b83d;
+  --tcf-clt-hue-caution: #ff5d73;
+  --tcf-clt-hue-note: #4cd7f6;
+  --tcf-clt-hue-tip: #5ee6a8;
+  --tcf-clt-hue-important: #b69cff;
+  --tcf-clt-surface-strength: 15%;
+  --tcf-clt-surface-strength-hover: 25%;
+  --tcf-clt-hairline-strength: 35%;
 }
 
-/* 深色模式改用内描边替代阴影 */
-.wksp-callout[data-wksp-callout-scheme="dark"] {
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+/* ================================================================
+   组件
+   ================================================================ */
+
+.tcf-clt {
+  --tcf-clt-radius: 2px;
+  --tcf-clt-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
+  --tcf-clt-accent: var(--tcf-clt-hue-important);
+  --tcf-clt-surface: color-mix(in srgb, var(--tcf-clt-accent) var(--tcf-clt-surface-strength), var(--tcf-clt-scheme-bg));
+  --tcf-clt-surface-hover: color-mix(in srgb, var(--tcf-clt-accent) var(--tcf-clt-surface-strength-hover), var(--tcf-clt-scheme-bg));
+  --tcf-clt-hairline: color-mix(in srgb, var(--tcf-clt-accent) var(--tcf-clt-hairline-strength), transparent);
+  --tcf-clt-hairline-hover: color-mix(in srgb, var(--tcf-clt-accent) 55%, transparent);
+  --tcf-clt-accent-ink: color-mix(in srgb, var(--tcf-clt-accent) 75%, var(--tcf-clt-scheme-text));
+  --tcf-clt-accent-glow: color-mix(in srgb, var(--tcf-clt-accent), transparent 55%);
+
+  position: relative;
+  padding: 0.65em 0.95em 0.85em 1.05em;
+  border: 1px solid var(--tcf-clt-hairline);
+  border-radius: var(--tcf-clt-radius);
+  background: var(--tcf-clt-surface);
+  color: var(--tcf-clt-scheme-text);
+  max-width: calc(100% - 2.5em);
+  transition: background-color .15s linear, border-color .15s linear;
 }
 
-/* ---- 图标 -------------------------------------------- */
-.wksp-callout-icon {
-  grid-area: icon;
-  align-self: center;       /* 与标题文字垂直居中对齐 */
+.tcf-clt:is(:hover, :focus-within) {
+  background: var(--tcf-clt-surface-hover);
+  border-color: var(--tcf-clt-hairline-hover);
+}
+
+/* 左侧类型色竖条：满色静置，悬停 / 聚焦时加宽并带辉光 */
+.tcf-clt::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 3px;
+  border-start-start-radius: var(--tcf-clt-radius);
+  border-end-start-radius: var(--tcf-clt-radius);
+  background: var(--tcf-clt-accent);
+  transition: width .15s linear, box-shadow .15s linear;
+}
+
+.tcf-clt:is(:hover, :focus-within)::before {
+  width: 4px;
+  box-shadow: 0 0 10px -1px var(--tcf-clt-accent-glow);
+}
+
+/* ---- 标题行：图标 + 等宽大写类型标签 ---------------- */
+.tcf-clt-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+}
+
+.tcf-clt-icon {
+  display: flex;
+  flex: none;
   line-height: 0;           /* 消除 SVG 下方的 inline gap */
+  color: var(--tcf-clt-accent);
+}
+
+.tcf-clt-icon svg {
+  width: 1em;
+  height: 1em;
   fill: currentColor;
-  opacity: 0.85;
 }
 
-.wksp-callout-icon > svg {
-  width: 1.25em;
-  height: 1.25em;
-}
-
-/* ---- 标题 -------------------------------------------- */
-.wksp-callout-title {
-  grid-area: title;
-  align-self: center;       /* 与图标垂直居中对齐 */
+.tcf-clt-title {
+  min-width: 0;
+  color: var(--tcf-clt-accent-ink);
+  font-family: var(--tcf-clt-mono);
+  font-size: 0.6875rem;
   font-weight: 600;
-  font-size: 1em;
-  font-family: serif, "Noto Serif CJK SC", "宋体";
-  line-height: 1.3;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
 }
 
 /* ---- 内容 -------------------------------------------- */
-.wksp-callout-content {
-  grid-area: content;
-  font-size: 0.95em;
+.tcf-clt-content {
+  margin-top: 0.45em;
   line-height: 1.65;
 }
 
 /* 消除内容区首尾元素的多余外边距，避免与容器 padding 叠加 */
-.wksp-callout-content > :first-child { margin-top: 0; }
-.wksp-callout-content > :last-child  { margin-bottom: 0; }
+.tcf-clt-content > :first-child { margin-top: 0; }
+.tcf-clt-content > :last-child  { margin-bottom: 0; }
 
 /* ================================================================
-   各 type 配色 — 浅色模式
+   各 type 语义色 — 琥珀 / 红 / 青 / 绿 / 紫
    ================================================================ */
 
-.wksp-callout[data-wksp-callout-type="warning"][data-wksp-callout-scheme="light"] {
-  --wksp-callout-bg:     #fff3e0;
-  --wksp-callout-border: #ffab40;
-  --wksp-callout-fg:     #663c00;
-}
-.wksp-callout[data-wksp-callout-type="caution"][data-wksp-callout-scheme="light"] {
-  --wksp-callout-bg:     #ffebee;
-  --wksp-callout-border: #e57373;
-  --wksp-callout-fg:     #5f2120;
-}
-.wksp-callout[data-wksp-callout-type="tip"][data-wksp-callout-scheme="light"] {
-  --wksp-callout-bg:     #e8f5e9;
-  --wksp-callout-border: #81c784;
-  --wksp-callout-fg:     #1b5e20;
-}
-.wksp-callout[data-wksp-callout-type="note"][data-wksp-callout-scheme="light"] {
-  --wksp-callout-bg:     #e3f2fd;
-  --wksp-callout-border: #64b5f6;
-  --wksp-callout-fg:     #0d47a1;
-}
-.wksp-callout[data-wksp-callout-type="important"][data-wksp-callout-scheme="light"] {
-  --wksp-callout-bg:     #f3e5f5;
-  --wksp-callout-border: #9575cd;
-  --wksp-callout-fg:     #311b92;
-}
+.tcf-clt[data-tcf-clt-type="warning"] { --tcf-clt-accent: var(--tcf-clt-hue-warning); }
 
-/* ================================================================
-   各 type 配色 — 深色模式
-   ================================================================ */
+.tcf-clt[data-tcf-clt-type="caution"] { --tcf-clt-accent: var(--tcf-clt-hue-caution); }
 
-.wksp-callout[data-wksp-callout-type="warning"][data-wksp-callout-scheme="dark"] {
-  --wksp-callout-bg:     rgba(78, 52, 46, 0.25);
-  --wksp-callout-border: #ffab40;
-  --wksp-callout-fg:     #ffcc80;
-}
-.wksp-callout[data-wksp-callout-type="caution"][data-wksp-callout-scheme="dark"] {
-  --wksp-callout-bg:     rgba(183, 28, 28, 0.2);
-  --wksp-callout-border: #e57373;
-  --wksp-callout-fg:     #ffcdd2;
-}
-.wksp-callout[data-wksp-callout-type="tip"][data-wksp-callout-scheme="dark"] {
-  --wksp-callout-bg:     rgba(46, 125, 50, 0.2);
-  --wksp-callout-border: #81c784;
-  --wksp-callout-fg:     #c8e6c9;
-}
-.wksp-callout[data-wksp-callout-type="note"][data-wksp-callout-scheme="dark"] {
-  --wksp-callout-bg:     rgba(21, 101, 192, 0.2);
-  --wksp-callout-border: #64b5f6;
-  --wksp-callout-fg:     #bbdefb;
-}
-.wksp-callout[data-wksp-callout-type="important"][data-wksp-callout-scheme="dark"] {
-  --wksp-callout-bg:     rgba(69, 39, 160, 0.2);
-  --wksp-callout-border: #9575cd;
-  --wksp-callout-fg:     #d1c4e9;
+.tcf-clt[data-tcf-clt-type="note"]    { --tcf-clt-accent: var(--tcf-clt-hue-note); }
+
+.tcf-clt[data-tcf-clt-type="tip"]     { --tcf-clt-accent: var(--tcf-clt-hue-tip); }
+
+/* ---- 动效偏好 ---------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .tcf-clt,
+  .tcf-clt::before {
+    transition: none;
+  }
 }

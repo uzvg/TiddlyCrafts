@@ -1,0 +1,83 @@
+title: $:/languages/zh-Hans/plugins/uzvg/callout/Docs/Examples
+caption: 2. 示例与演示
+tags: $:/tcf/CalloutDoc
+order: 2
+
+\import $:/plugins/uzvg/callout/ui/readme-nav
+
+<<page-navigator>>
+
+!! 1. 使用默认标题
+
+```
+<<tcf-clt type:"note" text:"这是一个基础的笔记说明。">>
+
+<<tcf-clt type:"warning" text:"操作前请务必备份你的 Wiki 文件！">>
+```
+
+<<tcf-clt type:"note" text:"这是一个基础的笔记说明。">>
+
+<<tcf-clt type:"warning" text:"操作前请务必备份你的 Wiki 文件！">>
+
+!! 2. 自定义标题
+
+如果你觉得默认的 "Note" 或 "Tip" 太死板，可以手动传入 `title` 参数：
+
+```tw
+<<tcf-clt
+  type:"tip"
+  title:"小技巧"
+  text:"你可以按 `Ctrl+Enter` 快速保存当前条目。"
+>>
+```
+
+<<tcf-clt
+  type:"tip"
+  title:"小技巧"
+  text:"你可以按 `Ctrl+Enter` 快速保存当前条目。"
+>>
+
+!! 3. 包含 Wikitext
+
+你可以在`text`参数中加入列表、加粗或其他 TiddlyWiki 语法：
+
+```
+<<tcf-clt type:"important" text:"
+请确保你的 TiddlyWiki 版本在 ''v5.3.0'' 以上，否则可能：
+
+* 无法正常解析 Procedure
+* 样式渲染异常">>
+```
+
+<<tcf-clt type:"important" text:"
+请确保你的 TiddlyWiki 版本在 ''v5.3.0'' 以上，否则可能：
+
+* 无法正常解析 Procedure
+* 样式渲染异常">>
+
+!! 4. 位置参数
+
+除了命名参数，`tcf-clt` 也支持按位置传参：第一个参数是 `type`，第二个是 `text`。以下演示了全部 5 种预设类型：
+
+<<tcf-clt "warning" "Lorem ipsum dolor sit amet,">>
+
+<<tcf-clt "note" "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magnam aliquam quaerat voluptatem. Ut enim aeque doleamus animo, cum corpore dolemus, fieri tamen permagna accessio potest, si aliquod aeternum et infinitum impendere malum nobis opinemur. Quod idem licet transferre in voluptatem, ut postea variari.">>
+
+<<tcf-clt "tip" "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magnam aliquam quaerat voluptatem. Ut enim aeque doleamus animo, cum corpore dolemus, fieri tamen permagna accessio potest, si aliquod aeternum et infinitum impendere malum nobis opinemur. Quod idem licet transferre in voluptatem, ut postea variari.">>
+
+<<tcf-clt "important" "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magnam aliquam quaerat voluptatem. Ut enim aeque doleamus animo, cum corpore dolemus, fieri tamen permagna accessio potest, si aliquod aeternum et infinitum impendere malum nobis opinemur. Quod idem licet transferre in voluptatem, ut postea variari.">>
+
+<<tcf-clt "caution" "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magnam aliquam quaerat voluptatem. Ut enim aeque doleamus animo, cum corpore dolemus, fieri tamen permagna accessio potest, si aliquod aeternum et infinitum impendere malum nobis opinemur. Quod idem licet transferre in voluptatem, ut postea variari.">>
+
+!! 5. 多行内容（三引号）
+
+当内容较长或包含多行 Wikitext 时，可以用三引号 `"""..."""` 包裹：
+
+<<tcf-clt "tip"
+	"""This is the initializer panel for creating a youtube LiteratureNotes tiddler. To use it:
+
+# Paste the youtube-video's ''URL'' into your tiddlywiki
+# Click the `Untitled/text` link to navigat to the tiddler and access the Youbube initialization panel.
+""">>
+
+<<page-navigator>>

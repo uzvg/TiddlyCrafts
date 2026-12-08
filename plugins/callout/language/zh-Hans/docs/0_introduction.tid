@@ -1,0 +1,18 @@
+title: $:/languages/zh-Hans/plugins/uzvg/callout/Docs/Introduction
+caption: 0. 介绍
+tags: $:/tcf/CalloutDoc
+order: 0
+
+\import $:/plugins/uzvg/callout/ui/readme-nav
+
+<<page-navigator>>
+
+!! 重命名说明
+
+该 procedure 曾用名 `twks-alerter`，现更名为 `tcf-clt`。请将已有 tiddler 中的 `<<twks-alerter ...>>` 全部改为 `<<tcf-clt ...>>`。
+
+!! 1. 介绍
+
+`tcf-clt` 用于在页面中创建带有图标与标题的结构化提示信息块。它支持多种预设类型（如 warning、note、tip 等），可用于突出关键信息、补充说明或提供操作提示，从而提升内容的层次感与可读性。
+
+<<page-navigator>>

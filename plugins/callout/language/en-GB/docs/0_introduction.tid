@@ -1,0 +1,18 @@
+title: $:/languages/en-GB/plugins/uzvg/callout/Docs/Introduction
+caption: 0. Introduction
+tags: $:/tcf/CalloutDoc
+order: 0
+
+\import $:/plugins/uzvg/callout/ui/readme-nav
+
+<<page-navigator>>
+
+!! Renamed
+
+This procedure was previously called `twks-alerter`, and is now `tcf-clt`. Update existing calls in your tiddlers from `<<twks-alerter ...>>` to `<<tcf-clt ...>>`.
+
+!! 1. Introduction
+
+`tcf-clt` is used to create structured alert blocks with icons and titles within pages. It supports multiple preset types (such as warning, note, tip, etc.) to highlight critical information, provide supplementary explanations, or offer operational guidance, thereby enhancing the content's hierarchy and readability.
+
+<<page-navigator>>

@@ -2,7 +2,7 @@ title: $:/plugins/uzvg/callout/procedures/callout
 tags: $:/tags/Global
 code-body: yes
 
-\procedure callout(type,text,title)
+\procedure tcf-clt(type,text,title)
 \function get-color-scheme() [[$:/palette]get[text]get[color-scheme]]
 \function get-callout-icon()
 	[<type>match[warning]then[$:/core/images/warning]]
@@ -13,23 +13,25 @@ code-body: yes
 \end get-callout-icon
 
 \function get-default-title()
-	[<type>match[warning]then[Warning:]]
-	[<type>match[caution]then[Caution:]]
-	[<type>match[note]then[Note:]]
-	[<type>match[tip]then[Tip:]]
-	[<type>match[important]then[Important:]]
+	[<type>match[warning]then[Warning]]
+	[<type>match[caution]then[Caution]]
+	[<type>match[note]then[Note]]
+	[<type>match[tip]then[Tip]]
+	[<type>match[important]then[Important]]
 \end get-default-title
 
 \function get-callout-title() [<title>!is[blank]else<get-default-title>]
 
-<div class="wksp-callout" data-wksp-callout-type=<<type>> data-wksp-callout-scheme=<<get-color-scheme>>>
-	<div class="wksp-callout-icon">
-		<$transclude $tiddler=<<get-callout-icon>>/>
+<div class="tcf-clt" data-tcf-clt-type=<<type>> data-tcf-clt-scheme=<<get-color-scheme>>>
+	<div class="tcf-clt-header">
+		<div class="tcf-clt-icon">
+			<$transclude $tiddler=<<get-callout-icon>>/>
+		</div>
+		<div class="tcf-clt-title">
+			<<get-callout-title>>
+		</div>
 	</div>
-  <div class="wksp-callout-title">
-		<<get-callout-title>>
-	</div>
-  <div class="wksp-callout-content">
+	<div class="tcf-clt-content">
 		<$transclude $variable="text" $mode="block"/>
 	</div>
 </div>

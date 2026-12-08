@@ -1,0 +1,36 @@
+title: $:/languages/en-GB/plugins/uzvg/callout/Docs/Usage
+caption: 1. Usage
+tags: $:/tcf/CalloutDoc
+order: 1
+
+\import $:/plugins/uzvg/callout/ui/readme-nav
+
+<<page-navigator>>
+
+!! 1. Usage Syntax
+
+This plugin is invoked as a `procedure`. You can use TiddlyWiki's standard macro call syntax:
+
+```
+<<tcf-clt type:"type" text:"content body" title:"custom title (optional)">>
+```
+
+!! 2. Parameter Reference
+
+The component accepts three core parameters, detailed as follows:
+
+| !Parameter | !Required | !Description |
+|`type` | Yes | Specifies the type of the alert block, determining the icon, default title, and styling color. |
+|`text` | Yes | The detailed content displayed within the alert block. Supports Wikitext. |
+|`title` | No | Overrides the default title. If omitted, the default name for the corresponding type is displayed. |
+
+The plugin includes 5 preset types, each with a corresponding icon:
+
+| !Type | !Default Title | !Corresponding Icon (Core Icon) |
+|`note` |''Note'' |`$:/core/images/info-button` |
+|`tip` |''Tip'' |`$:/core/images/tip` |
+|`important` |''Important'' |`$:/core/images/info-button` |
+|`warning` |''Warning'' |`$:/core/images/warning` |
+|`caution` |''Caution'' |`$:/core/images/warning` |
+
+<<page-navigator>>

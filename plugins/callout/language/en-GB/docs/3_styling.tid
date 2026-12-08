@@ -1,0 +1,18 @@
+title: $:/languages/en-GB/plugins/uzvg/callout/Docs/Styling
+caption: 3. Styling
+tags: $:/tcf/CalloutDoc
+order: 3
+
+\import $:/plugins/uzvg/callout/ui/readme-nav
+
+<<page-navigator>>
+
+!! Automatic Theme Switching
+
+<<tcf-clt tip "
+
+* The component ships its own ''tech HUD'' semantic palette with two schemes: amber for warning, red for caution, cyan for note, green for tip and violet for important.
+* Panel backgrounds, borders and the left bar are mixed from the type colour and a fixed base colour, independent of the palette's `--tpc-*` variables, so the look stays consistent under any palette.
+* The procedure reads the active palette's `color-scheme` and injects `data-tcf-clt-scheme`, so the two schemes switch automatically when you change between light and dark palettes.">>
+
+<<page-navigator>>

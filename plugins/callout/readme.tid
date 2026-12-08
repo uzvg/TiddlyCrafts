@@ -8,3 +8,9 @@ title: $:/plugins/uzvg/callout/readme
 \end
 
 <<lingo "plugins/uzvg/callout/readme">>
+
+<style>
+.tc-tab-buttons.tc-vertical button {
+    text-align: start;
+  }
+</style>

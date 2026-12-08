@@ -1,0 +1,83 @@
+title: $:/languages/en-GB/plugins/uzvg/callout/Docs/Examples
+caption: 2. Examples
+tags: $:/tcf/CalloutDoc
+order: 2
+
+\import $:/plugins/uzvg/callout/ui/readme-nav
+
+<<page-navigator>>
+
+!! 1. Using Default Titles
+
+```
+<<tcf-clt type:"note" text:"This is a basic note explanation.">>
+
+<<tcf-clt type:"warning" text:"Be sure to back up your Wiki file before proceeding!">>
+```
+
+<<tcf-clt type:"note" text:"This is a basic note explanation.">>
+
+<<tcf-clt type:"warning" text:"Be sure to back up your Wiki file before proceeding!">>
+
+!! 2. Custom Titles
+
+If you find the default "Note" or "Tip" too rigid, you can manually pass the `title` parameter:
+
+```tw
+<<tcf-clt
+  type:"tip"
+  title:"Pro Tip"
+  text:"You can press `Ctrl+Enter` to quickly save the current tiddler."
+>>
+```
+
+<<tcf-clt
+  type:"tip"
+  title:"Pro Tip"
+  text:"You can press `Ctrl+Enter` to quickly save the current tiddler."
+>>
+
+!! 3. Containing Wikitext
+
+You can include lists, bold text, or other TiddlyWiki syntax within the `text` parameter:
+
+```
+<<tcf-clt type:"important" text:"
+Please ensure your TiddlyWiki version is ''v5.3.0'' or above, otherwise you may encounter:
+
+* Failure to parse Procedures correctly
+* Abnormal style rendering">>
+```
+
+<<tcf-clt type:"important" text:"
+Please ensure your TiddlyWiki version is ''v5.3.0'' or above, otherwise you may encounter:
+
+* Failure to parse Procedures correctly
+* Abnormal style rendering">>
+
+!! 4. Positional Arguments
+
+Besides named arguments, `tcf-clt` also accepts positional arguments: the first is `type`, the second is `text`. The following showcases all 5 preset types:
+
+<<tcf-clt "warning" "Lorem ipsum dolor sit amet,">>
+
+<<tcf-clt "note" "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magnam aliquam quaerat voluptatem. Ut enim aeque doleamus animo, cum corpore dolemus, fieri tamen permagna accessio potest, si aliquod aeternum et infinitum impendere malum nobis opinemur. Quod idem licet transferre in voluptatem, ut postea variari.">>
+
+<<tcf-clt "tip" "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magnam aliquam quaerat voluptatem. Ut enim aeque doleamus animo, cum corpore dolemus, fieri tamen permagna accessio potest, si aliquod aeternum et infinitum impendere malum nobis opinemur. Quod idem licet transferre in voluptatem, ut postea variari.">>
+
+<<tcf-clt "important" "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magnam aliquam quaerat voluptatem. Ut enim aeque doleamus animo, cum corpore dolemus, fieri tamen permagna accessio potest, si aliquod aeternum et infinitum impendere malum nobis opinemur. Quod idem licet transferre in voluptatem, ut postea variari.">>
+
+<<tcf-clt "caution" "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magnam aliquam quaerat voluptatem. Ut enim aeque doleamus animo, cum corpore dolemus, fieri tamen permagna accessio potest, si aliquod aeternum et infinitum impendere malum nobis opinemur. Quod idem licet transferre in voluptatem, ut postea variari.">>
+
+!! 5. Multiline Content (Triple Quotes)
+
+For longer content or multiline Wikitext, wrap the text in triple quotes `"""..."""`:
+
+<<tcf-clt "tip"
+	"""This is the initializer panel for creating a youtube LiteratureNotes tiddler. To use it:
+
+# Paste the youtube-video's ''URL'' into your tiddlywiki
+# Click the `Untitled/text` link to navigat to the tiddler and access the Youbube initialization panel.
+""">>
+
+<<page-navigator>>

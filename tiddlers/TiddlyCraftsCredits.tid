@@ -1,7 +1,7 @@
 caption: Credit
 created: 20260416191348776
 creator: uzvg
-modified: 20261120122335329
+modified: 20261208180856490
 modifier: uzvg
 order: 3
 parent: Home
@@ -18,7 +18,7 @@ type: text/vnd.tiddlywiki
 	<td>Color Scheme</td>
 </thead>
 
-<$list filter="[all[tiddlers]tag[$:/tags/Palette]has[list]!is[draft]]">
+<$list filter="[all[tiddlers]tag[$:/tags/Palette]has[list]!is[draft]!author[uzvg]]">
 	<$let
 		name={{{ [<currentTiddler>get[name]] }}}
 		description={{{ [<currentTiddler>get[description]] }}}

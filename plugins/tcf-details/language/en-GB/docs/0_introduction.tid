@@ -1,0 +1,34 @@
+title: $:/languages/en-GB/plugins/uzvg/tcf-details/Docs/Introduction
+caption: 0. Introduction
+tags: $:/tcf/detailsDoc
+order: 0
+
+\import $:/plugins/uzvg/tcf-details/ui/readme-nav
+
+<<page-navigator>>
+
+`$tcf.details` is a collapsible panel implemented in pure WikiText. It hides content you do not need right now: click the title to expand, click again to collapse.
+
+It is a good fit for long explanations, supplementary material, code snippets, or anything you only want to see on demand. It works like HTML's `<details>`, but runs entirely inside TiddlyWiki, with customizable titles, icons and styles.
+
+!! 1. What problem does it solve?
+
+As a page grows, it becomes hard for readers to spot the important part at a glance. Folding away secondary content lets the key points show first and keeps everything else one click away.
+
+Three direct benefits:
+
+* ''Cleaner pages'': long content stays collapsed and does not interrupt reading.
+* ''Rendered on demand'': the content is not rendered while collapsed, so even heavy material costs nothing until expanded.
+* ''Works anywhere'': any tiddler, any position—tiddler text, sidebar, custom pages.
+
+!! 2. A quick look
+
+Here is a working panel. Click the title to try it:
+
+<$tcf.details summary="Click to expand">
+This panel is rendered by the plugin. You can only see this content after expanding it.
+</$tcf.details>
+
+The next chapter shows how to install it.
+
+<<page-navigator>>

@@ -1,0 +1,24 @@
+title: $:/languages/zh-Hans/plugins/uzvg/tcf-details/Docs/Installation
+caption: 1. 安装
+tags: $:/tcf/detailsDoc
+order: 1
+
+\import $:/plugins/uzvg/tcf-details/ui/readme-nav
+
+<<page-navigator>>
+
+!! 1. 安装插件
+
+安装方式与 TiddlyCrafts 的其他插件相同，见 [[TiddlyCrafts 首页|https://plugins.uzvg.site]] 的「安装」一节：插件库、拖放、Node.js 三种方式任选一种即可。
+
+!! 2. 确认安装成功
+
+打开''控制面板'' ➡ ''插件''，确认列表中已出现 ''tcf-details''，并标记为 ''STABLE''。
+
+安装后不需要任何配置，`$tcf.details` 立刻可以在任意 tiddler 中使用。
+
+!! 3. 版本要求
+
+需要 TiddlyWiki v5.3.8 或更高版本。
+
+<<page-navigator>>

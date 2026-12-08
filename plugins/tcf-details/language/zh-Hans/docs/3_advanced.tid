@@ -1,0 +1,109 @@
+title: $:/languages/zh-Hans/plugins/uzvg/tcf-details/Docs/Advanced
+caption: 3. 进阶用法
+tags: $:/tcf/detailsDoc
+order: 3
+
+\import $:/plugins/uzvg/tcf-details/ui/readme-nav
+
+<<page-navigator>>
+
+!! 1. 默认展开
+
+默认情况下面板是折叠的。如果某段内容对理解页面必不可少，可以设置 `initialState="expanded"`，让它在打开页面时就可见：
+
+```wikitext
+<$tcf.details summary="默认展开的面板" initialState="expanded">
+这段内容默认可见。
+</$tcf.details>
+```
+
+<$tcf.details summary="默认展开的面板" initialState="expanded">
+这段内容默认可见。
+</$tcf.details>
+
+用户之后仍可以手动收起。
+
+!! 2. 自定义标题与图标
+
+展开和折叠可以显示不同的标题。`summary` 用于折叠时，`collapsedSummary` 用于展开时；图标同理，分别由 `expandIcon` 和 `collapseIcon` 指定：
+
+```wikitext
+<$tcf.details
+  summary="查看详情："
+  collapsedSummary="收起详情："
+  expandIcon="$:/core/images/chevron-right"
+  collapseIcon="$:/core/images/chevron-down">
+这里是详细内容。
+</$tcf.details>
+```
+
+<$tcf.details
+  summary="查看详情："
+  collapsedSummary="收起详情："
+  expandIcon="$:/core/images/chevron-right"
+  collapseIcon="$:/core/images/chevron-down">
+这里是详细内容。
+</$tcf.details>
+
+!! 3. 同一页面放多个面板
+
+每个面板都自动拥有独立的状态，即使都使用默认参数，同一页面的多个实例也不会互相影响，不需要手动区分。
+
+`state` 用来指定状态 tiddler 的基础名称。生成的状态 tiddler 会在这个名称后附加一段实例后缀，所以不同实例依然互不干扰：
+
+```wikitext
+<$tcf.details summary="面板 A" state="$:/state/tcf/details/panel-a">
+面板 A 的内容。
+</$tcf.details>
+
+<$tcf.details summary="面板 B" state="$:/state/tcf/details/panel-b">
+面板 B 的内容。
+</$tcf.details>
+```
+
+<$tcf.details summary="面板 A" state="$:/state/tcf/details/panel-a">
+面板 A 的内容。
+</$tcf.details>
+
+<$tcf.details summary="面板 B" state="$:/state/tcf/details/panel-b">
+面板 B 的内容。
+</$tcf.details>
+
+!! 4. 折叠代码块
+
+面板可以包裹代码块，适合在正文里收起冗长的示例：
+
+```wikitext
+<$tcf.details summary="查看 SQL 示例" initialState="expanded">
+  <$codeblock
+    code="""SELECT * FROM users WHERE deleted = false"""
+    language="sql"/>
+</$tcf.details>
+```
+
+<$tcf.details summary="查看 SQL 示例" initialState="expanded">
+  <$codeblock
+    code="""SELECT * FROM users WHERE deleted = false"""
+    language="sql"/>
+</$tcf.details>
+
+!! 5. 自定义样式
+
+插件自带一套最简样式：标题行占满宽度、左对齐、无边框，内容区有左右留白。需要调整时，不必改插件，传入自己的 CSS 类即可：
+
+* `triggerClass`：标题按钮。
+* `triggerWrapperClass`：标题按钮的外层容器。
+* `contentClass`：展开后的内容区域。
+
+```wikitext
+<$tcf.details
+  summary="自定义样式"
+  triggerClass="my-trigger"
+  contentClass="my-content">
+内容。
+</$tcf.details>
+```
+
+然后在样式表中为 `my-trigger`、`my-content` 写规则即可。
+
+<<page-navigator>>

@@ -1,0 +1,34 @@
+title: $:/languages/zh-Hans/plugins/uzvg/tcf-details/Docs/Introduction
+caption: 0. 介绍
+tags: $:/tcf/detailsDoc
+order: 0
+
+\import $:/plugins/uzvg/tcf-details/ui/readme-nav
+
+<<page-navigator>>
+
+`$tcf.details` 是一个用纯 WikiText 实现的折叠面板，用来把页面上暂时不需要看的内容收起来：点击标题展开，再点一次收起。
+
+它适合放长说明、附加资料、代码片段，或任何「需要时才看」的内容。用法与 HTML 的 `<details>` 相似，但完全运行在 TiddlyWiki 里，标题、图标和样式都可以自定义。
+
+!! 1. 它解决什么问题
+
+页面上的内容越堆越多时，读者很难一眼找到重点。把次要内容折叠起来，可以让重点先被看到，其余内容留到需要时再展开。
+
+它带来三个直接的好处：
+
+* ''页面更清爽''：长内容默认收起，阅读时不被次要信息打断。
+* ''内容按需渲染''：折叠时内容不会被渲染，展开后才计算和显示，重内容也不会拖慢初次阅读。
+* ''随处可用''：任何 tiddler、任何位置都能放，包括条目正文、侧边栏和自定义页面。
+
+!! 2. 先看一眼
+
+下面就是一个可用的面板，点击标题试试：
+
+<$tcf.details summary="点击展开示例">
+这个面板由本插件渲染。展开后才会看到这段内容。
+</$tcf.details>
+
+下一章介绍如何安装。
+
+<<page-navigator>>

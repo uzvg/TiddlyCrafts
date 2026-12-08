@@ -1,0 +1,30 @@
+title: $:/languages/zh-Hans/plugins/uzvg/tcf-details/Docs/Developments
+caption: 4. 开发
+tags: $:/tcf/detailsDoc
+order: 4
+
+\import $:/plugins/uzvg/tcf-details/ui/readme-nav
+
+<<page-navigator>>
+
+!! 1. 项目状态
+
+插件已标记为 ''STABLE''。`$tcf.details` 只使用 TiddlyWiki 核心的 `$reveal`、`$button`、`$qualify` 等组件，没有额外的 JavaScript 模块。
+
+!! 2. 源码结构
+
+| !路径 | !内容 |
+|`widgets/tcf-details.tid` |`$tcf.details` 组件定义：展开/折叠逻辑与参数处理 |
+|`stylesheets/tcf-details.tid` |默认样式 |
+|`language/zh-Hans/docs/`、`language/en-GB/docs/` |你正在阅读的这份指南 |
+|`ui/readme-nav.tid` |本指南的分章导航 |
+
+想修改组件行为，先看 `widgets/tcf-details.tid`；只想调整外观，则看 `stylesheets/` 或通过上面的 CSS 类覆盖。
+
+!! 3. 反馈与贡献
+
+* TiddlyWiki 端源码位于 [[uzvg/TiddlyCrafts|https://github.com/uzvg/TiddlyCrafts]]
+* 欢迎在 [[uzvg/TiddlyCrafts/issues|https://github.com/uzvg/TiddlyCrafts/issues]] 反馈问题。
+* 欢迎在 [[TiddlyCrafts discussions|https://github.com/uzvg/TiddlyCrafts/discussions]] 交流讨论。
+
+<<page-navigator>>

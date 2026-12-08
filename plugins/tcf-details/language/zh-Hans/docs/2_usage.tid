@@ -1,0 +1,63 @@
+title: $:/languages/zh-Hans/plugins/uzvg/tcf-details/Docs/Usage
+caption: 2. 使用方法
+tags: $:/tcf/detailsDoc
+order: 2
+
+\import $:/plugins/uzvg/tcf-details/ui/readme-nav
+
+<<page-navigator>>
+
+!! 1. 基本用法
+
+`$tcf.details` 是带内容的组件，需要用成对的开闭标签，内容写在标签之间：
+
+```wikitext
+<$tcf.details summary="点击展开">
+这里放折叠的内容，支持任意 WikiText。
+</$tcf.details>
+```
+
+渲染结果：
+
+<$tcf.details summary="点击展开">
+这里放折叠的内容，支持任意 WikiText。
+</$tcf.details>
+
+`summary` 是折叠时显示的标题。省略时显示默认值 `Summary:`；正式使用时建议总是写一个贴合内容的标题。
+
+!! 2. 参数
+
+| !参数 | !类型 | !默认值 | !说明 |
+|`summary` |字符串 |`Summary:` |折叠时显示的标题文本 |
+|`collapsedSummary` |字符串 |继承 `summary` |展开时显示的标题文本；未设置则回退到 `summary` |
+|`expandIcon` |条目标题 |`$:/core/images/right-arrow` |折叠时显示的图标（向右箭头） |
+|`collapseIcon` |条目标题 |`$:/core/images/down-arrow` |展开时显示的图标（向下箭头） |
+|`initialState` |字符串 |`collapsed` |初始状态，取 `collapsed`（折叠）或 `expanded`（展开） |
+|`state` |条目标题 |`$:/state/tcf/details` |状态 tiddler 的基础名称，一般无需修改 |
+|`triggerClass` |CSS 类名 |`tcf-details-trigger` |触发按钮（标题行）的 CSS 类 |
+|`triggerWrapperClass` |CSS 类名 |无 |触发按钮外层容器的 CSS 类 |
+|`contentClass` |CSS 类名 |`tcf-details-body` |内容区域的 CSS 类 |
+
+`expandIcon` 和 `collapseIcon` 的值是图片 tiddler 的标题，可以换成核心图标，也可以换成你自己的图片条目。
+
+!! 3. 内容可以是什么
+
+标题和内容之间的部分支持完整的 WikiText，包括列表、表格、图片、链接和嵌套组件。唯一的变化是：折叠时它不会被渲染，展开后才出现。
+
+例如把一段列表收起来：
+
+```wikitext
+<$tcf.details summary="查看清单">
+* 第一项
+* 第二项
+* 第三项
+</$tcf.details>
+```
+
+<$tcf.details summary="查看清单">
+* 第一项
+* 第二项
+* 第三项
+</$tcf.details>
+
+<<page-navigator>>

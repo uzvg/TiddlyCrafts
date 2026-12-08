@@ -8,3 +8,9 @@ title: $:/plugins/uzvg/tcf-details/readme
 \end
 
 <<lingo "plugins/uzvg/tcf-details/readme">>
+
+<style>
+.tc-tab-buttons.tc-vertical button {
+    text-align: start;
+  }
+</style>

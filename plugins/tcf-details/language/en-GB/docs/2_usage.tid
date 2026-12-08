@@ -1,0 +1,63 @@
+title: $:/languages/en-GB/plugins/uzvg/tcf-details/Docs/Usage
+caption: 2. Usage
+tags: $:/tcf/detailsDoc
+order: 2
+
+\import $:/plugins/uzvg/tcf-details/ui/readme-nav
+
+<<page-navigator>>
+
+!! 1. Basic usage
+
+`$tcf.details` is a content widget, so it needs a pair of opening and closing tags with the content in between:
+
+```wikitext
+<$tcf.details summary="Click to expand">
+Put the collapsible content here. Any WikiText is supported.
+</$tcf.details>
+```
+
+Result:
+
+<$tcf.details summary="Click to expand">
+Put the collapsible content here. Any WikiText is supported.
+</$tcf.details>
+
+`summary` is the title shown while collapsed. It defaults to `Summary:`; in real use, always write a title that matches the content.
+
+!! 2. Parameters
+
+| !Parameter | !Type | !Default | !Description |
+|`summary` |string |`Summary:` |Title text shown while collapsed |
+|`collapsedSummary` |string |inherits `summary` |Title text shown while expanded; falls back to `summary` |
+|`expandIcon` |tiddler title |`$:/core/images/right-arrow` |Icon shown while collapsed (right arrow) |
+|`collapseIcon` |tiddler title |`$:/core/images/down-arrow` |Icon shown while expanded (down arrow) |
+|`initialState` |string |`collapsed` |Initial state: `collapsed` or `expanded` |
+|`state` |tiddler title |`$:/state/tcf/details` |Base name of the state tiddler; usually left alone |
+|`triggerClass` |CSS class |`tcf-details-trigger` |CSS class of the trigger button (title row) |
+|`triggerWrapperClass` |CSS class |none |CSS class of the trigger's outer wrapper |
+|`contentClass` |CSS class |`tcf-details-body` |CSS class of the content area |
+
+`expandIcon` and `collapseIcon` take the title of an image tiddler, so you can use a core icon or your own image tiddler.
+
+!! 3. What can go inside?
+
+Everything between the tags supports full WikiText: lists, tables, images, links and nested widgets. The only difference is that it is not rendered while collapsed and appears once expanded.
+
+For example, fold away a list:
+
+```wikitext
+<$tcf.details summary="Show the checklist">
+* First item
+* Second item
+* Third item
+</$tcf.details>
+```
+
+<$tcf.details summary="Show the checklist">
+* First item
+* Second item
+* Third item
+</$tcf.details>
+
+<<page-navigator>>

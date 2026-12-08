@@ -1,0 +1,109 @@
+title: $:/languages/en-GB/plugins/uzvg/tcf-details/Docs/Advanced
+caption: 3. Advanced Usage
+tags: $:/tcf/detailsDoc
+order: 3
+
+\import $:/plugins/uzvg/tcf-details/ui/readme-nav
+
+<<page-navigator>>
+
+!! 1. Expanded by default
+
+Panels are collapsed by default. If a piece of content is essential to understanding the page, set `initialState="expanded"` so it is visible on load:
+
+```wikitext
+<$tcf.details summary="Panel expanded by default" initialState="expanded">
+This content is visible by default.
+</$tcf.details>
+```
+
+<$tcf.details summary="Panel expanded by default" initialState="expanded">
+This content is visible by default.
+</$tcf.details>
+
+The user can still collapse it manually.
+
+!! 2. Custom titles and icons
+
+Expanded and collapsed states can show different titles. `summary` is used while collapsed and `collapsedSummary` while expanded; the icons follow the same pattern via `expandIcon` and `collapseIcon`:
+
+```wikitext
+<$tcf.details
+  summary="View details:"
+  collapsedSummary="Collapse details:"
+  expandIcon="$:/core/images/chevron-right"
+  collapseIcon="$:/core/images/chevron-down">
+Here is the detailed content.
+</$tcf.details>
+```
+
+<$tcf.details
+  summary="View details:"
+  collapsedSummary="Collapse details:"
+  expandIcon="$:/core/images/chevron-right"
+  collapseIcon="$:/core/images/chevron-down">
+Here is the detailed content.
+</$tcf.details>
+
+!! 3. Multiple panels on one page
+
+Every panel automatically has its own state. Even with default parameters, multiple instances on the same page do not interfere with each other, so no manual separation is needed.
+
+`state` sets the base name for the state tiddler. The generated state tiddler gets an instance suffix appended, so different instances still stay independent:
+
+```wikitext
+<$tcf.details summary="Panel A" state="$:/state/tcf/details/panel-a">
+Content of Panel A.
+</$tcf.details>
+
+<$tcf.details summary="Panel B" state="$:/state/tcf/details/panel-b">
+Content of Panel B.
+</$tcf.details>
+```
+
+<$tcf.details summary="Panel A" state="$:/state/tcf/details/panel-a">
+Content of Panel A.
+</$tcf.details>
+
+<$tcf.details summary="Panel B" state="$:/state/tcf/details/panel-b">
+Content of Panel B.
+</$tcf.details>
+
+!! 4. Folding code blocks
+
+A panel can wrap a code block, which is handy for keeping long examples out of the way:
+
+```wikitext
+<$tcf.details summary="Show the SQL example" initialState="expanded">
+  <$codeblock
+    code="""SELECT * FROM users WHERE deleted = false"""
+    language="sql"/>
+</$tcf.details>
+```
+
+<$tcf.details summary="Show the SQL example" initialState="expanded">
+  <$codeblock
+    code="""SELECT * FROM users WHERE deleted = false"""
+    language="sql"/>
+</$tcf.details>
+
+!! 5. Custom styling
+
+The plugin ships a minimal stylesheet: the title row fills the width, is left-aligned and has no border, and the content area has horizontal padding. To adjust it, pass your own CSS classes instead of editing the plugin:
+
+* `triggerClass`: the title button.
+* `triggerWrapperClass`: the outer wrapper of the title button.
+* `contentClass`: the expanded content area.
+
+```wikitext
+<$tcf.details
+  summary="Custom styling"
+  triggerClass="my-trigger"
+  contentClass="my-content">
+Content.
+</$tcf.details>
+```
+
+Then write rules for `my-trigger` and `my-content` in your stylesheet.
+
+<<page-navigator>>

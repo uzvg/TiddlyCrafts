@@ -1,0 +1,30 @@
+title: $:/languages/en-GB/plugins/uzvg/tcf-details/Docs/Developments
+caption: 4. Development
+tags: $:/tcf/detailsDoc
+order: 4
+
+\import $:/plugins/uzvg/tcf-details/ui/readme-nav
+
+<<page-navigator>>
+
+!! 1. Project status
+
+The plugin is marked ''STABLE''. `$tcf.details` uses only core TiddlyWiki widgets such as `$reveal`, `$button` and `$qualify`, with no extra JavaScript modules.
+
+!! 2. Source layout
+
+| !Path | !Contents |
+|`widgets/tcf-details.tid` |The `$tcf.details` definition: expand/collapse logic and parameter handling |
+|`stylesheets/tcf-details.tid` |Default styles |
+|`language/zh-Hans/docs/`, `language/en-GB/docs/` |This guide |
+|`ui/readme-nav.tid` |Chapter navigation for this guide |
+
+To change behaviour, start with `widgets/tcf-details.tid`; to change only the look, start with `stylesheets/` or override through the CSS classes above.
+
+!! 3. Feedback and contributions
+
+* TiddlyWiki source lives at [[uzvg/TiddlyCrafts|https://github.com/uzvg/TiddlyCrafts]]
+* Report issues at [[uzvg/TiddlyCrafts/issues|https://github.com/uzvg/TiddlyCrafts/issues]].
+* Join the discussion at [[TiddlyCrafts discussions|https://github.com/uzvg/TiddlyCrafts/discussions]].
+
+<<page-navigator>>

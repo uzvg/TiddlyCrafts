@@ -1,6 +1,6 @@
 title: $:/languages/zh-Hans/plugins/uzvg/TiddlyFlashcards/Docs/CreatingCards
 caption: 3. 制作卡片
-tags: $:/tags/TFDoc
+tags: $:/tcf/TfcDoc
 order: 3
 
 \import $:/plugins/uzvg/TiddlyFlashcards/ui/readme-nav
@@ -19,7 +19,7 @@ TiddlyFlashcards 的卡片创建界面没有提供任何创建按钮，只有以
 |保存卡片 |<kbd>alt+n</kbd> |
 |丢弃草稿 |<kbd>alt+u</kbd> |
 
-此外，以上快捷键都可以在 <kbd>~$:/Control Panel</kbd> ➡ <kbd>Keyboard Shortcuts</kbd> 中重新绑定。
+此外，以上快捷键都可以在 <kbd>$:/ControlPanel</kbd> ➡ <kbd>Keyboard Shortcuts</kbd> 中重新绑定。
 
 !! 2. 制作卡片：
 

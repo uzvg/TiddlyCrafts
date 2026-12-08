@@ -1,6 +1,6 @@
 title: $:/languages/en-GB/plugins/uzvg/TiddlyFlashcards/Docs/SyncingCards
 caption: 4. Syncing Cards
-tags: $:/tags/TFDoc
+tags: $:/tcf/TfcDoc
 order: 4
 
 \import $:/plugins/uzvg/TiddlyFlashcards/ui/readme-nav

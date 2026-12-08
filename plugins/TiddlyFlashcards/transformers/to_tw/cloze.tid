@@ -1,9 +1,9 @@
 title: $:/plugins/uzvg/TiddlyFlashcards/transformers/to_tw/cloze
 code-body: yes
-tags: $:/tags/TFTransformer ToTw
+tags: $:/tcf/TfcTransformer ToTw
 
 \procedure clz(text, id:"c1",)
-<span class="tf-cloze" data-cloze-id=`$(id)$`>
+<span class="tcf-tfc-cloze" data-cloze-id=`$(id)$`>
     <$transclude $variable="text" $mode="inline"/>
 <span>
 \end

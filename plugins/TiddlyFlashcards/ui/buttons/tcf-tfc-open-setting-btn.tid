@@ -1,9 +1,9 @@
-title: $:/plugins/uzvg/TiddlyFlashcards/ui/buttons/tf-open-setting-btn
+title: $:/plugins/uzvg/TiddlyFlashcards/ui/buttons/tcf-tfc-open-setting-btn
 code-body: yes
-tags: $:/tags/TFListHeaderBtns
+tags: $:/tcf/TfcListHeaderBtns
 order: 4
 
-\procedure tf-open-setting-btn()
+\procedure tcf-tfc-open-setting-btn()
 \procedure open-setting-actions()
 <$action-setfield
     $tiddler="$:/state/tab-1749438307"
@@ -21,4 +21,4 @@ order: 4
 </$button>
 \end
 
-<<tf-open-setting-btn>>
+<<tcf-tfc-open-setting-btn>>

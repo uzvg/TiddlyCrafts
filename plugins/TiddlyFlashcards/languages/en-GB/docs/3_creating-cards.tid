@@ -1,6 +1,6 @@
 title: $:/languages/en-GB/plugins/uzvg/TiddlyFlashcards/Docs/CreatingCards
 caption: 3. Creating Cards
-tags: $:/tags/TFDoc
+tags: $:/tcf/TfcDoc
 order: 3
 
 \import $:/plugins/uzvg/TiddlyFlashcards/ui/readme-nav
@@ -19,7 +19,7 @@ The TiddlyFlashcards card creation interface provides no create button, only the
 |Save the card |<kbd>alt+n</kbd> |
 |Discard the draft |<kbd>alt+u</kbd> |
 
-You can also rebind all of the above in <kbd>$:/Control Panel</kbd> ➡ <kbd>Keyboard Shortcuts</kbd>.
+You can also rebind all of the above in <kbd>$:/ControlPanel</kbd> ➡ <kbd>Keyboard Shortcuts</kbd>.
 
 !! 2. Creating cards:
 

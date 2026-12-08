@@ -1,6 +1,6 @@
 title: $:/languages/zh-Hans/plugins/uzvg/TiddlyFlashcards/Docs/Settings
 caption: 2. 设置
-tags: $:/tags/TFDoc
+tags: $:/tcf/TfcDoc
 order: 2
 
 \import $:/plugins/uzvg/TiddlyFlashcards/ui/readme-nav
@@ -31,7 +31,7 @@ TiddlyFlashcards 的配置分两处：
 
 卡片编辑器和卡片预览就会出现在这些条目下方。
 
-> 💡 如果某个条目匹配了 `Display Filter`，但你仍不想在它的底部显示 TiddlyFlashcards 界面，可以将它的 `tf-hide` 字段设为 `1`。这样即使该条目匹配筛选器，界面也不会显示。
+> 💡 如果某个条目匹配了 `Display Filter`，但你仍不想在它的底部显示 TiddlyFlashcards 界面，可以将它的 `tcf-tfc-hide` 字段设为 `1`。这样即使该条目匹配筛选器，界面也不会显示。
 
 !!! 2. DeckMapping 规则
 
@@ -97,7 +97,7 @@ TagMappingRules 决定每张卡片从所属条目继承哪些标签。大多数�
 
 卡片列表每页显示多少张预览卡片，默认 `6` 张，可按需调整。
 
-> 💡 如果想单独调整某个条目的卡片显示数量，可以设置它的 `tf-list-size` 字段，该值会覆盖默认值。
+> 💡 如果想单独调整某个条目的卡片显示数量，可以设置它的 `tcf-tfc-list-size` 字段，该值会覆盖默认值。
 
 !! 2. Anki 端设置：
 

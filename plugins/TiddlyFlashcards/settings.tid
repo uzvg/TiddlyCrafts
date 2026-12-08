@@ -13,7 +13,7 @@ caption: TiddlyFlashcards
 
 \import $:/plugins/uzvg/TiddlyFlashcards/actions/config
 
-\procedure save-display-filter-btn() <<tf-save-config-btn title:"Save" tooltip:"Save the display filter">>
+\procedure save-display-filter-btn() <<tcf-tfc-save-config-btn title:"Save" tooltip:"Save the display filter">>
 \procedure apply-batch-filter-btn()
 <$button actions=<<action.save-config>> tooltip="Apply the batch filter and list matching data tiddlers">
   {{$:/core/images/advanced-search-button}}

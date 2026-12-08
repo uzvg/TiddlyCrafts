@@ -1,6 +1,6 @@
 title: $:/plugins/uzvg/TiddlyFlashcards/transformers/to_tw/latex
 code-body: yes
-tags: $:/tags/TFTransformer ToTw
+tags: $:/tcf/TfcTransformer ToTw
 
 \procedure ltx(text,mode:"block")
 <$latex

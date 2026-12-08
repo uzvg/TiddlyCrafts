@@ -1,6 +1,6 @@
 title: $:/languages/en-GB/plugins/uzvg/TiddlyFlashcards/Docs/Introduction
 caption: 0. Introduction
-tags: $:/tags/TFDoc
+tags: $:/tcf/TfcDoc
 order: 0
 
 \import $:/plugins/uzvg/TiddlyFlashcards/ui/readme-nav

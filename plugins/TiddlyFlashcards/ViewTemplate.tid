@@ -10,10 +10,10 @@ code-body: yes
 <$let
     configTiddler="$:/config/TiddlyFlashcards/DisplayFilter"
     displaySubfilter={{{ [<configTiddler>get[text]] }}}>
-    <% if [<storyTiddler>!has[tf-hide]subfilter<displaySubfilter>] %>
+    <% if [<storyTiddler>!has[tcf-tfc-hide]subfilter<displaySubfilter>] %>
 
-        <<tf-editor-tabs>>
-        <<tf-card-list-panel>>
+        <<tcf-tfc-editor-tabs>>
+        <<tcf-tfc-card-list-panel>>
 
     <% endif %>
 </$let>

@@ -1,6 +1,6 @@
 title: $:/languages/en-GB/plugins/uzvg/TiddlyFlashcards/Docs/Credits
 caption: 7. Credits
-tags: $:/tags/TFDoc
+tags: $:/tcf/TfcDoc
 order: 7
 
 \import $:/plugins/uzvg/TiddlyFlashcards/ui/readme-nav

@@ -1,6 +1,6 @@
-title: $:/plugins/uzvg/TiddlyFlashcards/ui/buttons/tf-unsuspend-all-btn
+title: $:/plugins/uzvg/TiddlyFlashcards/ui/buttons/tcf-tfc-unsuspend-all-btn
 code-body: yes
-tags: $:/tags/TFListHeaderBtns
+tags: $:/tcf/TfcListHeaderBtns
 order: 2
 
 \import [[$:/plugins/uzvg/TiddlyFlashcards/actions/card]]

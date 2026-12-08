@@ -1,6 +1,6 @@
 title: $:/languages/zh-Hans/plugins/uzvg/TiddlyFlashcards/Docs/Developments
 caption: 6. 开发
-tags: $:/tags/TFDoc
+tags: $:/tcf/TfcDoc
 order: 6
 
 \import $:/plugins/uzvg/TiddlyFlashcards/ui/readme-nav

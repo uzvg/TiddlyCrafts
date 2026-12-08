@@ -1,6 +1,6 @@
 title: $:/plugins/uzvg/TiddlyFlashcards/models/TFType
 caption: TFType
-tags: $:/tags/TFModels
+tags: $:/tcf/TfcModels
 fields-list: Front Back
 model-name: TFType
 model-version: 1.0

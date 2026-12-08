@@ -1,6 +1,6 @@
 title: $:/languages/en-GB/plugins/uzvg/TiddlyFlashcards/Docs/Settings
 caption: 2. Settings
-tags: $:/tags/TFDoc
+tags: $:/tcf/TfcDoc
 order: 2
 
 \import $:/plugins/uzvg/TiddlyFlashcards/ui/readme-nav
@@ -31,7 +31,7 @@ For example, show the panel only on tiddlers tagged `PermanentNotes` or `Literat
 
 The card editor and card preview then appear under those tiddlers.
 
-> 💡 If a tiddler matches the `Display Filter` but you still do not want the TiddlyFlashcards interface at its bottom, set its `tf-hide` field to `1`. The interface then stays hidden even though the tiddler matches the filter.
+> 💡 If a tiddler matches the `Display Filter` but you still do not want the TiddlyFlashcards interface at its bottom, set its `tcf-tfc-hide` field to `1`. The interface then stays hidden even though the tiddler matches the filter.
 
 !!! 2. DeckMapping rules
 
@@ -97,7 +97,7 @@ Cards from those tiddlers then reach Anki without those tags.
 
 How many preview cards the card list shows per page. The default is `6`, adjustable as needed.
 
-> 💡 To adjust the number for a single tiddler, set its `tf-list-size` field; that value overrides the default.
+> 💡 To adjust the number for a single tiddler, set its `tcf-tfc-list-size` field; that value overrides the default.
 
 !! 2. Settings in Anki:
 

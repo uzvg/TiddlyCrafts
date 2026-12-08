@@ -1,6 +1,6 @@
 title: $:/languages/zh-Hans/plugins/uzvg/TiddlyFlashcards/Docs/SyncingCards
 caption: 4. 同步卡片
-tags: $:/tags/TFDoc
+tags: $:/tcf/TfcDoc
 order: 4
 
 \import $:/plugins/uzvg/TiddlyFlashcards/ui/readme-nav

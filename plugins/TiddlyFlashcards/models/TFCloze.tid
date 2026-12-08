@@ -1,6 +1,6 @@
 title: $:/plugins/uzvg/TiddlyFlashcards/models/TFCloze
 caption: TFCloze
-tags: $:/tags/TFModels
+tags: $:/tcf/TfcModels
 fields-list: Text [[Back Extra]]
 required-fields: Text
 model-name: TFCloze

@@ -1,9 +1,9 @@
-title: $:/plugins/uzvg/TiddlyFlashcards/ui/buttons/tf-open-storage-btn
+title: $:/plugins/uzvg/TiddlyFlashcards/ui/buttons/tcf-tfc-open-storage-btn
 code-body: yes
-tags: $:/tags/TFListHeaderBtns
+tags: $:/tcf/TfcListHeaderBtns
 order: -2
 
-\procedure tf-open-storage-btn()
+\procedure tcf-tfc-open-storage-btn()
 <$button
     actions="""<$action-navigate $to=<<dataTiddler>>/>"""
     tooltip="Open dataTiddler"
@@ -12,4 +12,4 @@ order: -2
 </$button>
 \end
 
-<<tf-open-storage-btn>>
+<<tcf-tfc-open-storage-btn>>

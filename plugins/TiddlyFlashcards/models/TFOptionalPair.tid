@@ -1,6 +1,6 @@
 title: $:/plugins/uzvg/TiddlyFlashcards/models/TFOptionalPair
 caption: TFOptionalPair
-tags: $:/tags/TFModels
+tags: $:/tcf/TfcModels
 fields-list: Front Back [[Add Reverse]]
 required-fields: Front Back
 model-name: TFOptionalPair

@@ -3,65 +3,78 @@ tags: $:/tags/Stylesheet
 code-body: yes
 type: text/css
 
- /* ==========================================================================
-    TiddlyFlashcards
-    ==========================================================================
+/* ==========================================================================
+   TiddlyFlashcards
+   ==========================================================================
 
-    HTML structure of tf-card (ui/card.tid)
+   HTML structure
 
-    .tf-card-container[tf-card-index]
-      .tf-card-id
-      .tf-card-btns
-        span.tc-keyboard
-          .tf-fields-container[data-tf-mode="display|edit|create"]
-            label.tf-field-name
-            .tf-field-value[data-input-index]
+   .tcf-tfc-list-header
+     .tcf-tfc-page-indicator
+     .tcf-tfc-header-btns
 
-    ========================================================================== */
+   .tcf-tfc-card-list
+     .tcf-tfc-card-container[data-tcf-tfc-card-index][data-tcf-tfc-card-status]
+       .tcf-tfc-card-id
+       .tcf-tfc-card-btns
+         button
+       .tcf-tfc-fields-container[data-tcf-tfc-mode="display|edit|create"]
+         label.tcf-tfc-field-name
+         .tcf-tfc-field-value[data-tcf-tfc-input-index]
+
+   .tcf-tfc-list-paginator
+
+   ========================================================================== */
+
+
+/* ==========================================================================
+   Design tokens
+   --------------------------------------------------------------------------
+   Kept on :root because the create editor renders outside the card container.
+   ========================================================================== */
+
+:root {
+  --tcf-tfc-mono: var(--tp-code-font-family, ui-monospace, "SFMono-Regular", Menlo,
+      Consolas, monospace);
+
+  /* One accent color, sourced from the active palette. */
+  --tcf-tfc-accent: var(--tpc-primary);
+  --tcf-tfc-foreground: var(--tpc-foreground);
+
+  /* Layered card surface derived from the palette backgrounds. */
+  --tcf-tfc-surface: color-mix(
+    in oklab,
+    var(--tpc-background) 65%,
+    var(--tpc-page-background) 35%
+  );
+
+  --tcf-tfc-surface-hover: color-mix(
+    in oklab,
+    var(--tpc-background) 55%,
+    var(--tpc-page-background) 45%
+  );
+
+  /* Hairlines, glow and secondary text. */
+  --tcf-tfc-border: color-mix(in oklab, var(--tcf-tfc-accent) 28%, transparent);
+  --tcf-tfc-border-hover: color-mix(in oklab, var(--tcf-tfc-accent) 60%, transparent);
+
+  --tcf-tfc-glow: color-mix(in oklab, var(--tcf-tfc-accent) 10%, transparent);
+  --tcf-tfc-glow-hover: color-mix(in oklab, var(--tcf-tfc-accent) 22%, transparent);
+
+  --tcf-tfc-text-muted: color-mix(in oklab, var(--tcf-tfc-foreground) 55%, transparent);
+  --tcf-tfc-text-faint: color-mix(in oklab, var(--tcf-tfc-foreground) 36%, transparent);
+
+  --tcf-tfc-max-width: 54em;
+  --tcf-tfc-radius: 3px;
+  --tcf-tfc-transition: var(--tp-animation-duration, 300ms) ease;
+}
 
 
 /* ==========================================================================
    Card
    ========================================================================== */
 
-.tf-card-container {
-  /* ------------------------------------------------------------------------
-     Design tokens
-     ------------------------------------------------------------------------ */
-
-  /* Accent is used for emphasis, not for the card surface. */
-  --tf-accent: var(--tpc-primary);
-
-  /* Card surface is derived from the TiddlyWiki background layers. */
-  --tf-surface: color-mix(
-    in oklab,
-    var(--tpc-background) 65%,
-    var(--tpc-page-background) 35%
-  );
-
-  --tf-surface-hover: color-mix(
-    in oklab,
-    var(--tpc-background) 55%,
-    var(--tpc-page-background) 45%
-  );
-
-  /* Border */
-  --tf-border: color-mix(in oklab, var(--tf-accent) 30%, transparent);
-
-  --tf-border-hover: color-mix(in oklab, var(--tf-accent) 65%, transparent);
-
-  /* Glow */
-  --tf-glow: color-mix(in oklab, var(--tf-accent) 12%, transparent);
-
-  --tf-glow-hover: color-mix(in oklab, var(--tf-accent) 24%, transparent);
-
-  /* Animation */
-  --tf-transition: 300ms ease;
-
-  /* ------------------------------------------------------------------------
-     Layout
-     ------------------------------------------------------------------------ */
-
+.tcf-tfc-card-container {
   display: grid;
   grid-template-columns: auto 1fr;
   grid-template-rows: 2em 1fr;
@@ -71,88 +84,93 @@ type: text/css
     "field field";
 
   align-items: center;
+
   /*
    * Prevent cards from becoming excessively wide while still allowing
    * them to fill narrow containers.
    */
-  width: min(100%, 54em);
+  width: min(100%, var(--tcf-tfc-max-width));
 
   padding: 0.5em;
 
-  /* ------------------------------------------------------------------------
-     Surface
-     ------------------------------------------------------------------------ */
+  border: 1px solid var(--tcf-tfc-border);
+  border-inline-start: 3px solid var(--tcf-tfc-accent);
+  border-radius: var(--tcf-tfc-radius);
 
-  border: 1px solid var(--tf-border);
-  border-inline-start: 3px solid var(--tf-accent);
-  border-radius: 4px;
+  background: var(--tcf-tfc-surface);
 
-  background: var(--tf-surface);
-
-  box-shadow: 0 0 5px var(--tf-glow);
+  /* The inset highlight gives the surface a machined top edge. */
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--tcf-tfc-foreground) 5%, transparent),
+    0 0 6px var(--tcf-tfc-glow);
 
   transition:
-    background-color var(--tf-transition),
-    border-color var(--tf-transition),
-    box-shadow var(--tf-transition),
-    transform var(--tf-transition);
+    background-color var(--tcf-tfc-transition),
+    border-color var(--tcf-tfc-transition),
+    box-shadow var(--tcf-tfc-transition),
+    transform var(--tcf-tfc-transition);
 
   /* ------------------------------------------------------------------------
      Hover
      ------------------------------------------------------------------------ */
 
   &:hover {
-    background: var(--tf-surface-hover);
+    background: var(--tcf-tfc-surface-hover);
 
-    border-color: var(--tf-border-hover);
+    /*
+     * Only brighten the neutral edges; the accent spine keeps its full
+     * strength as the card's signature.
+     */
+    border-block-color: var(--tcf-tfc-border-hover);
+    border-inline-end-color: var(--tcf-tfc-border-hover);
 
     box-shadow:
-      0 2px 8px var(--tf-glow),
-      0 0 12px var(--tf-glow-hover);
+      inset 0 1px 0 color-mix(in oklab, var(--tcf-tfc-foreground) 7%, transparent),
+      0 2px 10px var(--tcf-tfc-glow),
+      0 0 16px var(--tcf-tfc-glow-hover);
 
     transform: translateY(-1px);
   }
 
-  &:hover .tf-cloze {
-    filter: none;
-    background: color-mix(in oklab, currentColor 5%, transparent);
-    border: 1px solid var(--tf-border);
-    border-radius: 2px;
+  /* ------------------------------------------------------------------------
+     Focus
+     ------------------------------------------------------------------------ */
+
+  &:focus-within {
+    border-block-color: var(--tcf-tfc-border-hover);
+    border-inline-end-color: var(--tcf-tfc-border-hover);
+
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklab, var(--tcf-tfc-foreground) 7%, transparent),
+      0 0 0 1px var(--tcf-tfc-glow-hover),
+      0 0 14px var(--tcf-tfc-glow-hover);
   }
 
   /* ------------------------------------------------------------------------
      Suspended
      ------------------------------------------------------------------------ */
 
-  &[data-card-status="suspend"] {
-    --tf-accent: color-mix(in oklab, var(--tpc-foreground) 38%, transparent);
-
-    --tf-border: color-mix(in oklab, var(--tpc-foreground) 16%, transparent);
-
-    --tf-glow: transparent;
-    --tf-glow-hover: transparent;
+  &[data-tcf-tfc-card-status="suspend"] {
+    --tcf-tfc-accent: color-mix(in oklab, var(--tcf-tfc-foreground) 36%, transparent);
+    --tcf-tfc-border: color-mix(in oklab, var(--tcf-tfc-foreground) 14%, transparent);
+    --tcf-tfc-border-hover: color-mix(in oklab, var(--tcf-tfc-foreground) 28%, transparent);
+    --tcf-tfc-glow: transparent;
+    --tcf-tfc-glow-hover: transparent;
 
     opacity: 0.65;
 
-    box-shadow: none;
+    box-shadow: inset 0 1px 0
+      color-mix(in oklab, var(--tcf-tfc-foreground) 3%, transparent);
 
-    &:hover {
+    &:hover,
+    &:focus-within {
       opacity: 0.8;
 
       transform: none;
 
-      box-shadow: none;
-
-      border-color: color-mix(in oklab, var(--tpc-foreground) 28%, transparent);
+      box-shadow: inset 0 1px 0
+        color-mix(in oklab, var(--tcf-tfc-foreground) 5%, transparent);
     }
-  }
-
-  /* ------------------------------------------------------------------------
-     Unsuspended
-     ------------------------------------------------------------------------ */
-
-  &[data-card-status="unsuspend"] {
-    opacity: 1;
   }
 
   /* ------------------------------------------------------------------------
@@ -169,25 +187,29 @@ type: text/css
    Card ID
    ========================================================================== */
 
-.tf-card-id {
+.tcf-tfc-card-id {
   grid-area: id;
 
   padding-inline-start: 0.6em;
 
-  font-family: monospace;
-  font-size: 0.8em;
-  letter-spacing: 1px;
+  font-family: var(--tcf-tfc-mono);
+  font-size: 0.75em;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
 
-  color: color-mix(in oklab, var(--tpc-foreground) 50%, transparent);
+  color: var(--tcf-tfc-text-muted);
 
-  transition: color var(--tf-transition);
+  transition: color var(--tcf-tfc-transition);
 
   &::before {
     content: "#";
+    margin-inline-end: 0.25em;
+    color: var(--tcf-tfc-accent);
+    opacity: 0.8;
   }
 
-  .tf-card-container:hover & {
-    color: color-mix(in oklab, var(--tpc-foreground) 80%, transparent);
+  .tcf-tfc-card-container:hover & {
+    color: color-mix(in oklab, var(--tcf-tfc-foreground) 80%, transparent);
   }
 }
 
@@ -195,7 +217,7 @@ type: text/css
    Card buttons
    ========================================================================== */
 
-.tf-card-btns {
+.tcf-tfc-card-btns {
   grid-area: button;
 
   display: flex;
@@ -203,51 +225,65 @@ type: text/css
   justify-content: flex-end;
   align-items: center;
 
-  gap: 0.35em;
-  padding-inline-end: 0.5em;
+  gap: 0.2em;
+  padding-inline-end: 0.35em;
 
   /*
    * Buttons remain in the layout but are visually hidden until the card
-   * is hovered.
+   * is hovered or contains focus.
    */
   button {
-    background: color-mix(in oklab, var(--tf-accent) 5%, transparent);
-    border: 1px solid var(--tf-border);
+    display: grid;
+    place-items: center;
+
+    padding: 0.2em;
+
+    border: 1px solid transparent;
     border-radius: 2px;
-    padding: 1px 0.5em;
+    background: transparent;
+
+    color: var(--tcf-tfc-text-faint);
 
     opacity: 0;
-
-    transform: translateX(6px);
-
+    transform: translateX(4px);
     pointer-events: none;
 
     transition:
-      opacity var(--tf-transition),
-      transform var(--tf-transition);
+      opacity var(--tcf-tfc-transition),
+      transform var(--tcf-tfc-transition),
+      color var(--tcf-tfc-transition),
+      background-color var(--tcf-tfc-transition),
+      border-color var(--tcf-tfc-transition),
+      box-shadow var(--tcf-tfc-transition);
 
     & svg.tc-image-button {
-      width: .8em;
-      height: .8em;
-      fill: var(--tf-accent);
+      width: 0.9em;
+      height: 0.9em;
+      fill: currentColor;
+    }
+
+    &:hover {
+      color: var(--tcf-tfc-accent);
+
+      background: color-mix(in oklab, var(--tcf-tfc-accent) 8%, transparent);
+      border-color: var(--tcf-tfc-border);
+
+      box-shadow: 0 0 8px var(--tcf-tfc-glow);
+    }
+
+    &:focus-visible {
+      outline: 1px solid var(--tcf-tfc-accent);
+      outline-offset: 1px;
     }
   }
 
-  /*
-   * Reveal controls when hovering the card.
-   */
-  .tf-card-container:hover & button {
+  .tcf-tfc-card-container:hover & button,
+  .tcf-tfc-card-container:focus-within & button {
     opacity: 1;
 
     transform: translateX(0);
 
     pointer-events: auto;
-  }
-
-  .tf-card-container:hover & button:hover {
-    box-shadow:
-      0 2px 8px var(--tf-glow),
-      0 0 12px var(--tf-glow-hover);
   }
 }
 
@@ -255,26 +291,32 @@ type: text/css
    Fields container
    ========================================================================== */
 
-.tf-fields-container {
+.tcf-tfc-fields-container {
   grid-area: field;
 
   display: grid;
-  grid-template-columns: auto 1fr;
+  /* minmax(0, 1fr) keeps long unbroken content from widening the card. */
+  grid-template-columns: auto minmax(0, 1fr);
 
   /* ------------------------------------------------------------------------
      Display
      ------------------------------------------------------------------------ */
 
-  &[data-tf-mode="display"] {
-    .tf-field-name,
-    .tf-field-value {
-      border-block-start: 2px dotted
-        color-mix(in oklab, var(--tf-accent) 25%, transparent);
+  &[data-tcf-tfc-mode="display"] {
+    .tcf-tfc-field-name,
+    .tcf-tfc-field-value {
+      padding-block: 0.5em;
+
+      border-block-start: 1px dashed
+        color-mix(in oklab, var(--tcf-tfc-accent) 22%, transparent);
     }
 
-    .tf-field-name {
-      border-inline-end: 2px dotted
-        color-mix(in oklab, var(--tf-accent) 25%, transparent);
+    .tcf-tfc-field-name {
+      /* Align the label with the first line of tall values. */
+      align-items: start;
+
+      border-inline-end: 1px dashed
+        color-mix(in oklab, var(--tcf-tfc-accent) 22%, transparent);
     }
   }
 
@@ -282,11 +324,12 @@ type: text/css
      Create
      ------------------------------------------------------------------------ */
 
-  &[data-tf-mode="create"] {
+  &[data-tcf-tfc-mode="create"] {
     margin: 0.35em;
     padding: 0.7em;
 
-    border-radius: 3px;
+    border: 1px solid var(--tcf-tfc-border);
+    border-radius: var(--tcf-tfc-radius);
 
     background: color-mix(
       in oklab,
@@ -294,28 +337,63 @@ type: text/css
       var(--tpc-page-background)
     );
 
-    box-shadow: inset 0 0 0 1px
-      color-mix(in oklab, var(--tf-accent) 12%, transparent);
-
-    .tf-field-name {
-      color: color-mix(in oklab, var(--tpc-primary) 100%, transparent);
-    }
+    box-shadow: inset 0 0 20px
+      color-mix(in oklab, var(--tcf-tfc-accent) 5%, transparent);
   }
 
   /* ------------------------------------------------------------------------
      Edit
      ------------------------------------------------------------------------ */
 
-  &[data-tf-mode="edit"] {
+  &[data-tcf-tfc-mode="edit"] {
+    padding-block: 0.35em;
+
     background: color-mix(
       in oklab,
       var(--tpc-background) 55%,
       var(--tpc-page-background)
     );
+  }
+}
 
-    .tf-field-name {
-      color: color-mix(in oklab, var(--tf-accent) 75%, var(--tpc-foreground));
-    }
+/* ==========================================================================
+   Field editor
+   ========================================================================== */
+
+.tcf-tfc-fields-container .tcf-tfc-field-value textarea.tc-edit-texteditor,
+.tcf-tfc-fields-container .tcf-tfc-field-value input.tc-edit-texteditor {
+  display: block;
+  width: 100%;
+
+  margin-block: 0.3em;
+  padding: 0.45em 0.6em;
+
+  border: 1px solid color-mix(in oklab, var(--tcf-tfc-foreground) 14%, transparent);
+  border-radius: 2px;
+
+  background: color-mix(in oklab, var(--tpc-page-background) 60%, transparent);
+  color: var(--tcf-tfc-foreground);
+
+  font-family: inherit;
+  line-height: 1.45;
+
+  transition:
+    border-color var(--tcf-tfc-transition),
+    background-color var(--tcf-tfc-transition),
+    box-shadow var(--tcf-tfc-transition);
+
+  &::placeholder {
+    color: var(--tcf-tfc-text-faint);
+  }
+
+  &:focus {
+    outline: none;
+
+    border-color: var(--tcf-tfc-border-hover);
+
+    box-shadow:
+      0 0 0 1px var(--tcf-tfc-glow-hover),
+      0 0 10px var(--tcf-tfc-glow);
   }
 }
 
@@ -323,28 +401,27 @@ type: text/css
    Field name
    ========================================================================== */
 
-.tf-field-name {
+.tcf-tfc-field-name {
   display: grid;
   justify-items: end;
   align-items: center;
 
   padding-inline: 1em;
 
-  font-family: monospace;
-  font-size: 0.8em;
+  font-family: var(--tcf-tfc-mono);
+  font-size: 0.72em;
   font-weight: 500;
-  letter-spacing: 1px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 
-  color: color-mix(in oklab, var(--tpc-primary) 60%, transparent);
+  color: color-mix(in oklab, var(--tcf-tfc-accent) 70%, transparent);
 
   transition:
-    color var(--tf-transition),
-    background-color var(--tf-transition),
-    border-color var(--tf-transition);
+    color var(--tcf-tfc-transition),
+    border-color var(--tcf-tfc-transition);
 
-  .tf-card-container:hover & {
-    color: color-mix(in oklab, var(--tpc-primary) 100%, transparent);
+  .tcf-tfc-card-container:hover & {
+    color: var(--tcf-tfc-accent);
   }
 }
 
@@ -352,7 +429,7 @@ type: text/css
    Field value
    ========================================================================== */
 
-.tf-field-value {
+.tcf-tfc-field-value {
   display: grid;
   align-items: center;
 
@@ -360,84 +437,351 @@ type: text/css
 
   padding-inline: 1em;
 
+  overflow-wrap: anywhere;
+
   transition:
-    color var(--tf-transition),
-    background-color var(--tf-transition),
-    border-color var(--tf-transition);
+    color var(--tcf-tfc-transition),
+    background-color var(--tcf-tfc-transition),
+    border-color var(--tcf-tfc-transition);
 }
 
 /* ==========================================================================
    Card list
    ========================================================================== */
 
-.tf-card-list {
+.tcf-tfc-card-list {
   display: flex;
   flex-direction: column;
   align-items: center;
 
-  gap: 1em;
+  gap: 0.8em;
+
+  padding-block: 0.25em;
 }
 
-.tf-list-paginator {
+/* ==========================================================================
+   List header
+   ========================================================================== */
+
+.tcf-tfc-list-header {
   display: flex;
   flex-direction: row;
+  flex-wrap: wrap;
   justify-content: space-between;
-  margin-inline: auto;
-  height: 2.5em;
   align-items: center;
-  width: min(100%, 54em);
-  margin-top: 0.5em;
-}
+  row-gap: 0.25em;
 
-.tf-list-header {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  height: 2.5em;
-  align-items: flex-start;
+  width: min(100%, var(--tcf-tfc-max-width));
+  min-height: 2.25em;
 
-  .tf-page-indicator {
+  margin-inline: auto;
+  margin-block-end: 0.35em;
+
+  .tcf-tfc-page-indicator {
     display: flex;
     flex-direction: row;
-    justify-content: flex-start;
-    padding-inline-start: 0.5em;
+    align-items: baseline;
+    gap: 0.45em;
 
-    .tf-current-page {
-      color: var(--tpc-primary);
-      font-weight: bold;
+    padding-inline-start: 0.6em;
+
+    font-family: var(--tcf-tfc-mono);
+    font-size: 0.75em;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+
+    color: var(--tcf-tfc-text-muted);
+
+    .tcf-tfc-current-page {
+      color: var(--tcf-tfc-accent);
+      font-weight: 700;
+
+      /* A small status LED instead of an emoji keeps the color on-palette. */
       &::before {
-        content: "🗐 ";
-        color: var(--tpc-foreground);
+        content: "";
+        display: inline-block;
+
+        width: 0.5em;
+        height: 0.5em;
+        margin-inline-end: 0.45em;
+
+        border-radius: 1px;
+
+        background: var(--tcf-tfc-accent);
+        box-shadow: 0 0 6px var(--tcf-tfc-glow-hover);
+
+        vertical-align: 0.05em;
       }
     }
 
-    .tf-cards-count::before {
-      content: "▪";
+    /* The "/total" separator. */
+    > span:not(.tcf-tfc-current-page, .tcf-tfc-cards-count) {
+      color: var(--tcf-tfc-text-faint);
+    }
+
+    .tcf-tfc-cards-count {
+      color: var(--tcf-tfc-text-faint);
+
+      &::before {
+        content: "";
+
+        display: inline-block;
+
+        width: 0.25em;
+        height: 0.25em;
+        margin-inline-end: 0.45em;
+
+        border-radius: 50%;
+
+        background: var(--tcf-tfc-text-faint);
+
+        vertical-align: 0.15em;
+      }
     }
   }
 
-  .tf-header-btns {
-    opacity: 0;
+  .tcf-tfc-header-btns {
     display: flex;
     flex-direction: row;
     justify-content: flex-end;
-    margin-inline-end: 1em;
-    gap: 0.5em;
+    align-items: center;
+
+    gap: 0.15em;
+    margin-inline-end: 0.4em;
+
+    opacity: 0;
+    transform: translateX(4px);
+    pointer-events: none;
+
     transition:
-      opacity 0.3s ease,
-      transform 0.3s ease;
-    .tf-list-header:hover & {
+      opacity var(--tcf-tfc-transition),
+      transform var(--tcf-tfc-transition);
+
+    button {
+      display: grid;
+      place-items: center;
+
+      padding: 0.2em;
+
+      border: 1px solid transparent;
+      border-radius: 2px;
+      background: transparent;
+
+      color: var(--tcf-tfc-text-faint);
+
+      transition:
+        color var(--tcf-tfc-transition),
+        background-color var(--tcf-tfc-transition),
+        border-color var(--tcf-tfc-transition),
+        box-shadow var(--tcf-tfc-transition);
+
+      & svg.tc-image-button {
+        width: 0.9em;
+        height: 0.9em;
+        fill: currentColor;
+      }
+
+      &:hover {
+        color: var(--tcf-tfc-accent);
+
+        background: color-mix(in oklab, var(--tcf-tfc-accent) 8%, transparent);
+        border-color: var(--tcf-tfc-border);
+
+        box-shadow: 0 0 8px var(--tcf-tfc-glow);
+      }
+
+      &:focus-visible {
+        outline: 1px solid var(--tcf-tfc-accent);
+        outline-offset: 1px;
+      }
+    }
+
+    .tcf-tfc-list-header:hover &,
+    .tcf-tfc-list-header:focus-within & {
       opacity: 1;
-      transform: translateX(-6px);
+
+      transform: translateX(0);
+
+      pointer-events: auto;
     }
   }
 }
 
-.tf-cloze {
+/* ==========================================================================
+   Paginator
+   ========================================================================== */
+
+.tcf-tfc-list-paginator {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+
+  width: min(100%, var(--tcf-tfc-max-width));
+
+  height: auto;
+
+  margin-inline: auto;
+  margin-block-start: 0.4em;
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+
+    padding: 0.3em 0.85em;
+
+    border: 1px solid var(--tcf-tfc-border);
+    border-radius: 2px;
+
+    background: transparent;
+
+    font-family: var(--tcf-tfc-mono);
+    font-size: 0.72em;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+
+    color: var(--tcf-tfc-text-muted);
+
+    transition:
+      color var(--tcf-tfc-transition),
+      background-color var(--tcf-tfc-transition),
+      border-color var(--tcf-tfc-transition),
+      box-shadow var(--tcf-tfc-transition);
+
+    &:hover:not(:disabled) {
+      color: var(--tcf-tfc-accent);
+
+      background: color-mix(in oklab, var(--tcf-tfc-accent) 6%, transparent);
+      border-color: var(--tcf-tfc-border-hover);
+
+      box-shadow: 0 0 8px var(--tcf-tfc-glow);
+    }
+
+    &:disabled {
+      opacity: 0.35;
+
+      cursor: default;
+    }
+
+    &:focus-visible {
+      outline: 1px solid var(--tcf-tfc-accent);
+      outline-offset: 1px;
+    }
+  }
+
+  /* The icon-only "show all" toggle sits between the page buttons. */
+  .tc-btn-invisible {
+    padding: 0.3em 0.45em;
+
+    border-color: transparent;
+
+    color: var(--tcf-tfc-text-muted);
+
+    &:hover:not(:disabled) {
+      color: var(--tcf-tfc-accent);
+
+      border-color: var(--tcf-tfc-border);
+    }
+
+    & svg.tc-image-button {
+      width: 1em;
+      height: 1em;
+      fill: currentColor;
+    }
+  }
+}
+
+/* ==========================================================================
+   Cloze
+   ========================================================================== */
+
+.tcf-tfc-cloze {
+  /*
+   * Keep the transparent border in place so revealing the cloze does not
+   * reflow the surrounding text.
+   */
+  border: 1px solid transparent;
+  border-radius: 2px;
+
+  margin-inline: 0.12em;
+  padding-inline: 0.1em;
+
   filter: blur(3px);
   user-select: none;
-  margin-inline: 0.1em;
+
   transition:
-    filter 0.3s ease,
-    background 0.3s ease;
+    filter var(--tcf-tfc-transition),
+    background-color var(--tcf-tfc-transition),
+    border-color var(--tcf-tfc-transition);
+
+  .tcf-tfc-card-container:hover & {
+    filter: none;
+
+    background: color-mix(in oklab, var(--tcf-tfc-accent) 7%, transparent);
+    border-color: var(--tcf-tfc-border);
+  }
+}
+
+
+/* ==========================================================================
+   Touch and reduced-motion fallbacks
+   ========================================================================== */
+
+/*
+ * Without hover, controls would never appear and cloze answers would never
+ * be readable, so reveal them permanently.
+ */
+@media (hover: none) {
+  .tcf-tfc-card-btns button,
+  .tcf-tfc-list-header .tcf-tfc-header-btns {
+    opacity: 1;
+
+    transform: none;
+
+    pointer-events: auto;
+  }
+
+  .tcf-tfc-cloze {
+    filter: none;
+
+    background: color-mix(in oklab, var(--tcf-tfc-accent) 7%, transparent);
+    border-color: var(--tcf-tfc-border);
+  }
+}
+
+/*
+ * Enlarge the primary touch targets on coarse pointers. The header buttons
+ * stay compact so they do not crowd the page indicator on narrow screens.
+ */
+@media (pointer: coarse) {
+  .tcf-tfc-card-btns button {
+    padding: 0.4em;
+  }
+
+  .tcf-tfc-list-paginator button {
+    padding: 0.45em 1em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tcf-tfc-card-container,
+  .tcf-tfc-card-container *,
+  .tcf-tfc-card-btns button,
+  .tcf-tfc-header-btns,
+  .tcf-tfc-header-btns button,
+  .tcf-tfc-list-paginator button,
+  .tcf-tfc-cloze {
+    transition-duration: 1ms !important;
+  }
+
+  .tcf-tfc-card-container,
+  .tcf-tfc-card-container:hover {
+    transform: none;
+  }
+
+  .tcf-tfc-card-btns button,
+  .tcf-tfc-list-header .tcf-tfc-header-btns {
+    transform: none;
+  }
 }

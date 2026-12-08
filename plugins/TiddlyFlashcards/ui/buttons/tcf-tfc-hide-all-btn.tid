@@ -1,9 +1,9 @@
-title: $:/plugins/uzvg/TiddlyFlashcards/ui/buttons/tf-hide-all-btn
+title: $:/plugins/uzvg/TiddlyFlashcards/ui/buttons/tcf-tfc-hide-all-btn
 code-body: yes
-tags: $:/tags/TFListHeaderBtns
+tags: $:/tcf/TfcListHeaderBtns
 order: 0
 
-\procedure tf-hide-all-btn()
+\procedure tcf-tfc-hide-all-btn()
 <$let
     hideStatus={{{ [<previewerStateTiddler>get[hide-all]] }}}
     setValue={{{ [<hideStatus>match[yes]then[]else[yes]] }}}
@@ -20,4 +20,4 @@ order: 0
 </$let>
 \end
 
-<<tf-hide-all-btn>>
+<<tcf-tfc-hide-all-btn>>

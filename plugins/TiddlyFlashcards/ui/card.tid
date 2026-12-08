@@ -1,64 +1,64 @@
 title: $:/plugins/uzvg/TiddlyFlashcards/ui/card
 code-body: yes
 
-\procedure tf-card-buttons()
-<div class="tf-card-btns">
+\procedure tcf-tfc-card-buttons()
+<div class="tcf-tfc-card-btns">
   <% if [<storeTiddler>is[tiddler]] %>
-    <$list filter="[all[tiddlers+shadows]tag[$:/tags/TFBtns]tf-mode[edit]sort[order]]">
+    <$list filter="[all[tiddlers+shadows]tag[$:/tcf/TfcBtns]tcf-tfc-mode[edit]sort[order]]">
       <$transclude $tiddler=<<currentTiddler>>/>
     </$list>
   <% else %>
-    <$list filter="[all[tiddlers+shadows]tag[$:/tags/TFBtns]tf-mode[display]sort[order]]">
+    <$list filter="[all[tiddlers+shadows]tag[$:/tcf/TfcBtns]tcf-tfc-mode[display]sort[order]]">
       <$transclude $tiddler=<<currentTiddler>>/>
     </$list>
   <% endif %>
 </div>
-\end tf-card-buttons
+\end tcf-tfc-card-buttons
 
-\procedure tf-card-display(cardId)
-\import [all[tiddlers+shadows]tag[$:/tags/TFTransformer]tag[ToTw]!is[draft]]
+\procedure tcf-tfc-card-display(cardId)
+\import [all[tiddlers+shadows]tag[$:/tcf/TfcTransformer]tag[ToTw]!is[draft]]
 
-<div class="tf-fields-container" data-tf-mode="display">
+<div class="tcf-tfc-fields-container" data-tcf-tfc-mode="display">
   <$list filter="[<dataTiddler>get[text]jsonindexes<cardId>,[fields]reverse[]] -[[Add Reverse]]" variable="currentField">
     <$let fieldValue={{{ [<dataTiddler>get[text]jsonget<cardId>,[fields],<currentField>] }}}>
       <%if [<fieldValue>!is[blank]] %>
-        <label class="tf-field-name">
+        <label class="tcf-tfc-field-name">
           <<currentField>>
         </label>
-        <div class="tf-field-value">
+        <div class="tcf-tfc-field-value">
           <$transclude $variable="fieldValue" $mode="block">>
         </div>
       <% endif %>
     </$let>
   </$list>
 </div>
-\end tf-card-display
+\end tcf-tfc-card-display
 
-\procedure tf-card(cardId)
+\procedure tcf-tfc-card(cardId)
 \whitespace trim
 
 \import [[$:/plugins/uzvg/TiddlyFlashcards/ui/card-editor]]
 
 <div
-  class="tf-card-container"
-  data-card-index=`$(cardId)$`
-  data-card-status=`$(cardStatus)$`
+  class="tcf-tfc-card-container"
+  data-tcf-tfc-card-index=`$(cardId)$`
+  data-tcf-tfc-card-status=`$(cardStatus)$`
   tabindex="-1">
-  <div class="tf-card-id">
+  <div class="tcf-tfc-card-id">
     <<cardId>>
   </div>
 
-  <<tf-card-buttons>>
+  <<tcf-tfc-card-buttons>>
 
   <%if [<storeTiddler>is[tiddler]] %>
-    <<tf-card-editor
+    <<tcf-tfc-card-editor
       modelTiddler=<<modelTiddler>>
       storeTiddler=<<storeTiddler>>
       stateTiddler=<<stateTiddler>>
       dataTiddler=<<dataTiddler>>
       mode="edit">>
   <% else %>
-    <<tf-card-display cardId=<<cardId>>>>
+    <<tcf-tfc-card-display cardId=<<cardId>>>>
   <% endif %>
 </div>
-\end tf-card
+\end tcf-tfc-card

@@ -1,6 +1,6 @@
 title: $:/languages/en-GB/plugins/uzvg/TiddlyFlashcards/Docs/TroubleShootings
 caption: 5. Troubleshooting
-tags: $:/tags/TFDoc
+tags: $:/tcf/TfcDoc
 order: 5
 
 \import $:/plugins/uzvg/TiddlyFlashcards/ui/readme-nav

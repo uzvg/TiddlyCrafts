@@ -1,6 +1,6 @@
-title: $:/plugins/uzvg/TiddlyFlashcards/ui/buttons/tf-delete-all-btn
+title: $:/plugins/uzvg/TiddlyFlashcards/ui/buttons/tcf-tfc-delete-all-btn
 code-body: yes
-tags: $:/tags/TFListHeaderBtns
+tags: $:/tcf/TfcListHeaderBtns
 order: 3
 
 \import [[$:/plugins/uzvg/TiddlyFlashcards/actions/card]]

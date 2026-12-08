@@ -1,6 +1,6 @@
 title: $:/languages/zh-Hans/plugins/uzvg/TiddlyFlashcards/Docs/TroubleShootings
 caption: 5. 疑难排查
-tags: $:/tags/TFDoc
+tags: $:/tcf/TfcDoc
 order: 5
 
 \import $:/plugins/uzvg/TiddlyFlashcards/ui/readme-nav

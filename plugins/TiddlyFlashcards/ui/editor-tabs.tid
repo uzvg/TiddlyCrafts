@@ -1,13 +1,13 @@
 title: $:/plugins/uzvg/TiddlyFlashcards/ui/editor-tabs
 code-body: yes
 
-\procedure tf-editor-tabs()
+\procedure tcf-tfc-editor-tabs()
 <$let
     identifier={{{ [<storyTiddler>get[created]] }}}
-    tabsList="[all[tiddlers+shadows]tag[$:/tags/TFModels]!is[draft]sort[order]]"
+    tabsList="[all[tiddlers+shadows]tag[$:/tcf/TfcModels]!is[draft]sort[order]]"
     default={{{ [subfilter<tabsList>first[]] }}}
     template="$:/plugins/uzvg/TiddlyFlashcards/ui/create-editor"
-    explicitStateTiddler={{{ [[$:/state/TiddlyFlashcards/tf-creator-tabs/]addsuffix<identifier>] }}}>
+    explicitStateTiddler={{{ [[$:/state/TiddlyFlashcards/tcf-tfc-creator-tabs/]addsuffix<identifier>] }}}>
 
     <$transclude $variable="tabs"
         tabsList=<<tabsList>>

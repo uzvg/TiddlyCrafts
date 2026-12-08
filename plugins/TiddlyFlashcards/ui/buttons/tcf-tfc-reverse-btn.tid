@@ -1,9 +1,9 @@
-title: $:/plugins/uzvg/TiddlyFlashcards/ui/buttons/tf-reverse-btn
+title: $:/plugins/uzvg/TiddlyFlashcards/ui/buttons/tcf-tfc-reverse-btn
 code-body: yes
-tags: $:/tags/TFListHeaderBtns
+tags: $:/tcf/TfcListHeaderBtns
 order: -1
 
-\procedure tf-reverse-btn()
+\procedure tcf-tfc-reverse-btn()
 <$let
     reverseStatus={{{ [<previewerStateTiddler>get[reverse-status]] }}}
     setValue={{{ [<reverseStatus>match[yes]then[]else[yes]] }}}
@@ -20,4 +20,4 @@ order: -1
 </$let>
 \end
 
-<<tf-reverse-btn>>
+<<tcf-tfc-reverse-btn>>

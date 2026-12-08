@@ -15,8 +15,8 @@ code-body: yes
 <<notify.config-saved>>
 \end action.save-config
 
-\procedure tf-save-config-btn(title, tooltip)
+\procedure tcf-tfc-save-config-btn(title, tooltip)
 <$button actions=<<action.save-config>> tooltip=<<tooltip>>>
   <<title>>
 </$button>
-\end tf-save-config-btn
+\end tcf-tfc-save-config-btn

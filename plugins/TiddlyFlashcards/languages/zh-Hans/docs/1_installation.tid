@@ -1,6 +1,6 @@
 title: $:/languages/zh-Hans/plugins/uzvg/TiddlyFlashcards/Docs/Installation
 caption: 1. 安装
-tags: $:/tags/TFDoc
+tags: $:/tcf/TfcDoc
 order: 1
 
 \import $:/plugins/uzvg/TiddlyFlashcards/ui/readme-nav

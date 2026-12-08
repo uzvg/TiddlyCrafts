@@ -1,6 +1,6 @@
 title: $:/languages/en-GB/plugins/uzvg/TiddlyFlashcards/Docs/Installation
 caption: 1. Installation
-tags: $:/tags/TFDoc
+tags: $:/tcf/TfcDoc
 order: 1
 
 \import $:/plugins/uzvg/TiddlyFlashcards/ui/readme-nav

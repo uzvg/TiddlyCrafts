@@ -1,22 +1,22 @@
 title: $:/plugins/uzvg/TiddlyFlashcards/ui/card-list
 code-body: yes
 
-\procedure tf-card-list-header()
-<div class="tf-list-header">
-    <div class="tf-page-indicator">
-        <span class="tf-current-page"><<currentIndicatorCount>></span>
+\procedure tcf-tfc-card-list-header()
+<div class="tcf-tfc-list-header">
+    <div class="tcf-tfc-page-indicator">
+        <span class="tcf-tfc-current-page"><<currentIndicatorCount>></span>
         <span>/<<pageIndicatorCount>></span>
-        <span class="tf-cards-count">⟦<<cardsCount>> NOTES⟧</span>
+        <span class="tcf-tfc-cards-count">⟦<<cardsCount>> NOTES⟧</span>
     </div>
-    <div class="tf-header-btns">
-        <$list filter="[all[tiddlers+shadows]tag[$:/tags/TFListHeaderBtns]sort[order]]">
+    <div class="tcf-tfc-header-btns">
+        <$list filter="[all[tiddlers+shadows]tag[$:/tcf/TfcListHeaderBtns]sort[order]]">
             <$transclude $tiddler=<<currentTiddler>>/>
         </$list>
     </div>
 </div>
-\end tf-card-list-header
+\end tcf-tfc-card-list-header
 
-\procedure tf-card-list()
+\procedure tcf-tfc-card-list()
 \import [[$:/plugins/uzvg/TiddlyFlashcards/ui/card]]
 
 \function list-filter()
@@ -30,21 +30,21 @@ code-body: yes
     :else[(sortedIndexes)rest<restCount>first<pageSize>]
 \end list-filter
 
-<div class="tf-card-list">
+<div class="tcf-tfc-card-list">
     <$list filter="[function[list-filter]]" variable="cardId">
         <$let
             modelName={{{ [<dataTiddler>get[text]jsonget<cardId>,[modelName]] }}}
-            modelTiddler={{{ [all[tiddlers+shadows]tag[$:/tags/TFModels]model-name<modelName>] }}}
+            modelTiddler={{{ [all[tiddlers+shadows]tag[$:/tcf/TfcModels]model-name<modelName>] }}}
             storeTiddler={{{ [<storePrefix>addsuffix<cardId>] }}}
             stateTiddler={{{ [<statePrefix>addsuffix<cardId>] }}}
             cardStatus={{{ [<dataTiddler>get[text]jsonget<cardId>,[status]match[suspend]else[unsuspend]] }}}>
-            <<tf-card cardId=<<cardId>>>>
+            <<tcf-tfc-card cardId=<<cardId>>>>
         </$let>
     </$list>
 </div>
-\end tf-card-list
+\end tcf-tfc-card-list
 
-\procedure tf-card-list-paginator()
+\procedure tcf-tfc-card-list-paginator()
 \procedure next-page-btn()
 <$button
     setTitle=<<previewerStateTiddler>>
@@ -84,24 +84,24 @@ code-body: yes
 
 \end display-all-btn
 
-<div class="tf-list-paginator">
+<div class="tcf-tfc-list-paginator">
     <<previous-page-btn>>
     <<display-all-btn>>
     <<next-page-btn>>
 </div>
-\end tf-card-list-paginator
+\end tcf-tfc-card-list-paginator
 
-\procedure tf-card-list-panel()
+\procedure tcf-tfc-card-list-panel()
 <$let
     dataPrefix="$:/Storage/TiddlyFlashcards/DataTiddlers/"
     identifier={{{ [<storyTiddler>get[created]] }}}
     dataTiddler={{{ [<dataPrefix>addsuffix<identifier>] }}}
-    storePrefix="$:/temp/TiddlyFlashcards/tf-card-editor/"
-    statePrefix="$:/state/TiddlyFlashcards/tf-card-editor/">
+    storePrefix="$:/temp/TiddlyFlashcards/tcf-tfc-card-editor/"
+    statePrefix="$:/state/TiddlyFlashcards/tcf-tfc-card-editor/">
     <$let
-        previewerStateTiddler={{{ [[$:/state/TiddlyFlashcards/tf-cards-previewer/]addsuffix<identifier>] }}}
+        previewerStateTiddler={{{ [[$:/state/TiddlyFlashcards/tcf-tfc-cards-previewer/]addsuffix<identifier>] }}}
         currentPage={{{ [<previewerStateTiddler>get[text]else[1]] }}}
-        pageSize={{{  [<storyTiddler>get[tf-list-size]] [[$:/config/TiddlyFlashcards/CardListSize]get[text]] :else[[6]] }}}
+        pageSize={{{  [<storyTiddler>get[tcf-tfc-list-size]] [[$:/config/TiddlyFlashcards/CardListSize]get[text]] :else[[6]] }}}
         cardsCount={{{ [<dataTiddler>get[text]jsonindexes[]count[]] }}}
         pageCount={{{ [<cardsCount>divide<pageSize>ceil[]] }}}
         nextPage={{{ [<currentPage>add[1]] }}}
@@ -114,14 +114,14 @@ code-body: yes
         currentIndicatorCount={{{ [<displayStatus>match[yes]then[1]else<currentPage>] }}}
         pageIndicatorCount={{{ [<displayStatus>match[yes]then[1]else<pageCount>] }}}>
         <%if [<dataTiddler>is[tiddler]] %>
-            <<tf-card-list-header>>
+            <<tcf-tfc-card-list-header>>
             <%if [<previewerStateTiddler>!has[hide-all]] %>
-                <<tf-card-list>>
+                <<tcf-tfc-card-list>>
                 <%if [<pageCount>compare:number:gt[1]] %>
-                    <<tf-card-list-paginator>>
+                    <<tcf-tfc-card-list-paginator>>
                 <% endif %>
             <% endif %>
         <% endif %>
     </$let>
 </$let>
-\end tf-card-list-panel
+\end tcf-tfc-card-list-panel

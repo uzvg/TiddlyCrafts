@@ -1,7 +1,7 @@
-title: $:/plugins/uzvg/TiddlyFlashcards/ui/buttons/tf-save-btn
-tf-mode: edit
+title: $:/plugins/uzvg/TiddlyFlashcards/ui/buttons/tcf-tfc-save-btn
+tcf-tfc-mode: edit
 code-body: yes
-tags: $:/tags/TFBtns
+tags: $:/tcf/TfcBtns
 
 \import [[$:/plugins/uzvg/TiddlyFlashcards/actions/editor-draft]]
 

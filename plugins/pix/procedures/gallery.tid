@@ -68,13 +68,13 @@ title: $:/plugins/uzvg/pix/procedures/gallery
 					<$edit-text tiddler=<<pix-input>> field="text" tag="input" type="text"
 						placeholder="Search images..."/>
 				</$keyboard>
+				<$button actions=<<tcf-pix-search>> tooltip="Search" aria-label="Search">
+					{{$:/core/images/advanced-search-button}}
+				</$button>
+				<$button actions=<<tcf-pix-clear>> tooltip="Clear search" aria-label="Clear search">
+					{{$:/core/images/erase}}
+				</$button>
 			</$keyboard>
-			<$button actions=<<tcf-pix-search>> tooltip="Search" aria-label="Search">
-				{{$:/core/images/advanced-search-button}}
-			</$button>
-			<$button actions=<<tcf-pix-clear>> tooltip="Clear search" aria-label="Clear search">
-				{{$:/core/images/erase}}
-			</$button>
 		</span>
 		<span class="tcf-pix-sort">
 			<$select tiddler=<<pix-sort>> default="A-Z" tooltip="Sort images"

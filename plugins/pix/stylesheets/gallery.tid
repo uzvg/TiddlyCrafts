@@ -1,0 +1,453 @@
+title: $:/plugins/uzvg/pix/stylesheets/gallery.css
+tags: $:/tags/Stylesheet
+type: text/css
+
+/*
+	Gallery：图片画廊（集中浏览 / 搜索 / 排序 / 删除图片 tiddler）
+
+	.tcf-pix                    根容器，定义 CSS 变量 + container: tcf-pix
+	│                           （响应式列数、控件尺寸、发丝线、主题色派生）
+	├─ .tcf-pix-toolbar         顶部 sticky 工具栏，三栏网格（分页｜搜索｜排序）
+	│  ├─ .tcf-pix-paginator    分页栏：上一页 / 页码 / 下一页
+	│  │  └─ .tcf-pix-page-indicator    页码指示（.tcf-pix-page-current 高亮当前页）
+	│  ├─ .tcf-pix-search       搜索输入组：输入框 + 搜索按钮 + 清除按钮
+	│  └─ .tcf-pix-sort         排序下拉框（select）
+	├─ .tcf-pix-grid            响应式多列画廊（CSS column-count）
+	│  └─ .tcf-pix-card         单张卡片：图片 + hover 操作栏 + 底部标题条
+	│     ├─ .tcf-pix-image     图片链接（点击跳转图片 tiddler）
+	│     ├─ .tcf-pix-actions   hover 操作栏（左上复制 / 右上删除）
+	│     │  └─ .tcf-pix-action 操作按钮（复制 / 删除）
+	│     └─ .tcf-pix-title     底部标题条（悬停显示图片 title）
+	└─ .tcf-pix-footer          底部镜像分页（单页时隐藏）
+
+	装饰与 tcf-pic / tiddler-feed 同一语言：外框发丝线 + 方角，图片四角 HUD 准星，
+	悬停 / 聚焦时边框点亮主题色、准星点亮、卡片带主题色辉光，图片细幅缩放。
+	颜色只读 --tpc-* palette 变量，深浅 palette 自动适配。
+*/
+/* ─── Gallery 根容器 ─── */
+.tcf-pix {
+  --tcf-pix-gap: 14px;
+  --tcf-pix-radius: 2px;
+  --tcf-pix-control-h: 32px;
+  --tcf-pix-stroke: 1px;
+  --tcf-pix-bracket-len: 9px;
+  --tcf-pix-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
+  --tcf-pix-accent: var(--tpc-primary);
+  --tcf-pix-accent-line: color-mix(in srgb, var(--tcf-pix-accent), transparent 55%);
+  --tcf-pix-accent-tint: color-mix(in srgb, var(--tcf-pix-accent), transparent 84%);
+  --tcf-pix-accent-glow: color-mix(in srgb, var(--tcf-pix-accent), transparent 72%);
+  --tcf-pix-hairline: color-mix(in srgb, var(--tpc-foreground), transparent 85%);
+  --tcf-pix-hairline-strong: color-mix(in srgb, var(--tpc-foreground), transparent 65%);
+  --tcf-pix-tint: color-mix(in srgb, var(--tpc-foreground), transparent 90%);
+  --tcf-pix-surface: color-mix(in srgb, var(--tpc-background), transparent 4%);
+  --tcf-pix-icon-btn: calc(var(--tcf-pix-control-h) - 4px - 2 * var(--tcf-pix-stroke));
+
+  container: tcf-pix / inline-size;
+  padding: var(--tcf-pix-gap);
+}
+
+/* ─── 顶部工具栏（sticky） ─── */
+.tcf-pix-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px 12px;
+  padding-block: 6px;
+  margin-top: -6px;
+  margin-bottom: calc(var(--tcf-pix-gap) - 6px);
+  background: var(--tpc-background);
+  box-shadow: inset 0 -1px 0 0 var(--tcf-pix-hairline);
+}
+
+/* ─── 控件通用外观（方角） ─── */
+.tcf-pix-paginator,
+.tcf-pix-search {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--tcf-pix-control-h);
+  padding: 2px;
+  border: var(--tcf-pix-stroke) solid var(--tcf-pix-hairline);
+  border-radius: var(--tcf-pix-radius);
+  transition: border-color .15s linear, box-shadow .15s linear;
+}
+
+/* ─── 分页 ─── */
+.tcf-pix-paginator {
+  grid-column: 1;
+  justify-self: start;
+}
+
+.tcf-pix-paginator button,
+.tcf-pix-search button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tcf-pix-icon-btn);
+  height: var(--tcf-pix-icon-btn);
+  padding: 0;
+  border: 0;
+  border-radius: 1px;
+  background: transparent;
+  transition: background .15s linear, color .15s linear;
+}
+
+.tcf-pix-paginator button:hover:not(:disabled),
+.tcf-pix-search button:hover {
+  background: var(--tcf-pix-accent-tint);
+  color: var(--tcf-pix-accent);
+}
+
+.tcf-pix-paginator button:disabled {
+  cursor: default;
+  opacity: .3;
+}
+
+.tcf-pix-paginator svg,
+.tcf-pix-search svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.tcf-pix-page-indicator {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: .35em;
+  min-width: 4ch;
+  padding: 0 8px;
+  font-family: var(--tcf-pix-mono);
+  font-size: .75rem;
+  line-height: 1;
+  letter-spacing: .08em;
+  font-variant-numeric: tabular-nums;
+  color: var(--tpc-muted-foreground);
+}
+
+.tcf-pix-page-current {
+  color: var(--tcf-pix-accent);
+  font-weight: 600;
+}
+
+/* ─── 控件悬停 ─── */
+.tcf-pix-paginator:hover,
+.tcf-pix-search:hover,
+.tcf-pix-sort select:hover {
+  border-color: var(--tcf-pix-hairline-strong);
+}
+
+/* ─── 搜索：输入组 ─── */
+.tcf-pix-search {
+  grid-column: 2;
+  justify-self: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.tcf-pix-search:focus-within {
+  border-color: var(--tcf-pix-accent);
+  box-shadow: 0 0 0 1px var(--tcf-pix-accent-tint), 0 0 14px -6px var(--tcf-pix-accent-glow);
+}
+
+/* $keyboard 生成的 span 包裹层不参与布局，让输入框成为容器的 flex 子元素 */
+.tcf-pix-search .tc-keyboard {
+  display: contents;
+}
+
+.tcf-pix-search input {
+  width: clamp(11rem, 32cqi, 20rem);
+  min-width: 0;
+  height: 100%;
+  padding: 0 6px 0 10px;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  background: transparent;
+  box-shadow: none;
+  font-family: var(--tcf-pix-mono);
+  font-size: .8125rem;
+  letter-spacing: .02em;
+  color: inherit;
+}
+
+.tcf-pix-search input::placeholder {
+  color: var(--tpc-muted-foreground);
+  font-size: .6875rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.tcf-pix-search button {
+  flex: none;
+  color: var(--tpc-muted-foreground);
+}
+
+/* 空输入时隐藏清除按钮；visibility 保留占位，控件宽度不跳动 */
+.tcf-pix-search:has(input:placeholder-shown) button:last-child {
+  visibility: hidden;
+}
+
+/* ─── 排序 ─── */
+.tcf-pix-sort {
+  grid-column: 3;
+  justify-self: end;
+}
+
+.tcf-pix-sort select {
+  box-sizing: border-box;
+  height: var(--tcf-pix-control-h);
+  padding: 0 28px 0 12px;
+  border: var(--tcf-pix-stroke) solid var(--tcf-pix-hairline);
+  border-radius: var(--tcf-pix-radius);
+  background: transparent;
+  font-family: var(--tcf-pix-mono);
+  font-size: .6875rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: inherit;
+  transition: border-color .15s linear;
+}
+
+.tcf-pix-paginator button:focus-visible,
+.tcf-pix-search button:focus-visible,
+.tcf-pix-sort select:focus-visible {
+  outline: 1px solid var(--tcf-pix-accent);
+  outline-offset: 2px;
+}
+
+/* 2 列及以下：搜索独占一行，分页与排序在下一行 */
+@container tcf-pix (max-width: 685px) {
+  .tcf-pix-toolbar { grid-template-columns: 1fr auto; }
+  .tcf-pix-search {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-self: stretch;
+  }
+  .tcf-pix-search input { flex: 1; width: auto; }
+  .tcf-pix-paginator { grid-column: 1; grid-row: 2; }
+  .tcf-pix-sort { grid-column: 2; grid-row: 2; }
+}
+
+/* ─── 响应式列布局 ─── */
+.tcf-pix-grid {
+  column-count: 2;
+  column-gap: var(--tcf-pix-gap);
+}
+
+@container tcf-pix (min-width: 686px) { .tcf-pix-grid { column-count: 3; } }
+@container tcf-pix (min-width: 992px) { .tcf-pix-grid { column-count: 4; } }
+@container tcf-pix (min-width: 1200px) { .tcf-pix-grid { column-count: 5; } }
+
+/* ─── 卡片 ─── */
+.tcf-pix-card {
+  position: relative;
+  break-inside: avoid;
+  margin-bottom: var(--tcf-pix-gap);
+  border: var(--tcf-pix-stroke) solid var(--tcf-pix-hairline);
+  border-radius: var(--tcf-pix-radius);
+  overflow: hidden;
+  background: var(--tcf-pix-tint);
+
+  transition: border-color .15s linear, box-shadow .15s linear;
+  animation: tcf-pix-fade-up .35s cubic-bezier(.2,.7,.3,1) both;
+}
+
+/* HUD 角标：两组伪元素各画两个 L 形角，悬停时点亮为主题色 */
+.tcf-pix-card::before,
+.tcf-pix-card::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  z-index: 1;
+  pointer-events: none;
+  color: var(--tcf-pix-hairline-strong);
+  background-repeat: no-repeat;
+  background-image:
+    linear-gradient(currentColor, currentColor),
+    linear-gradient(currentColor, currentColor),
+    linear-gradient(currentColor, currentColor),
+    linear-gradient(currentColor, currentColor);
+  background-size:
+    var(--tcf-pix-bracket-len) 1px,
+    1px var(--tcf-pix-bracket-len),
+    var(--tcf-pix-bracket-len) 1px,
+    1px var(--tcf-pix-bracket-len);
+  transition: color .15s linear;
+}
+
+.tcf-pix-card::before {
+  background-position:
+    left top,
+    left top,
+    right bottom,
+    right bottom;
+}
+
+.tcf-pix-card::after {
+  background-position:
+    right top,
+    right top,
+    left bottom,
+    left bottom;
+}
+
+.tcf-pix-card:is(:hover, :focus-within) {
+  border-color: var(--tcf-pix-accent-line);
+  box-shadow:
+    0 0 0 1px var(--tcf-pix-accent-tint),
+    0 0 18px -8px var(--tcf-pix-accent-glow);
+}
+
+.tcf-pix-card:is(:hover, :focus-within)::before,
+.tcf-pix-card:is(:hover, :focus-within)::after {
+  color: var(--tcf-pix-accent);
+}
+
+.tcf-pix-card:nth-child(2) { animation-delay: .04s; }
+.tcf-pix-card:nth-child(3) { animation-delay: .08s; }
+.tcf-pix-card:nth-child(4) { animation-delay: .12s; }
+.tcf-pix-card:nth-child(5) { animation-delay: .16s; }
+.tcf-pix-card:nth-child(6) { animation-delay: .20s; }
+.tcf-pix-card:nth-child(7) { animation-delay: .24s; }
+.tcf-pix-card:nth-child(8) { animation-delay: .28s; }
+
+@keyframes tcf-pix-fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── 图片 ─── */
+.tcf-pix-image {
+  display: block;
+  cursor: pointer;
+  outline: none;
+}
+
+.tcf-pix-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform .3s cubic-bezier(.2,.7,.3,1);
+}
+
+.tcf-pix-card:hover .tcf-pix-image img {
+  transform: scale(1.02);
+}
+
+.tcf-pix-image:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--tcf-pix-accent);
+}
+
+/* ─── Hover 操作按钮 ─── */
+.tcf-pix-actions {
+  position: absolute;
+  inset: 8px 8px auto;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .15s linear, visibility .15s linear;
+}
+
+.tcf-pix-card:is(:hover, :focus-within) .tcf-pix-actions {
+  opacity: 1;
+  visibility: visible;
+}
+
+.tcf-pix-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tcf-pix-icon-btn);
+  height: var(--tcf-pix-icon-btn);
+  padding: 0;
+  border: var(--tcf-pix-stroke) solid var(--tcf-pix-hairline);
+  border-radius: var(--tcf-pix-radius);
+  color: var(--tpc-foreground);
+  background: var(--tcf-pix-surface);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background .15s linear, border-color .15s linear, color .15s linear, box-shadow .15s linear;
+}
+
+.tcf-pix-action svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.tcf-pix-action:hover {
+  color: var(--tcf-pix-accent);
+  border-color: var(--tcf-pix-accent-line);
+  background: var(--tcf-pix-accent-tint);
+  box-shadow: 0 0 12px -6px var(--tcf-pix-accent-glow);
+}
+
+.tcf-pix-action:focus-visible {
+  outline: 1px solid var(--tcf-pix-accent);
+  outline-offset: 2px;
+}
+
+/* ─── 标题条 ─── */
+.tcf-pix-title {
+  position: absolute;
+  inset: auto 8px 8px;
+  z-index: 2;
+  box-sizing: border-box;
+  height: var(--tcf-pix-icon-btn);
+  padding: 0 10px;
+  border: var(--tcf-pix-stroke) solid var(--tcf-pix-hairline);
+  border-left: 2px solid var(--tcf-pix-accent);
+  border-radius: var(--tcf-pix-radius);
+  font-family: var(--tcf-pix-mono);
+  font-size: .6875rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  line-height: calc(var(--tcf-pix-icon-btn) - 2 * var(--tcf-pix-stroke));
+  color: var(--tpc-foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  background: var(--tcf-pix-surface);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .15s linear, visibility .15s linear;
+}
+
+.tcf-pix-card:is(:hover, :focus-within) .tcf-pix-title {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ─── 底部镜像分页 ─── */
+.tcf-pix-footer {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--tcf-pix-gap);
+}
+
+/* 单页时 paginator 不渲染，隐藏空容器 */
+.tcf-pix-footer:not(:has(.tcf-pix-paginator)) {
+  display: none;
+}
+
+/* ─── 动效偏好 ─── */
+@media (prefers-reduced-motion: reduce) {
+  .tcf-pix-card { animation: none; }
+  .tcf-pix-actions,
+  .tcf-pix-title,
+  .tcf-pix-card::before,
+  .tcf-pix-card::after { transition: none; }
+  .tcf-pix-image img { transition: none; }
+  .tcf-pix-card:hover .tcf-pix-image img { transform: none; }
+}

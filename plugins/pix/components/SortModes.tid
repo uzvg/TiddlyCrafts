@@ -1,0 +1,9 @@
+title: $:/plugins/uzvg/pix/components/SortModes
+type: application/x-tiddler-dictionary
+
+A-Z: [sort[]]
+Z-A: [!sort[]]
+Last Modified: [!nsort[modified]]
+First Modified: [nsort[modified]]
+Last Created: [!nsort[created]]
+First Created: [nsort[created]]

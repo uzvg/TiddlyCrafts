@@ -1,20 +1,20 @@
 /*\
-title: $:/plugins/uzvg/pix/filters/picbacklinks.js
+title: $:/plugins/uzvg/pix/filters/tcfpicbacklinks.js
 type: application/javascript
 module-type: filteroperator
 
-[[ImageTitle]picbacklinks[]] returns the tiddlers that insert ImageTitle with <<pic>>.
+[[ImageTitle]tcfpicbacklinks[]] returns the tiddlers that insert ImageTitle with <<tcf-pic>>.
 Only literal image names are detected ("img" or the first positional argument);
 values computed at render time are not indexed.
 \*/
 "use strict";
 
 /*
-Collect the literal image titles referenced by <<pic>> invocations in a tiddler
+Collect the literal image titles referenced by <<tcf-pic>> invocations in a tiddler
 */
 function getPicImages(wiki,tiddler) {
 	var type = tiddler.fields.type;
-	// <<pic>> is wikitext syntax; skip binary and non-wikitext tiddlers (e.g. $:/core)
+	// <<tcf-pic>> is wikitext syntax; skip binary and non-wikitext tiddlers (e.g. $:/core)
 	if((type && type !== "text/vnd.tiddlywiki") || wiki.isBinaryTiddler(tiddler.fields.title)) {
 		return [];
 	}
@@ -28,7 +28,7 @@ function getPicImages(wiki,tiddler) {
 			for(var i=0; i<nodes.length; i++) {
 				var node = nodes[i];
 				if(node.type === "transclude" && node.attributes.$variable &&
-						node.attributes.$variable.value === "pic") {
+						node.attributes.$variable.value === "tcf-pic") {
 					var img = node.attributes.img || node.attributes["0"];
 					if(img && img.type === "string" && !seen[img.value]) {
 						seen[img.value] = true;
@@ -44,7 +44,7 @@ function getPicImages(wiki,tiddler) {
 	return images;
 }
 
-exports.picbacklinks = function(source,operator,options) {
+exports.tcfpicbacklinks = function(source,operator,options) {
 	var wiki = options.wiki,
 		targets = Object.create(null),
 		results = new $tw.utils.LinkedList();
@@ -52,7 +52,7 @@ exports.picbacklinks = function(source,operator,options) {
 		targets[title] = true;
 	});
 	wiki.forEachTiddler({includeSystem: true},function(sourceTitle,sourceTiddler) {
-		var images = wiki.getCacheForTiddler(sourceTitle,"picbacklinks",function() {
+		var images = wiki.getCacheForTiddler(sourceTitle,"tcfpicbacklinks",function() {
 			return getPicImages(wiki,sourceTiddler);
 		});
 		for(var i=0; i<images.length; i++) {

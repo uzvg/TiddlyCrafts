@@ -8,3 +8,9 @@ title: $:/plugins/uzvg/pix/readme
 \end
 
 <<lingo "plugins/uzvg/pix/readme">>
+
+<style>
+.tc-tab-buttons.tc-vertical button {
+    text-align: start;
+  }
+</style>

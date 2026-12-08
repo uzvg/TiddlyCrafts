@@ -1,0 +1,121 @@
+code-body: yes
+tags: $:/tags/Global
+title: $:/plugins/uzvg/pix/procedures/gallery
+
+\procedure tcf-pix-search()
+\whitespace trim
+<$action-setfield $tiddler=<<pix-query>> text={{{ [<pix-input>get[text]] }}}/>
+<$action-setfield $tiddler=<<pix-page>> text="0"/>
+\end
+
+\procedure tcf-pix-clear()
+\whitespace trim
+<$action-setfield $tiddler=<<pix-input>> text=""/>
+<$action-setfield $tiddler=<<pix-query>> text=""/>
+<$action-setfield $tiddler=<<pix-page>> text="0"/>
+\end
+
+\procedure tcf-pix-delete()
+\whitespace trim
+<$action-confirm $message={{{ [<imageTitle>addprefix[Delete “]addsuffix[”?]] }}}>
+<$action-deletetiddler $tiddler=<<imageTitle>>/>
+</$action-confirm>
+\end
+
+\procedure tcf-pix-paginator()
+\whitespace trim
+<$let
+	page-number={{{ [<current>add[1]] }}}
+	page-total={{{ [<last>add[1]] }}}>
+<$list filter="[<last>compare:number:gteq[1]]">
+<span class="tcf-pix-paginator">
+	<$button class="tc-btn-invisible" disabled={{{ [<current>compare:number:lt[1]then[yes]] }}}
+		actions="""<$action-setfield $tiddler=<<pix-page>> text={{{ [<current>subtract[1]max[0]] }}}/>"""
+		tooltip="Previous page" aria-label="Previous page">{{$:/core/images/left-arrow}}</$button>
+	<span class="tcf-pix-page-indicator"><span class="tcf-pix-page-current"><<page-number>></span>/<<page-total>></span>
+	<$button class="tc-btn-invisible" disabled={{{ [<current>compare:number:gteq<last>then[yes]] }}}
+		actions="""<$action-setfield $tiddler=<<pix-page>> text={{{ [<current>add[1]min<last>] }}}/>"""
+		tooltip="Next page" aria-label="Next page">{{$:/core/images/right-arrow}}</$button>
+</span>
+</$list>
+</$let>
+\end
+
+\procedure tcf-pix-gallery(images-filter:"[all[tiddlers]is[image]!type[image/svg+xml]]",page-size:"24",state:"$:/state/pix")
+\whitespace trim
+<$qualify title=<<state>> name="pixState">
+<$let
+	pix-input={{{ [<pixState>addsuffix[/input]] }}}
+	pix-query={{{ [<pixState>addsuffix[/query]] }}}
+	pix-page={{{ [<pixState>addsuffix[/page]] }}}
+	pix-sort={{{ [<pixState>addsuffix[/sort]] }}}>
+<div class="tcf-pix">
+	<div class="tcf-pix-toolbar">
+		<!-- 分页栏使用独立 $let：query/page 变化只重建分页栏，不重建搜索框，避免输入框失焦 -->
+		<$let
+			query={{{ [<pix-query>get[text]] }}}
+			size={{{ [<page-size>] :else[[24]] }}}
+			base-filter="""[subfilter<images-filter>] +[search:title,tags,caption,description<query>]"""
+			total={{{ [subfilter<base-filter>] +[count[]] }}}
+			page={{{ [<pix-page>get[text]] :else[[0]] }}}
+			last={{{ [<total>divide<size>ceil[]subtract[1]max[0]] }}}
+			current={{{ [<page>max[0]min<last>] }}}>
+			<<tcf-pix-paginator>>
+		</$let>
+		<span class="tcf-pix-search">
+			<$keyboard key="escape" actions=<<tcf-pix-clear>>>
+				<$keyboard key="enter" actions=<<tcf-pix-search>>>
+					<$edit-text tiddler=<<pix-input>> field="text" tag="input" type="text"
+						placeholder="Search images..."/>
+				</$keyboard>
+			</$keyboard>
+			<$button actions=<<tcf-pix-search>> tooltip="Search" aria-label="Search">
+				{{$:/core/images/advanced-search-button}}
+			</$button>
+			<$button actions=<<tcf-pix-clear>> tooltip="Clear search" aria-label="Clear search">
+				{{$:/core/images/erase}}
+			</$button>
+		</span>
+		<span class="tcf-pix-sort">
+			<$select tiddler=<<pix-sort>> default="A-Z" tooltip="Sort images"
+				actions="""<$action-setfield $tiddler=<<pix-page>> text="0"/>""">
+				<$list filter="[[$:/plugins/uzvg/pix/components/SortModes]indexes[]]" variable="sort-key">
+					<option value=<<sort-key>>><<sort-key>></option>
+				</$list>
+			</$select>
+		</span>
+	</div>
+	<$let
+		query={{{ [<pix-query>get[text]] }}}
+		sort-mode={{{ [<pix-sort>get[text]] :else[[A-Z]] }}}
+		sort-filter={{{ [[$:/plugins/uzvg/pix/components/SortModes]getindex<sort-mode>] :else[[$:/plugins/uzvg/pix/components/SortModes]getindex[A-Z]] }}}
+		size={{{ [<page-size>] :else[[24]] }}}
+		base-filter="""[subfilter<images-filter>] +[search:title,tags,caption,description<query>]"""
+		total={{{ [subfilter<base-filter>] +[count[]] }}}
+		page={{{ [<pix-page>get[text]] :else[[0]] }}}
+		last={{{ [<total>divide<size>ceil[]subtract[1]max[0]] }}}
+		current={{{ [<page>max[0]min<last>] }}}
+		offset={{{ [<current>multiply<size>] }}}>
+		<div class="tcf-pix-grid">
+			<$list filter="""[subfilter<base-filter>subfilter<sort-filter>rest<offset>limit<size>]""" variable="imageTitle">
+				<div class="tcf-pix-card">
+					<$link to=<<imageTitle>> class="tcf-pix-image"><$transclude tiddler=<<imageTitle>>/></$link>
+					<div class="tcf-pix-actions">
+						<$button class="tcf-pix-action" message="tm-copy-to-clipboard" param=<<imageTitle>> tooltip="Copy title" aria-label="Copy title">
+							{{$:/core/images/copy-clipboard}}
+						</$button>
+						<$button class="tcf-pix-action" tooltip="Delete image" aria-label="Delete image"
+							actions=<<tcf-pix-delete>>>
+							{{$:/core/images/delete-button}}
+						</$button>
+					</div>
+					<$link to=<<imageTitle>> class="tcf-pix-title"><$text text=<<imageTitle>>/></$link>
+				</div>
+			</$list>
+		</div>
+		<div class="tcf-pix-footer"><<tcf-pix-paginator>></div>
+	</$let>
+</div>
+</$let>
+</$qualify>
+\end

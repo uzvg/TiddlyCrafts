@@ -1,0 +1,28 @@
+title: $:/plugins/uzvg/pix/ui/buttons/gallery
+caption: Gallery
+description: Open pix image gallery
+tags: $:/tags/PageControls
+list-after: $:/core/ui/Buttons/new-tiddler
+
+\whitespace trim
+
+\procedure tcf-pix-open-gallery()
+<$button
+	tooltip={{$:/plugins/uzvg/pix/ui/buttons/gallery!!description}}
+	aria-label="Gallery"
+	class=<<tv-config-toolbar-class>>
+	actions="""<$action-navigate $to="$:/plugins/uzvg/pix/ui/gallery"/>""">
+
+<%if [<tv-config-toolbar-icons>match[yes]] %>
+	{{$:/core/images/picture}}
+<% endif %>
+
+<% if [<tv-config-toolbar-text>match[yes]] %>
+	<span class="tc-btn-text">
+		<$text text={{$:/plugins/uzvg/pix/ui/buttons/gallery!!caption}} />
+	</span>
+<% endif %>
+</$button>
+\end
+
+<<tcf-pix-open-gallery>>

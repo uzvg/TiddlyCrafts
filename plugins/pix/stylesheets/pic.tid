@@ -5,11 +5,11 @@ type: text/css
 /*
 	Pic：正文中的单图卡片
 
-	.pic-container            <figure>，1px 发丝线 + 2px 方角外框，
+	.tcf-pic-container            <figure>，1px 发丝线 + 2px 方角外框，
 	│                         包裹图片与图注
-	├─ .pic-wrapper           <a>，图片裁剪容器，四角 HUD 准星
+	├─ .tcf-pic-wrapper           <a>，图片裁剪容器，四角 HUD 准星
 	│  └─ img
-	└─ .pic-caption           <figcaption>，图注：正文排版，居中，
+	└─ .tcf-pic-caption           <figcaption>，图注：正文排版，居中，
 	                           与图片间以发丝线分隔（可选）
 
 	图注以保证可读性为先：继承正文字体，正常大小写，不做等宽处理。
@@ -19,58 +19,58 @@ type: text/css
 	颜色只读 --tpc-* palette 变量，深浅 palette 自动适配。
 */
 
-.pic-container {
-	--pic-radius: 2px;
-	--pic-bracket-len: 9px;
-	--pic-accent: var(--tpc-primary);
-	--pic-accent-line: color-mix(in srgb, var(--pic-accent), transparent 55%);
-	--pic-accent-tint: color-mix(in srgb, var(--pic-accent), transparent 84%);
-	--pic-accent-glow: color-mix(in srgb, var(--pic-accent), transparent 72%);
-	--pic-hairline: color-mix(in srgb, var(--tpc-foreground), transparent 85%);
-	--pic-hairline-strong: color-mix(in srgb, var(--tpc-foreground), transparent 65%);
-	--pic-secondary: color-mix(in srgb, var(--tpc-foreground) 72%, var(--tpc-page-background));
+.tcf-pic-container {
+	--tcf-pic-radius: 2px;
+	--tcf-pic-bracket-len: 9px;
+	--tcf-pic-accent: var(--tpc-primary);
+	--tcf-pic-accent-line: color-mix(in srgb, var(--tcf-pic-accent), transparent 55%);
+	--tcf-pic-accent-tint: color-mix(in srgb, var(--tcf-pic-accent), transparent 84%);
+	--tcf-pic-accent-glow: color-mix(in srgb, var(--tcf-pic-accent), transparent 72%);
+	--tcf-pic-hairline: color-mix(in srgb, var(--tpc-foreground), transparent 85%);
+	--tcf-pic-hairline-strong: color-mix(in srgb, var(--tpc-foreground), transparent 65%);
+	--tcf-pic-secondary: color-mix(in srgb, var(--tpc-foreground) 72%, var(--tpc-page-background));
 
 	box-sizing: border-box;
 	display: flex;
 	flex-direction: column;
 	max-width: 720px;
 	margin: 0;
-	border: 1px solid var(--pic-hairline);
-	border-radius: var(--pic-radius);
+	border: 1px solid var(--tcf-pic-hairline);
+	border-radius: var(--tcf-pic-radius);
 	overflow: hidden;
 	transition:
 		border-color .15s linear,
 		box-shadow .15s linear;
 }
 
-.pic-container:is(:hover, :focus-within) {
-	border-color: var(--pic-accent-line);
+.tcf-pic-container:is(:hover, :focus-within) {
+	border-color: var(--tcf-pic-accent-line);
 	box-shadow:
-		0 0 0 1px var(--pic-accent-tint),
-		0 0 18px -8px var(--pic-accent-glow);
+		0 0 0 1px var(--tcf-pic-accent-tint),
+		0 0 18px -8px var(--tcf-pic-accent-glow);
 }
 
 /* 键盘聚焦时给整个卡片描边；放外框上避免被 overflow 裁剪 */
-.pic-container:has(.pic-wrapper:focus-visible) {
-	outline: 1px solid var(--pic-accent);
+.tcf-pic-container:has(.tcf-pic-wrapper:focus-visible) {
+	outline: 1px solid var(--tcf-pic-accent);
 	outline-offset: 2px;
 }
 
-.pic-wrapper {
+.tcf-pic-wrapper {
 	position: relative;
 	display: block;
 	overflow: hidden;
 }
 
 /* HUD 角标：两组伪元素各画两个 L 形角，悬停时点亮为主题色 */
-.pic-wrapper::before,
-.pic-wrapper::after {
+.tcf-pic-wrapper::before,
+.tcf-pic-wrapper::after {
 	content: "";
 	position: absolute;
 	inset: 4px;
 	z-index: 1;
 	pointer-events: none;
-	color: var(--pic-hairline-strong);
+	color: var(--tcf-pic-hairline-strong);
 	background-repeat: no-repeat;
 	background-image:
 		linear-gradient(currentColor, currentColor),
@@ -78,14 +78,14 @@ type: text/css
 		linear-gradient(currentColor, currentColor),
 		linear-gradient(currentColor, currentColor);
 	background-size:
-		var(--pic-bracket-len) 1px,
-		1px var(--pic-bracket-len),
-		var(--pic-bracket-len) 1px,
-		1px var(--pic-bracket-len);
+		var(--tcf-pic-bracket-len) 1px,
+		1px var(--tcf-pic-bracket-len),
+		var(--tcf-pic-bracket-len) 1px,
+		1px var(--tcf-pic-bracket-len);
 	transition: color .15s linear;
 }
 
-.pic-wrapper::before {
+.tcf-pic-wrapper::before {
 	background-position:
 		left top,
 		left top,
@@ -93,7 +93,7 @@ type: text/css
 		right bottom;
 }
 
-.pic-wrapper::after {
+.tcf-pic-wrapper::after {
 	background-position:
 		right top,
 		right top,
@@ -101,12 +101,12 @@ type: text/css
 		left bottom;
 }
 
-.pic-container:is(:hover, :focus-within) .pic-wrapper::before,
-.pic-container:is(:hover, :focus-within) .pic-wrapper::after {
-	color: var(--pic-accent);
+.tcf-pic-container:is(:hover, :focus-within) .tcf-pic-wrapper::before,
+.tcf-pic-container:is(:hover, :focus-within) .tcf-pic-wrapper::after {
+	color: var(--tcf-pic-accent);
 }
 
-.pic-wrapper > img {
+.tcf-pic-wrapper > img {
 	display: block;
 	width: 100%;
 	height: auto;
@@ -114,37 +114,37 @@ type: text/css
 }
 
 @media (hover: hover) {
-	.pic-wrapper:hover > img {
+	.tcf-pic-wrapper:hover > img {
 		transform: scale(1.02);
 	}
 }
 
 /* 图注：跟随正文排版，与图片同框，发丝线分隔 */
-.pic-caption {
+.tcf-pic-caption {
 	padding: .55em .9em .6em;
-	border-top: 1px solid var(--pic-hairline);
+	border-top: 1px solid var(--tcf-pic-hairline);
 	text-align: center;
 	font-size: .8125rem;
 	line-height: 1.65;
-	color: var(--pic-secondary);
+	color: var(--tcf-pic-secondary);
 }
 
-.pic-align-left {
+.tcf-pic-align-left {
 	float: left;
 	margin: 0 1em 1em 0;
 }
 
-.pic-align-center {
+.tcf-pic-align-center {
 	margin: 0 auto;
 }
 
-.pic-align-right {
+.tcf-pic-align-right {
 	float: right;
 	margin: 0 0 1em 1em;
 }
 
 /*
- * 该规则有意作用于整个 tiddler 正文，而不只是 pic。
+ * 该规则有意作用于整个 tiddler 正文，而不只是 tcf-pic。
  * 浮动图片后的 table/pre/标题等块级元素容易与浮动区域重叠，
  * 统一 clear 可避免后续内容错位。
  */
@@ -153,19 +153,19 @@ type: text/css
 }
 
 /* 浮动图片紧邻列表时，列表项改为内部编号以防环绕错位 */
-.tc-tiddler-body figure.pic-align-left + :is(ol, ul) li {
+.tc-tiddler-body figure.tcf-pic-align-left + :is(ol, ul) li {
 	list-style-position: inside;
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.pic-container,
-	.pic-wrapper::before,
-	.pic-wrapper::after,
-	.pic-wrapper > img {
+	.tcf-pic-container,
+	.tcf-pic-wrapper::before,
+	.tcf-pic-wrapper::after,
+	.tcf-pic-wrapper > img {
 		transition: none;
 	}
 
-	.pic-wrapper:hover > img {
+	.tcf-pic-wrapper:hover > img {
 		transform: none;
 	}
 }

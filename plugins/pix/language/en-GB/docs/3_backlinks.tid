@@ -1,0 +1,23 @@
+title: $:/languages/en-GB/plugins/uzvg/pix/Docs/Backlinks
+caption: 3. Backlinks
+tags: $:/tcf/PixDoc
+order: 3
+
+\import $:/plugins/uzvg/pix/ui/readme-nav
+
+<<page-navigator>>
+
+!! Backlinks
+
+Use the `tcfpicbacklinks` operator to find the tiddlers that insert an internal image tiddler with `<<tcf-pic>>`:
+
+```
+[[MyPhoto.png]tcfpicbacklinks[]]
+```
+
+* Only literal image names are detected: `<<tcf-pic img:"MyPhoto.png" ...>>` and `<<tcf-pic "MyPhoto.png" ...>>`. Values computed at render time (for example `img:<<variable>>` or `img:{{!!field}}`) cannot be indexed, and indirect calls (a snippet that calls `<<tcf-pic>>`) are not followed.
+* Scans wikitext tiddlers only, including system tiddlers (for example the language-specific `Home` tiddlers).
+* External URLs are not tiddlers and are never returned.
+* Unlike the core `backtranscludes` operator, the result is driven by `<<tcf-pic>>` calls rather than `{{...}}` transclusions.
+
+<<page-navigator>>

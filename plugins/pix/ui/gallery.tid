@@ -1,0 +1,19 @@
+title: $:/plugins/uzvg/pix/ui/gallery
+
+<!--
+如果 tabsList 为空，则显示默认的画廊
+如果 tabsList 非空，则使用 vertical tabs 样式，按 tab 显示画廊
+-->
+
+<$let tabsList={{{ [tag[$:/tcf/PixGallery]!is[draft]nsort[order]] }}}>
+<% if [(tabsList)!is[blank]]  %>
+	<<tabs
+		tabsList="[(tabsList)]"
+		default={{{ [(tabsList)first[]] }}}
+		template="$:/plugins/uzvg/pix/ui/template/gallery"
+		explicitState="$:/state/tabs/pix-gallery"
+		class="tc-vertical">>
+<% else %>
+	<<tcf-pix-gallery>>
+<% endif %>
+</$let>

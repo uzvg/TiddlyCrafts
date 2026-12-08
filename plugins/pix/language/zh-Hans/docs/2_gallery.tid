@@ -1,0 +1,82 @@
+title: $:/languages/zh-Hans/plugins/uzvg/pix/Docs/Gallery
+caption: 2. 画廊
+tags: $:/tcf/PixDoc
+order: 2
+
+\import $:/plugins/uzvg/pix/ui/readme-nav
+
+<<page-navigator>>
+
+!! 1. 打开画廊
+
+画廊是一个可搜索、可排序、可分页的图片 tiddler 浏览器。点击页面工具栏上的 Gallery 按钮，或直接跳转到 `$:/plugins/uzvg/pix/ui/gallery` 即可打开。
+
+若要在自己的 tiddler 中嵌入画廊，调用 `tcf-pix-gallery` procedure：
+
+```
+<<tcf-pix-gallery>>
+```
+
+!! 2. 参数说明
+
+|tc-max-width|k
+| !参数 | !类型 | !默认值 | !是否必填 | !描述 |
+|`images-filter` |filter 字符串 | `[all[tiddlers]is[image]!type[image/svg+xml]]` | ❌ |用于筛选要显示图片的 filter。|
+|`page-size` |整数 | `"24"` | ❌ |每页显示的图片数量。|
+|`state` |tiddler 标题 | `"$:/state/pix"` | ❌ |此画廊状态 tiddler 的基础标题（见下文）。在同一个 tiddler 中嵌入多个画廊时，请传入不同的 `state`。|
+
+!! 3. 状态 tiddler
+
+画廊将 UI 状态保存在由 `state` 参数派生的 tiddler 中，并附加哈希后缀，确保同一页面上的多个画廊互不冲突：
+
+* `…/input` — 搜索框当前内容
+* `…/query` — 已提交的搜索词
+* `…/page` — 当前页（从 0 开始）
+* `…/sort` — 所选排序模式
+
+这些 tiddler 会自动创建，无需手动管理。
+
+!! 4. 排序
+
+使用工具栏中的下拉菜单对图片排序：
+
+|tc-max-width|k
+| !模式 | !顺序 |
+|`A-Z` |按标题升序 |
+|`Z-A` |按标题降序 |
+|`Last Modified` |最近修改的在前 |
+|`First Modified` |最早修改的在前 |
+|`Last Created` |最近创建的在前 |
+|`First Created` |最早创建的在前 |
+
+!! 5. 搜索
+
+搜索框按 `title`、`tags`、`caption` 和 `description` 过滤，忽略大小写。按 Enter 键或点击搜索按钮提交；按 Escape 键或点击清除按钮重置。
+
+!! 6. 分页
+
+工具栏和底部各有一个上一页/下一页控件，并显示 `当前页/总页数` 指示。第一页时上一页按钮禁用，最后一页时下一页按钮禁用。
+
+!! 7. 卡片操作
+
+将鼠标悬停在卡片上，角落会出现两个按钮：
+
+* ''复制标题'' — 将图片 tiddler 的标题复制到剪贴板。
+* ''删除'' — 在确认提示后删除该图片 tiddler。此操作立即生效且无法撤销；文件型图片会连同文件一起删除。
+
+点击图片本身可打开其 tiddler，图片下方显示其标题。
+
+!! 8. 标签页画廊
+
+画廊页面（`$:/plugins/uzvg/pix/ui/gallery`）支持多个标签页。给一个 tiddler 打上 `$:/tcf/PixGallery` 标签并设置 `images-filter` 字段，即可将其变为一个标签页：
+
+```
+title: 我的画廊标签页
+tags: $:/tcf/PixGallery
+images-filter: [tag[收藏]]
+page-size: 12
+```
+
+标签页按 `order` 字段排序。若没有 tiddler 携带 `$:/tcf/PixGallery` 标签，画廊页面将回退到默认的 `<<tcf-pix-gallery>>`。
+
+<<page-navigator>>

@@ -1,0 +1,33 @@
+title: $:/languages/en-GB/plugins/uzvg/pix/Docs/Introduction
+caption: 0. Introduction
+tags: $:/tcf/PixDoc
+order: 0
+
+\import $:/plugins/uzvg/pix/ui/readme-nav
+
+<<page-navigator>>
+
+!! Renamed
+
+This procedure was previously called `twks-image`, and is now `tcf-pic`. Update existing calls in your tiddlers from `<<twks-image ...>>` to `<<tcf-pic ...>>`.
+
+!! 1. Introduction
+
+`tcf-pic` is a TiddlyWiki procedure for displaying images in a styled card layout, supporting both external image URLs and internal image tiddlers. It renders an image inside a `<figure>` element with optional caption, configurable width, and alignment.
+
+The plugin also ships a gallery — a searchable, sortable, paginated browser for your image tiddlers. See the Gallery chapter.
+
+You can also preview the gallery at the [[WikiSpace Gallery|http://uzvg.site/#%24%3A%2Fplugins%2Fuzvg%2Fpix%2Fui%2Fgallery]].
+
+!! 2. Quick start
+
+```
+# Insert image from an image tiddler into content:
+# (photo.jpg is an image tiddler within your TiddlyWiki)
+<<tcf-pic img:"photo.jpg" caption:"A beautiful photo" width:"50%" align:"left">>
+
+# Insert image from image url into content:
+<<tcf-pic img:"https://example.com/photo.jpg" caption:"A beautiful photo" width:"50%" align:"left">>
+```
+
+<<page-navigator>>

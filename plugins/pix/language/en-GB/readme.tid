@@ -1,119 +1,12 @@
 title: $:/languages/en-GB/plugins/uzvg/pix/readme
 
-!! Renamed
-
-This procedure was previously called `twks-image` and `pix`, and is now `pic`. Update existing calls in your tiddlers from `<<twks-image ...>>` and `<<pix ...>>` to `<<pic ...>>`.
-
-!! Introduce:
-
-A TiddlyWiki procedure for displaying images in a styled card layout, supporting both external image URLs and internal image tiddlers. It renders an image inside a `<figure>` element with optional caption, configurable width, and alignment.
-
-!! Usage:
-
-```
-# Insert image from an image tiddler into content:
-# (photo.jpg is an image tiddler within your TiddlyWiki)
-<<pic img:"photo.jpg" caption:"A beautiful photo" width:"50%" align:"left">>
-
-# Insert image from image url into content:
-<<pic img:"https://example.com/photo.jpg" caption:"A beautiful photo" width:"50%" align:"left">>
-```
-
-!! Parameters:
-
-|tc-max-width|k
-| !Parameter | !Type | !Default | !Required | !Description |
-|`img` |tiddler title or URL | — | ✅ |The image source. Accepts an external URL (jpg, jpeg, png, gif, svg, webp) or the title of an internal image tiddler. |
-|`caption` |string | — | ❌ |Caption text displayed below the image. If omitted, falls back to the `caption` field of the `img` tiddler. The resolved value is also used as the image `alt` text; if no caption is available, `alt` falls back to the `img` value. |
-|`description` |string | — | ❌ |Used as the image `tooltip`. If omitted, falls back to the `description` field of the `img` tiddler. |
-|`width` |CSS value | `"62%"` | ❌ |Controls the width of the image card. Accepts any valid CSS width value, e.g. `"300px"`, `"50%"`, `"100%"`. |
-|`align` |`left` / `center` / `right` | `"center"` | ❌ |Controls the alignment of the image card. `left` and `right` apply float layout so surrounding text wraps around the image. `center` uses `margin: 0 auto`. |
-
-!! Parameter Logic:
-
-!!! 1. `img`
-
-The procedure detects the type of the `img` value automatically:
-
-* ''Internal tiddler'' — if `img` is an existing tiddler, the image is wrapped in a link that navigates to that tiddler.
-* ''Non-tiddler'' — treated as a URL; the image is wrapped in a link that opens the original in a new window.
-
-!!! 2. `caption`
-
-Caption resolution follows this priority:
-
-# The `caption` parameter passed directly to the procedure.
-# The `caption` field of the tiddler referenced by `img`.
-# If neither exists, the `<figcaption>` element is not rendered at all and `alt` falls back to the `img` value.
-
-!!! 3. `description`
-
-Description resolution follows this priority:
-
-# The `description` parameter passed directly to the procedure.
-# The `description` field of the tiddler referenced by `img`.
-# If neither exists, `tooltip` is left empty.
-
-!!! 4. `align`
-
-|tc-max-width|k
-| !Value | !Behaviour |
-|`left` |Floats the card to the left. Text wraps around the right side. Adds `margin: 0 1em 1em 0`. |
-|`center` |Centers the card horizontally with `margin: 0 auto`. No float. |
-|`right` |Floats the card to the right. Text wraps around the left side. Adds `margin: 0 0 1em 1em`. |
-
-!! Examples:
-
-!!! 1. Internal image tiddler, centered
-
-```
-<<pic img:"MyPhoto.png" width:"40%">>
-```
-
-!!! 2. External image, centered
-
-```
-<<pic img:"https://example.com/photo.jpg" caption:"Sunset over the mountains" width:"80%">>
-```
-
-Clicking the image opens the original in a new window.
-
-!!! 3. Internal image tiddler, floated left
-
-```
-<<pic img:"MyPhoto.png" align:"left" width:"40%">>
-```
-
-Clicking the image navigates to the `MyPhoto.png` tiddler. Caption and description are read automatically from the tiddler's `caption` and `description` fields if they exist.
-
-!!! 4. Overriding tiddler fields inline
-
-If you want to use the same image tiddler in multiple places with different captions and descriptions, set inline parameters in the procedure. Inline parameters take priority over the tiddler's own fields:
-
-```
-<<pic img:"MyPhoto.png" caption:"A custom caption" description:"A scenic view" width:"50%" align:"right">>
-```
-
-!! Backlinks
-
-Use the `picbacklinks` operator to find the tiddlers that insert an internal image tiddler with `<<pic>>`:
-
-```
-[[MyPhoto.png]picbacklinks[]]
-```
-
-* Only literal image names are detected: `<<pic img:"MyPhoto.png" ...>>` and `<<pic "MyPhoto.png" ...>>`. Values computed at render time (for example `img:<<variable>>` or `img:{{!!field}}`) cannot be indexed, and indirect calls (a snippet that calls `<<pic>>`) are not followed.
-* Scans wikitext tiddlers only, including system tiddlers (for example the language-specific `Home` tiddlers).
-* External URLs are not tiddlers and are never returned.
-* Unlike the core `backtranscludes` operator, the result is driven by `<<pic>>` calls rather than `{{...}}` transclusions.
-
-!! Notes:
-
-* For floated images (`align:"left"` or `align:"right"`), if a list follows immediately after the image in the tiddler body, list markers may overlap with the floated card. The bundled CSS handles this automatically by switching to `list-style-position: inside`.
-* Images use native browser lazy loading (`loading="lazy"`), and height is calculated automatically from the original aspect ratio. If the image tiddler provides a `width` field, it is output as the image `width` attribute; `height` is not read.
-* Put `<<pic ...>>` on its own line with blank lines before and after, so the `<figure>` renders as an independent block element.
-* For Node.js TiddlyWiki, to enable server-side lazy loading for image tiddlers, start it with:
-
-```
-tiddlywiki --listen root-tiddler=$:/core/save/lazy-images port=8080
-```
+<$let
+    tabsList="[all[shadows]tag[$:/tcf/PixDoc]prefix[$:/languages/en-GB/plugins/uzvg/pix/Docs]!is[draft]sort[order]]"
+    default={{{ [subfilter<tabsList>first[]] }}}
+    explicitStateTiddler="$:/state/pix/Readme-index">
+    <<tabs
+        tabsList=<<tabsList>>
+        default=<<default>>
+        explicitState=<<explicitStateTiddler>>
+        class="tc-vertical">>
+</$let>

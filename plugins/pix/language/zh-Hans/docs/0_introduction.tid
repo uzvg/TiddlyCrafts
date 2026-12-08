@@ -1,0 +1,33 @@
+title: $:/languages/zh-Hans/plugins/uzvg/pix/Docs/Introduction
+caption: 0. 介绍
+tags: $:/tcf/PixDoc
+order: 0
+
+\import $:/plugins/uzvg/pix/ui/readme-nav
+
+<<page-navigator>>
+
+!! 重命名说明
+
+该 procedure 曾用名 `twks-image`，现更名为 `tcf-pic`。请将已有 tiddler 中的 `<<twks-image ...>>` 全部改为 `<<tcf-pic ...>>`。
+
+!! 1. 介绍
+
+`tcf-pic` 是一个用于在 TiddlyWiki 中以样式化卡片布局展示图片的 procedure，支持外部图片 URL 和内部图片 tiddler。它会在 `<figure>` 元素中渲染图片，并支持可选的标题、可配置的宽度和对齐方式。
+
+该插件还附带一个画廊——一个可搜索、可排序、可分页的图片 tiddler 浏览器，详见「画廊」章节。
+
+此外，你可以在 [[WikiSpace Gallery|http://uzvg.site/#%24%3A%2Fplugins%2Fuzvg%2Fpix%2Fui%2Fgallery]] 预览画廊的效果。
+
+!! 2. 快速上手
+
+```
+# 从内部图片 tiddler 插入图片到内容中：
+# （photo.jpg 是您 TiddlyWiki 中的一个图片 tiddler）
+<<tcf-pic img:"photo.jpg" caption:"一张美丽的照片" width:"50%" align:"left">>
+
+# 从外部 URL 插入图片到内容中：
+<<tcf-pic img:"https://example.com/photo.jpg" caption:"一张美丽的照片" width:"50%" align:"left">>
+```
+
+<<page-navigator>>

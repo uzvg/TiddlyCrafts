@@ -1,0 +1,23 @@
+title: $:/languages/zh-Hans/plugins/uzvg/pix/Docs/Backlinks
+caption: 3. 反查引用
+tags: $:/tcf/PixDoc
+order: 3
+
+\import $:/plugins/uzvg/pix/ui/readme-nav
+
+<<page-navigator>>
+
+!! 反查引用
+
+使用 `tcfpicbacklinks` 筛选器可以找出通过 `<<tcf-pic>>` 插入了某张内部图片的 tiddler：
+
+```
+[[MyPhoto.png]tcfpicbacklinks[]]
+```
+
+* 只识别字面量图片名：`<<tcf-pic img:"MyPhoto.png" ...>>` 和 `<<tcf-pic "MyPhoto.png" ...>>`。渲染期才确定的值（例如 `img:<<变量>>`、`img:{{!!字段}}`）无法建立索引；间接调用（片段里再调用 `<<tcf-pic>>`）也不会被追踪。
+* 只扫描 wikitext 类型的 tiddler，包括系统 tiddler（例如各语言的 `Home`）。
+* 外部 URL 不是 tiddler，永远不会出现在结果里。
+* 与核心的 `backtranscludes` 不同，这个筛选器依据的是 `<<tcf-pic>>` 调用，而不是 `{{...}}` 转写。
+
+<<page-navigator>>

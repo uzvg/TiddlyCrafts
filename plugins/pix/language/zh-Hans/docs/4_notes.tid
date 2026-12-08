@@ -1,0 +1,21 @@
+title: $:/languages/zh-Hans/plugins/uzvg/pix/Docs/Notes
+caption: 4. 注意事项
+tags: $:/tcf/PixDoc
+order: 4
+
+\import $:/plugins/uzvg/pix/ui/readme-nav
+
+<<page-navigator>>
+
+!! 注意事项
+
+* 对于浮动的图片（`align:"left"` 或 `align:"right"`），如果列表紧随图片之后出现在 tiddler 正文中，列表标记可能会与浮动卡片重叠。 bundled CSS 会自动通过将 `list-style-position` 设置为 `inside` 来处理此问题。
+* 图片使用浏览器原生懒加载（`loading="lazy"`），高度按原比例自动计算。若图片 tiddler 提供 `width` 字段，会作为图片的 `width` 属性输出；不读取 `height`。
+* 请将 `<<tcf-pic ...>>` 单独放在一行，并在前后留空行，确保 `<figure>` 作为独立块级元素渲染。
+* 对于 Node.js 版本的 TiddlyWiki，若要为图片 tiddler 启用服务端懒加载，请使用以下命令启动：
+
+```
+tiddlywiki --listen root-tiddler=$:/core/save/lazy-images port=8080
+```
+
+<<page-navigator>>

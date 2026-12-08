@@ -1,0 +1,82 @@
+title: $:/languages/en-GB/plugins/uzvg/pix/Docs/Gallery
+caption: 2. Gallery
+tags: $:/tcf/PixDoc
+order: 2
+
+\import $:/plugins/uzvg/pix/ui/readme-nav
+
+<<page-navigator>>
+
+!! 1. Opening the gallery
+
+The gallery is a searchable, sortable, paginated browser for your image tiddlers. Open it from the page toolbar's Gallery button, or navigate directly to `$:/plugins/uzvg/pix/ui/gallery`.
+
+To embed the gallery in your own tiddlers, call the `tcf-pix-gallery` procedure:
+
+```
+<<tcf-pix-gallery>>
+```
+
+!! 2. Parameters
+
+|tc-max-width|k
+| !Parameter | !Type | !Default | !Required | !Description |
+|`images-filter` |filter string | `[all[tiddlers]is[image]!type[image/svg+xml]]` | ❌ |The filter that selects the images to display. |
+|`page-size` |integer | `"24"` | ❌ |Number of images per page. |
+|`state` |tiddler title | `"$:/state/pix"` | ❌ |Base title for this gallery's state tiddlers (see below). Pass a distinct `state` when embedding more than one gallery in the same tiddler. |
+
+!! 3. State tiddlers
+
+The gallery keeps its UI state in tiddlers derived from the `state` parameter, qualified with a hash suffix so multiple galleries on one page never clash:
+
+* `…/input` — the current content of the search box
+* `…/query` — the submitted search term
+* `…/page` — the current page (zero-based)
+* `…/sort` — the selected sort mode
+
+These tiddlers are created automatically; you don't need to manage them.
+
+!! 4. Sorting
+
+Use the dropdown in the toolbar to sort the images:
+
+|tc-max-width|k
+| !Mode | !Order |
+|`A-Z` |By title, ascending |
+|`Z-A` |By title, descending |
+|`Last Modified` |Most recently modified first |
+|`First Modified` |Least recently modified first |
+|`Last Created` |Most recently created first |
+|`First Created` |Least recently created first |
+
+!! 5. Search
+
+The search box filters by `title`, `tags`, `caption` and `description`, ignoring case. Press Enter or the search button to submit; press Escape or the clear button to reset.
+
+!! 6. Pagination
+
+The toolbar and the footer each show a previous/next control with a `current/total` page indicator. The previous button is disabled on the first page and the next button on the last page.
+
+!! 7. Card actions
+
+Hovering a card reveals two buttons in its corner:
+
+* ''Copy title'' — copies the image tiddler's title to the clipboard.
+* ''Delete'' — deletes the image tiddler after a confirmation prompt. This is immediate and cannot be undone; file-backed images are removed together with their files.
+
+Click the image itself to open its tiddler, and its title is shown below the image.
+
+!! 8. Tabbed galleries
+
+The gallery page (`$:/plugins/uzvg/pix/ui/gallery`) supports multiple tabs. Tag a tiddler with `$:/tcf/PixGallery` and give it an `images-filter` field to turn it into a tab:
+
+```
+title: My gallery tab
+tags: $:/tcf/PixGallery
+images-filter: [tag[Favourites]]
+page-size: 12
+```
+
+Tabs are ordered by their `order` field. If no tiddler carries the `$:/tcf/PixGallery` tag, the gallery page falls back to the default `<<tcf-pix-gallery>>`.
+
+<<page-navigator>>

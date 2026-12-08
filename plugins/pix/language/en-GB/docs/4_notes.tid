@@ -1,0 +1,21 @@
+title: $:/languages/en-GB/plugins/uzvg/pix/Docs/Notes
+caption: 4. Notes
+tags: $:/tcf/PixDoc
+order: 4
+
+\import $:/plugins/uzvg/pix/ui/readme-nav
+
+<<page-navigator>>
+
+!! Notes
+
+* For floated images (`align:"left"` or `align:"right"`), if a list follows immediately after the image in the tiddler body, list markers may overlap with the floated card. The bundled CSS handles this automatically by switching to `list-style-position: inside`.
+* Images use native browser lazy loading (`loading="lazy"`), and height is calculated automatically from the original aspect ratio. If the image tiddler provides a `width` field, it is output as the image `width` attribute; `height` is not read.
+* Put `<<tcf-pic ...>>` on its own line with blank lines before and after, so the `<figure>` renders as an independent block element.
+* For Node.js TiddlyWiki, to enable server-side lazy loading for image tiddlers, start it with:
+
+```
+tiddlywiki --listen root-tiddler=$:/core/save/lazy-images port=8080
+```
+
+<<page-navigator>>

@@ -1,0 +1,7 @@
+title: $:/plugins/uzvg/pix/ui/template/gallery
+code-body: yes
+
+<<tcf-pix-gallery
+	images-filter={{{ [<currentTab>get[images-filter]] }}}
+	page-size={{{ [<currentTab>get[page-size]] }}}
+	state={{{ [<currentTab>removeprefix[$:/]addsuffix[$:/state/pix/]] }}}>>

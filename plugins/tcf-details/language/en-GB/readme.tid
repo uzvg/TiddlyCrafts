@@ -1,8 +1,8 @@
-title: $:/languages/en-GB/plugins/uzvg/twks-details/readme
+title: $:/languages/en-GB/plugins/uzvg/tcf-details/readme
 
 !! 1. Introduction:
 
-`twks.details` is a `details-like` collapsible panel component implemented using WikiText. It supports custom ''titles'', ''icons'', and CSS class names, and is suitable for scenarios where you need to ''collapse/expand content sections''.
+`tcf.details` is a `details-like` collapsible panel component implemented using WikiText. It supports custom ''titles'', ''icons'', and CSS class names, and is suitable for scenarios where you need to ''collapse/expand content sections''.
 
 The component uses a `state` tiddler to track whether it is expanded or collapsed, and supports specifying the default state via `initialState`. The trigger area and content area are independent, and the content is only rendered when expanded.
 
@@ -14,83 +14,83 @@ The component uses a `state` tiddler to track whether it is expanded or collapse
 |`expandIcon`          |Tiddler title |`$:/core/images/right-arrow` |Icon shown when collapsed (right-pointing arrow) |
 |`collapseIcon`        |Tiddler title |`$:/core/images/down-arrow`  |Icon shown when expanded (downward arrow) |
 |`initialState`        |string        |`"collapsed"`                |Initial state, either `"collapsed"` or `"expanded"` |
-|`state`               |Tiddler title |`"$:/state/twks/details"`    |Tiddler used to store the current state |
-|`triggerClass`        |CSS class     |`"twks-details-trigger"`     |CSS class for the trigger button (header) |
+|`state`               |Tiddler title |`"$:/state/tcf/details"`    |Tiddler used to store the current state |
+|`triggerClass`        |CSS class     |`"tcf-details-trigger"`     |CSS class for the trigger button (header) |
 |`triggerWrapperClass` |CSS class     |''(none)''                   |CSS class for the outer wrapper of the trigger |
-|`contentClass`        |CSS class     |`"twks-details-body"`        |CSS class for the content area |
+|`contentClass`        |CSS class     |`"tcf-details-body"`        |CSS class for the content area |
 
 !! 3. Usage Examples:
 
 1. ''Basic usage:''
 
 ```wikitext
-<$twks.details summary="Click to expand">
+<$tcf.details summary="Click to expand">
 Content goes here.
-</$twks.details>
+</$tcf.details>
 ```
 
-<$twks.details summary="Click to expand">
+<$tcf.details summary="Click to expand">
 Content goes here.
-</$twks.details>
+</$tcf.details>
 
 2. ''Custom title and icons:''
 
 ```wikitext
-<$twks.details
+<$tcf.details
   summary="Click to expand:"
   collapsedSummary="Click to collapse:"
   expandIcon="$:/core/images/chevron-right"
   collapseIcon="$:/core/images/chevron-down">
 Here is the detailed content.
-</$twks.details>
+</$tcf.details>
 ```
 
-<$twks.details
+<$tcf.details
   summary="View details:"
   collapsedSummary="Click to collapse:"
   expandIcon="$:/core/images/chevron-right"
   collapseIcon="$:/core/images/chevron-down">
 Here is the detailed content.
-</$twks.details>
+</$tcf.details>
 
 3. ''Expanded by default:''
 
 ```wikitext
-<$twks.details summary="Panel expanded by default" initialState="expanded">
+<$tcf.details summary="Panel expanded by default" initialState="expanded">
 This content is visible by default.
-</$twks.details>
+</$tcf.details>
 ```
 
-<$twks.details summary="Panel expanded by default" initialState="expanded">
+<$tcf.details summary="Panel expanded by default" initialState="expanded">
 This content is visible by default.
-</$twks.details>
+</$tcf.details>
 
 4. ''Using separate state tiddlers (recommended for multiple instances on the same page):''
 
 ```wikitext
-<$twks.details summary="Panel A" state="$:/state/twks/details/panel-a">
+<$tcf.details summary="Panel A" state="$:/state/tcf/details/panel-a">
 Content of Panel A.
-</$twks.details>
+</$tcf.details>
 
-<$twks.details summary="Panel B" state="$:/state/twks/details/panel-b">
+<$tcf.details summary="Panel B" state="$:/state/tcf/details/panel-b">
 Content of Panel B.
-</$twks.details>
+</$tcf.details>
 ```
 
-<$twks.details summary="Panel A" state="$:/state/twks/details/panel-a">
+<$tcf.details summary="Panel A" state="$:/state/tcf/details/panel-a">
 Content of Panel A.
-</$twks.details>
+</$tcf.details>
 
-<$twks.details summary="Panel B" state="$:/state/twks/details/panel-b">
+<$tcf.details summary="Panel B" state="$:/state/tcf/details/panel-b">
 Content of Panel B.
-</$twks.details>
+</$tcf.details>
 
 5. ''Wrapping codeblock to fold and unfold code snippets:''
 
 ```wikitext
-<$twks.details
+<$tcf.details
   summary="Display Code:"
-  state="$:/state/twks/details/1"
+  state="$:/state/tcf/details/1"
   collapsedSummary="Fold Code:"
   initialState="expanded">
   <$codeblock
@@ -103,12 +103,12 @@ SELECT * FROM users WHERE deleted = false
 SELECT * FROM users WHERE deleted = false
 SELECT * FROM users WHERE deleted = false"""
     language="sql"/>
-</$twks.details>
+</$tcf.details>
 ```
 
-<$twks.details
+<$tcf.details
   summary="Display Code:"
-  state="$:/state/twks/details/1"
+  state="$:/state/tcf/details/1"
   collapsedSummary="Fold Code:"
   initialState="expanded">
   <$codeblock
@@ -121,4 +121,4 @@ SELECT * FROM users WHERE deleted = false
 SELECT * FROM users WHERE deleted = false
 SELECT * FROM users WHERE deleted = false"""
     language="sql"/>
-</$twks.details>
+</$tcf.details>

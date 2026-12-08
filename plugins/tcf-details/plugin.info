@@ -1,8 +1,8 @@
 {
-  "title": "$:/plugins/uzvg/twks-details",
-  "name": "twks-details",
+  "title": "$:/plugins/uzvg/tcf-details",
+  "name": "tcf-details",
   "author": "uzvg",
-  "source": "https://github.com/uzvg/TiddlyCrafts/tree/main/plugins/twks-details",
+  "source": "https://github.com/uzvg/TiddlyCrafts/tree/main/plugins/tcf-details",
   "description": "A native toggle (collapsible/expandable) widget write in pure wikitext",
   "plugin-type": "plugin",
   "version": "0.1.0",

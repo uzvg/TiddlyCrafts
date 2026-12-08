@@ -20,7 +20,7 @@ tags: $:/tags/ViewTemplate
 	twikooFilter=<<get-twikoo-filter>>>
 
 	<$list filter=<<twikooFilter>>>
-		<$twks.details
+		<$tcf.details
 			summary="Open Comments"
 			collapsedSummary="Close Comments"
 			expandIcon="$:/plugins/uzvg/twks-twikoo/icons/comment_on"
@@ -37,6 +37,6 @@ tags: $:/tags/ViewTemplate
 				path=<<path>>
 				lang=<<language>>/>
 
-		</$twks.details>
+		</$tcf.details>
 	</$list>
 </$let>

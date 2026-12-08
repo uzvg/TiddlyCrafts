@@ -49,7 +49,8 @@
       "--setfield", "[[$:/core/ui/Buttons/new-tiddler]]", "tags", "", "text/plain",
       "--setfield", "[[$:/core/ui/Buttons/save-wiki]]", "tags", "", "text/plain",
       "--setfield", "[[$:/config/Navigation/UpdateHistory]]", "text", "$:/uzvg/FieldValues/values/yes", "text/plain",
-      "--setfield", "[[$:/DefaultTiddlers]]", "text", "$:/uzvg/FieldValues/values/home", "text/plain"
+      "--setfield", "[[$:/DefaultTiddlers]]", "text", "$:/uzvg/FieldValues/values/home", "text/plain",
+      "--setfield", "[[$:/palette]]", "text", "$:/uzvg/FieldValues/values/palette-shenzhen", "text/plain"
     ],
     "library": [
       "--makelibrary", "$:/UpgradeLibrary",

@@ -1,11 +1,11 @@
 created: 20260412131804672
-modified: 20261118224000000
+modified: 20261208152210136
 title: $:/languages/zh-Hans/Home
 type: text/vnd.tiddlywiki
 
 !! 简介：
 
-<<pic "TiddlyCraftsCover.jpg" width:"250px" align:"right">>
+<<tcf-pic "TiddlyCraftsCover.jpg" width:"250px" align:"right">>
 
 大家好，欢迎来到我的 ''TiddlyWiki'' 插件工坊 ''TiddlyCrafts''，这里收录了一些我自己编写的 ''TiddlyWiki'' 插件。
 

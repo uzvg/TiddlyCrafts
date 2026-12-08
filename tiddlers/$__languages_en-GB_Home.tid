@@ -1,11 +1,11 @@
 created: 20260412133426730
-modified: 20261204173051000
+modified: 20261208152200424
 title: $:/languages/en-GB/Home
 type: text/vnd.tiddlywiki
 
 !! Introduction:
 
-<<pic "TiddlyCraftsCover.jpg" width:"250px" align:"right">>
+<<tcf-pic "TiddlyCraftsCover.jpg" width:"250px" align:"right">>
 
 Hi everyone, welcome to my ''TiddlyWiki'' plugin workshop ''TiddlyCrafts'', where I collect some of the ''TiddlyWiki'' plugins I've written myself.
 

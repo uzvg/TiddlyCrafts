@@ -4,4 +4,4 @@ code-body: yes
 <<tcf-pix-gallery
 	images-filter={{{ [<currentTab>get[images-filter]] }}}
 	page-size={{{ [<currentTab>get[page-size]] }}}
-	state={{{ [<currentTab>removeprefix[$:/]addsuffix[$:/state/pix/]] }}}>>
+	state={{{ [<currentTab>addprefix[$:/state/pix/]] }}}>>

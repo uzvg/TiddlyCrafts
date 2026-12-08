@@ -43,7 +43,7 @@ title: $:/plugins/uzvg/pix/procedures/gallery
 
 \procedure tcf-pix-gallery(images-filter:"[all[tiddlers]is[image]!type[image/svg+xml]]",page-size:"24",state:"$:/state/pix")
 \whitespace trim
-<$qualify title=<<state>> name="pixState">
+<$qualify title={{{ [<state>!is[blank]] :else[[$:/state/pix]] }}} name="pixState">
 <$let
 	pix-input={{{ [<pixState>addsuffix[/input]] }}}
 	pix-query={{{ [<pixState>addsuffix[/query]] }}}

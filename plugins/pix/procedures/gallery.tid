@@ -101,7 +101,7 @@ title: $:/plugins/uzvg/pix/procedures/gallery
 		<div class="tcf-pix-grid">
 			<$list filter="""[subfilter<base-filter>subfilter<sort-filter>rest<offset>limit<size>]""" variable="imageTitle">
 				<div class="tcf-pix-card">
-					<$link to=<<imageTitle>> class="tcf-pix-image"><$transclude tiddler=<<imageTitle>>/></$link>
+					<$link to=<<imageTitle>> class="tcf-pix-image"><$image source=<<imageTitle>> loading="lazy"/></$link>
 					<div class="tcf-pix-actions">
 						<$button class="tcf-pix-action" message="tm-copy-to-clipboard" param=<<imageTitle>> tooltip="Copy title" aria-label="Copy title">
 							{{$:/core/images/copy-clipboard}}

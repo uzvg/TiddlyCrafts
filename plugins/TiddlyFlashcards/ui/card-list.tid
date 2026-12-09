@@ -19,15 +19,16 @@ code-body: yes
 \procedure tcf-tfc-card-list()
 \import [[$:/plugins/uzvg/TiddlyFlashcards/ui/card]]
 
+\define tcf-tfc-reverse-order() [reverse[]]
+\define tcf-tfc-natural-order() [all[]]
+
 \function list-filter()
-    [<previewerStateTiddler>get[reverse-status]] =>reverseStatus
-    [<dataTiddler>get[text]] =>sourceData
-    [<reverseStatus>match[yes]]
-    :then[<sourceData>jsonindexes[]reverse[]]
-    :else[<sourceData>jsonindexes[]] =>sortedIndexes
-    [<displayStatus>match[yes]]
-    :then[(sortedIndexes)]
-    :else[(sortedIndexes)rest<restCount>first<pageSize>]
+    [<previewerStateTiddler>get[reverse-status]match[yes]then<tcf-tfc-reverse-order>else<tcf-tfc-natural-order>] =>orderFilter
+    [<dataTiddler>get[text]jsonindexes[]subfilter<orderFilter>] =>sortedIndexes
+    [<dataTiddler>get[text]jsonindexes[]count[]] =>indexCount
+    [<displayStatus>match[yes]then<indexCount>else<pageSize>] =>pageLimit
+    [<displayStatus>match[yes]then[0]else<restCount>] =>pageStart
+    [(sortedIndexes)rest<pageStart>first<pageLimit>]
 \end list-filter
 
 <div class="tcf-tfc-card-list">

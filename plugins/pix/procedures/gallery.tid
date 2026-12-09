@@ -2,25 +2,28 @@ code-body: yes
 tags: $:/tags/Global
 title: $:/plugins/uzvg/pix/procedures/gallery
 
+\procedure tcf-pix-gallery(images-filter:"[all[tiddlers]is[image]!type[image/svg+xml]]",page-size:"24",state:"$:/state/pix")
+\whitespace trim
+<!-- 嵌套 procedure 的 \end 必须带名字，否则会提前结束外层 -->
 \procedure tcf-pix-search()
 \whitespace trim
 <$action-setfield $tiddler=<<pix-query>> text={{{ [<pix-input>get[text]] }}}/>
 <$action-setfield $tiddler=<<pix-page>> text="0"/>
-\end
+\end tcf-pix-search
 
 \procedure tcf-pix-clear()
 \whitespace trim
 <$action-setfield $tiddler=<<pix-input>> text=""/>
 <$action-setfield $tiddler=<<pix-query>> text=""/>
 <$action-setfield $tiddler=<<pix-page>> text="0"/>
-\end
+\end tcf-pix-clear
 
 \procedure tcf-pix-delete()
 \whitespace trim
 <$action-confirm $message={{{ [<imageTitle>addprefix[Delete “]addsuffix[”?]] }}}>
 <$action-deletetiddler $tiddler=<<imageTitle>>/>
 </$action-confirm>
-\end
+\end tcf-pix-delete
 
 \procedure tcf-pix-paginator()
 \whitespace trim
@@ -39,10 +42,8 @@ title: $:/plugins/uzvg/pix/procedures/gallery
 </span>
 </$list>
 </$let>
-\end
+\end tcf-pix-paginator
 
-\procedure tcf-pix-gallery(images-filter:"[all[tiddlers]is[image]!type[image/svg+xml]]",page-size:"24",state:"$:/state/pix")
-\whitespace trim
 <$qualify title={{{ [<state>!is[blank]] :else[[$:/state/pix]] }}} name="pixState">
 <$let
 	default-filter="[all[tiddlers]is[image]!type[image/svg+xml]]"

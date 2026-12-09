@@ -45,6 +45,8 @@ title: $:/plugins/uzvg/pix/procedures/gallery
 \whitespace trim
 <$qualify title={{{ [<state>!is[blank]] :else[[$:/state/pix]] }}} name="pixState">
 <$let
+	default-filter="[all[tiddlers]is[image]!type[image/svg+xml]]"
+	pix-filter={{{ [<images-filter>!is[blank]else<default-filter>] }}}
 	pix-input={{{ [<pixState>addsuffix[/input]] }}}
 	pix-query={{{ [<pixState>addsuffix[/query]] }}}
 	pix-page={{{ [<pixState>addsuffix[/page]] }}}
@@ -54,8 +56,8 @@ title: $:/plugins/uzvg/pix/procedures/gallery
 		<!-- 分页栏使用独立 $let：query/page 变化只重建分页栏，不重建搜索框，避免输入框失焦 -->
 		<$let
 			query={{{ [<pix-query>get[text]] }}}
-			size={{{ [<page-size>] :else[[24]] }}}
-			base-filter="""[subfilter<images-filter>] +[search:title,tags,caption,description<query>]"""
+			size={{{ [<page-size>!is[blank]] :else[[24]] }}}
+			base-filter="""[subfilter<pix-filter>] +[search:title,tags,caption,description<query>]"""
 			total={{{ [subfilter<base-filter>] +[count[]] }}}
 			page={{{ [<pix-page>get[text]] :else[[0]] }}}
 			last={{{ [<total>divide<size>ceil[]subtract[1]max[0]] }}}
@@ -89,8 +91,8 @@ title: $:/plugins/uzvg/pix/procedures/gallery
 		query={{{ [<pix-query>get[text]] }}}
 		sort-mode={{{ [<pix-sort>get[text]] :else[[A-Z]] }}}
 		sort-filter={{{ [[$:/plugins/uzvg/pix/components/SortModes]getindex<sort-mode>] :else[[$:/plugins/uzvg/pix/components/SortModes]getindex[A-Z]] }}}
-		size={{{ [<page-size>] :else[[24]] }}}
-		base-filter="""[subfilter<images-filter>] +[search:title,tags,caption,description<query>]"""
+		size={{{ [<page-size>!is[blank]] :else[[24]] }}}
+		base-filter="""[subfilter<pix-filter>] +[search:title,tags,caption,description<query>]"""
 		total={{{ [subfilter<base-filter>] +[count[]] }}}
 		page={{{ [<pix-page>get[text]] :else[[0]] }}}
 		last={{{ [<total>divide<size>ceil[]subtract[1]max[0]] }}}

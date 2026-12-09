@@ -28,7 +28,7 @@ type: text/css
      tip       → 绿
      important → 紫（默认值）
    面板 = 类型色混底 + 左侧 3px 类型色竖条 + 1px 类型色发丝线 + 2px 方角；
-   面板不占满整行，右侧留 2.5em 空白；
+   面板不占满整行，两侧各留 50px 缩进（与 .tc-big-quote 一致）；
    悬停 / 聚焦时竖条加宽至 4px 并带辉光，底色加深、边框提亮。
    内部只用留白分隔，不加分隔线、准星等线性装饰。
    ================================================================ */
@@ -86,7 +86,7 @@ type: text/css
   border-radius: var(--tcf-clt-radius);
   background: var(--tcf-clt-surface);
   color: var(--tcf-clt-scheme-text);
-  max-width: calc(100% - 2.5em);
+  margin-inline: 50px;
   transition: background-color .15s linear, border-color .15s linear;
 }
 

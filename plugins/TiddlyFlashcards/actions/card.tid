@@ -23,7 +23,14 @@ code-body: yes
 \procedure action.delete-card()
 \function get-target-data() [<dataTiddler>get[text]jsondelete<cardId>format:json[2]]
 
-<$action-setfield $tiddler=<<dataTiddler>> text=<<get-target-data>>/>
+<!-- The last card leaves "{}"; remove the data tiddler instead of keeping an empty one -->
+<$let newData={{{ [function[get-target-data]] }}}>
+<% if [<newData>trim[]compare:string:eq[{}]] %>
+<$action-deletetiddler $tiddler=<<dataTiddler>>/>
+<% else %>
+<$action-setfield $tiddler=<<dataTiddler>> text=<<newData>>/>
+<% endif %>
+</$let>
 \end action.delete-card
 
 <!-- ---------------- suspend / unsuspend a card ---------------- -->

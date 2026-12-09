@@ -27,7 +27,7 @@ To embed the gallery in your own tiddlers, call the `tcf-pix-gallery` procedure:
 
 !! 3. State tiddlers
 
-The gallery keeps its UI state in tiddlers derived from the `state` parameter, qualified with a hash suffix so multiple galleries on one page never clash:
+The gallery keeps its UI state in tiddlers derived from the `state` parameter, qualified with a hash suffix for the current tiddler. The suffix distinguishes pages, not galleries; when embedding multiple galleries in the same tiddler, still pass a distinct `state` for each:
 
 * `…/input` — the current content of the search box
 * `…/query` — the submitted search term

@@ -5,6 +5,6 @@ tags: $:/tcf/TfcBtns
 
 \import [[$:/plugins/uzvg/TiddlyFlashcards/actions/editor-draft]]
 
-<$button actions=<<action.save-card>> class="tc-btn-invisible">
+<$button actions=<<action.save-card>> tooltip="Save the flashcard" class="tc-btn-invisible">
     <$transclude $tiddler="$:/core/images/done-button"/>
 </$button>

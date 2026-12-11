@@ -7,8 +7,9 @@ tags: $:/tcf/TfcBtns
 
 <$let
     cardStatus=<<card-status>>
-    btnIcon={{{ [<cardStatus>match[suspend]then[$:/core/images/timestamp-off]else[$:/core/images/timestamp-on]] }}}>
-    <$button actions=<<action.suspend-card>> class="tc-btn-invisible">
+    btnIcon={{{ [<cardStatus>match[suspend]then[$:/core/images/timestamp-off]else[$:/core/images/timestamp-on]] }}}
+    btnToolTip={{{ [<cardStatus>match[suspend]then[Unsuspend this flashcard]else[Suspend this flashcard]] }}}>
+    <$button actions=<<action.suspend-card>> tooltip=<<btnToolTip>> class="tc-btn-invisible">
         <$transclude $tiddler=<<btnIcon>>/>
     </$button>
 </$let>

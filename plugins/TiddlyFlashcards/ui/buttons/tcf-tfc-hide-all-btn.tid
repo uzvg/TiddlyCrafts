@@ -8,7 +8,7 @@ order: 0
     hideStatus={{{ [<previewerStateTiddler>get[hide-all]] }}}
     setValue={{{ [<hideStatus>match[yes]then[]else[yes]] }}}
     btnIcon={{{ [<hideStatus>match[yes]then[$:/core/images/plus-button]else[$:/core/images/minus-button]] }}}
-    btnToolTip={{{ [<hideStatus>match[yes]then[Unfold flashcards preview list]else[Fold flashcards preview list]] }}}>
+    btnToolTip={{{ [<hideStatus>match[yes]then[Unfold the flashcard preview list]else[Fold the flashcard preview list]] }}}>
     <$button
         setTitle=<<previewerStateTiddler>>
         setField="hide-all"

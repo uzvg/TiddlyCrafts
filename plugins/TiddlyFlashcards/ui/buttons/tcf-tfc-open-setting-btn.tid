@@ -16,7 +16,7 @@ order: 4
 <$button
     actions=<<open-setting-actions>>
     class="tc-btn-invisible"
-    tooltip="Open tiddlyflashcard settings">
+    tooltip="Open TiddlyFlashcards settings">
     <$transclude $tiddler="$:/core/images/options-button"/>
 </$button>
 \end

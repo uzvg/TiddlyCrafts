@@ -1,0 +1,3 @@
+title: $:/plugins/uzvg/TiddlyFlashcards/templates/notify
+
+<$text text=<<notification-text>>/>

@@ -59,7 +59,7 @@ For anyone reading or extending the code, the plugin is organized like this:
 |`actions/` |State changes: editor input, draft save and discard, card edit/delete/suspend, config save, notifications. |
 |`ui/` |Views: card editor, create editor, card view, card list, editor tabs and readme navigation. |
 |`ui/buttons/` |Buttons transcluded by tag: card buttons and card list header buttons. |
-|`templates/` |Anki export payloads and notification messages. |
+|`templates/` |Anki export payloads and the notification body. |
 |`languages/en-GB/docs/` |The guide you are reading. |
 
 Start with a `models/` tiddler if you want to understand what a card is, and with `transformers/to_anki/` if you want to understand what Anki receives.

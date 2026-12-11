@@ -59,7 +59,7 @@ JSON 内部的标题由 `relink-json.js` 更新，它是 Relink 的一个 `relin
 |`actions/` |状态变更：编辑器输入、草稿保存与丢弃、卡片编辑/删除/挂起、配置保存以及通知。 |
 |`ui/` |视图：卡片编辑器、创建编辑器、卡片视图、卡片列表、编辑器标签页和 readme 导航。 |
 |`ui/buttons/` |通过标签嵌入的按钮：卡片按钮和卡片列表标题栏按钮。 |
-|`templates/` |Anki 导出数据与通知消息。 |
+|`templates/` |Anki 导出数据与通知主体。 |
 |`languages/zh-Hans/docs/` |你正在阅读的这份指南。 |
 
 如果想了解卡片的结构，请先看 `models/` 下的条目；如果想了解 Anki 收到的是什么，请先看 `transformers/to_anki/`。

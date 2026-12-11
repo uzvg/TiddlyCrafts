@@ -57,7 +57,7 @@ code-body: yes
 \end get-note-id
 
 <% if [function[get-invalid-fields]] %>
-	<<notify.invalid-fields>>
+	<<tcf-tfc-notify "Required fields cannot be empty. Please fill all required fields.">>
 <% else %>
 	<!-- Initialize the data tiddler -->
 	<% if [<dataTiddler>!is[tiddler]] %>
@@ -74,6 +74,6 @@ code-body: yes
 		noteData=<<get-note-data>>/>
 
 	<<action.clear-draft>>
-	<<notify.card-saved>>
+	<<tcf-tfc-notify "A card was saved successfully!">>
 <% endif %>
 \end action.save-card

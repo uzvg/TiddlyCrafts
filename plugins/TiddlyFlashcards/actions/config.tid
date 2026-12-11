@@ -12,7 +12,7 @@ code-body: yes
 <$action-setfield
 	$tiddler=<<configTiddler>>
 	text={{{ [<configTiddler>get<storeField>] }}}/>
-<<tcf-tfc-notify "TiddlyFlashcards config saved successfully!">>
+<<tcf-tfc-notify "Settings saved.">>
 \end action.save-config
 
 \procedure tcf-tfc-save-config-btn(title, tooltip)

@@ -21,6 +21,7 @@ code-body: yes
 
 <!-- ---------------- delete a card ---------------- -->
 \procedure action.delete-card()
+\import [[$:/plugins/uzvg/TiddlyFlashcards/actions/notify]]
 \function get-target-data() [<dataTiddler>get[text]jsondelete<cardId>format:json[2]]
 
 <!-- The last card leaves "{}"; remove the data tiddler instead of keeping an empty one -->
@@ -31,6 +32,7 @@ code-body: yes
 <$action-setfield $tiddler=<<dataTiddler>> text=<<newData>>/>
 <% endif %>
 </$let>
+<<tcf-tfc-notify "Card deleted.">>
 \end action.delete-card
 
 <!-- ---------------- suspend / unsuspend a card ---------------- -->
@@ -54,6 +56,7 @@ code-body: yes
 
 <!-- ---------------- suspend / unsuspend all cards ---------------- -->
 \procedure action.suspend-all-cards()
+\import [[$:/plugins/uzvg/TiddlyFlashcards/actions/notify]]
 \function get-target-data()
 	[<dataTiddler>get[text]] =>sourceData
 	[<sourceData>jsonindexes[]]
@@ -62,9 +65,11 @@ code-body: yes
 \end get-target-data
 
 <$action-setfield $tiddler=<<dataTiddler>> text=<<get-target-data>>/>
+<<tcf-tfc-notify "All cards suspended.">>
 \end action.suspend-all-cards
 
 \procedure action.unsuspend-all-cards()
+\import [[$:/plugins/uzvg/TiddlyFlashcards/actions/notify]]
 \function get-target-data()
 	[<dataTiddler>get[text]] =>sourceData
 	[<sourceData>jsonindexes[]]
@@ -73,4 +78,5 @@ code-body: yes
 \end get-target-data
 
 <$action-setfield $tiddler=<<dataTiddler>> text=<<get-target-data>>/>
+<<tcf-tfc-notify "All cards unsuspended.">>
 \end action.unsuspend-all-cards

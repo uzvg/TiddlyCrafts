@@ -5,7 +5,7 @@ tags: $:/tcf/TfcTransformer ToTw
 \procedure clz(text, id:"c1",)
 <span class="tcf-tfc-cloze" data-cloze-id=`$(id)$`>
     <$transclude $variable="text" $mode="inline"/>
-<span>
+</span>
 \end
 
 \procedure c1(text) <<clz id="c1" text=<<text>>>>

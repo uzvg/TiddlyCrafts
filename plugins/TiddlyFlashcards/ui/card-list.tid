@@ -1,6 +1,10 @@
 title: $:/plugins/uzvg/TiddlyFlashcards/ui/card-list
 code-body: yes
 
+\function all-card-ids()
+    [<dataTiddler>get[text]jsonindexes[]]
+\end all-card-ids
+
 \procedure tcf-tfc-card-list-header()
 <div class="tcf-tfc-list-header">
     <div class="tcf-tfc-page-indicator">
@@ -24,8 +28,8 @@ code-body: yes
 
 \function list-filter()
     [<previewerStateTiddler>get[reverse-status]match[yes]then<tcf-tfc-reverse-order>else<tcf-tfc-natural-order>] =>orderFilter
-    [<dataTiddler>get[text]jsonindexes[]subfilter<orderFilter>] =>sortedIndexes
-    [<dataTiddler>get[text]jsonindexes[]count[]] =>indexCount
+    [(all-card-ids)subfilter<orderFilter>] =>sortedIndexes
+    [(all-card-ids)count[]] =>indexCount
     [<displayStatus>match[yes]then<indexCount>else<pageSize>] =>pageLimit
     [<displayStatus>match[yes]then[0]else<restCount>] =>pageStart
     [(sortedIndexes)rest<pageStart>first<pageLimit>]
@@ -104,13 +108,12 @@ code-body: yes
         previewerStateTiddler={{{ [[$:/state/TiddlyFlashcards/tcf-tfc-cards-previewer/]addsuffix<identifier>] }}}
         currentPage={{{ [<previewerStateTiddler>get[text]else[1]] +[compare:integer:gteq[1]else[1]] }}}
         pageSize={{{  [<storyTiddler>get[tcf-tfc-list-size]] [[$:/config/TiddlyFlashcards/CardListSize]get[text]] :else[[6]] +[compare:integer:gteq[1]else[6]] }}}
-        cardsCount={{{ [<dataTiddler>get[text]jsonindexes[]count[]] }}}
+        cardsCount={{{ [(all-card-ids)count[]] }}}
         pageCount={{{ [<cardsCount>divide<pageSize>ceil[]] }}}
         safePage={{{ [<currentPage>compare:integer:gt<pageCount>then<pageCount>else<currentPage>] +[compare:integer:gteq[1]else[1]] }}}
         nextPage={{{ [<safePage>add[1]] }}}
         previousPage={{{ [<safePage>subtract[1]] }}}
         restCount={{{ [<safePage>subtract[1]multiply<pageSize>] }}}
-        btnDisabled={{{ [<nextPage>compare:integer:gt<pageCount>then[yes]] [<previousPage>compare:integer:lt[1]then[yes]] }}}
         displayStatus={{{ [<previewerStateTiddler>get[display-all]] }}}
         setValue={{{ [<displayStatus>match[yes]then[]else[yes]] }}}
         btnIcon={{{ [<displayStatus>match[yes]then[$:/core/images/up-arrow]else[$:/core/images/down-arrow]] }}}

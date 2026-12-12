@@ -38,12 +38,13 @@ code-body: yes
 <div class="tcf-tfc-card-list">
     <$list filter="[function[list-filter]]" variable="cardId">
         <$let
-            modelName={{{ [<dataTiddler>get[text]jsonget<cardId>,[modelName]] }}}
+            cardData={{{ [<dataTiddler>get[text]jsonextract<cardId>] }}}
+            modelName={{{ [<cardData>jsonget[modelName]] }}}
             modelTiddler={{{ [all[tiddlers+shadows]tag[$:/tcf/TfcModels]model-name<modelName>] }}}
             storeTiddler={{{ [<storePrefix>addsuffix<cardId>] }}}
             stateTiddler={{{ [<statePrefix>addsuffix<cardId>] }}}
-            cardStatus={{{ [<dataTiddler>get[text]jsonget<cardId>,[status]match[suspend]else[unsuspend]] }}}>
-            <<tcf-tfc-card cardId=<<cardId>>>>
+            cardStatus={{{ [<cardData>jsonget[status]match[suspend]else[unsuspend]] }}}>
+            <<tcf-tfc-card cardId=<<cardId>> cardData=<<cardData>>>>
         </$let>
     </$list>
 </div>

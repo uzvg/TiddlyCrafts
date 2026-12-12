@@ -11,12 +11,12 @@ code-body: yes
 </div>
 \end tcf-tfc-card-buttons
 
-\procedure tcf-tfc-card-display(cardId)
+\procedure tcf-tfc-card-display(cardId,cardData)
 \import [all[tiddlers+shadows]tag[$:/tcf/TfcTransformer]tag[ToTw]!is[draft]]
 
 <div class="tcf-tfc-fields-container" data-tcf-tfc-mode="display">
-  <$list filter="[<dataTiddler>get[text]jsonindexes<cardId>,[fields]reverse[]] -[[Add Reverse]]" variable="currentField">
-    <$let fieldValue={{{ [<dataTiddler>get[text]jsonget<cardId>,[fields],<currentField>] }}}>
+  <$list filter="[<cardData>jsonindexes[fields]reverse[]] -[[Add Reverse]]" variable="currentField">
+    <$let fieldValue={{{ [<cardData>jsonget[fields],<currentField>] }}}>
       <%if [<fieldValue>!is[blank]] %>
         <label class="tcf-tfc-field-name">
           <<currentField>>
@@ -30,7 +30,7 @@ code-body: yes
 </div>
 \end tcf-tfc-card-display
 
-\procedure tcf-tfc-card(cardId)
+\procedure tcf-tfc-card(cardId,cardData)
 \whitespace trim
 
 \import [[$:/plugins/uzvg/TiddlyFlashcards/ui/card-editor]]
@@ -54,7 +54,7 @@ code-body: yes
       dataTiddler=<<dataTiddler>>
       mode="edit">>
   <% else %>
-    <<tcf-tfc-card-display cardId=<<cardId>>>>
+    <<tcf-tfc-card-display cardId=<<cardId>> cardData=<<cardData>>>>
   <% endif %>
 </div>
 \end tcf-tfc-card

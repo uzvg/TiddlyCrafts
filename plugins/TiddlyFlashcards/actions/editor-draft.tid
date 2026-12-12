@@ -37,11 +37,20 @@ code-body: yes
 	:reduce[<accumulator>jsonset<currentTiddler>,<get-field-value>]
 \end get-fields-data
 
-\function get-invalid-fields()
+\function get-required-fields()
 	[<modelTiddler>get[required-fields]]
 	:else[<modelTiddler>get[fields-list]]
 	:and[enlist-input[]]
+\end get-required-fields
+
+\function get-valid-fields()
+	[function[get-required-fields]]
 	:filter[<storeTiddler>get<currentTiddler>trim[]!is[blank]]
+\end get-valid-fields
+
+\function get-invalid-fields()
+	[function[get-required-fields]]
+	-[function[get-valid-fields]]
 \end get-invalid-fields
 
 <!-- In edit mode the card id was recorded when the edit button was clicked;

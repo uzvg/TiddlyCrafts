@@ -36,18 +36,18 @@ code-body: yes
 
 <!-- Every note shares this envelope; only its fields differ. -->
 \procedure note-json-head()
-"<<noteId>>": {
+"<$text text=<<noteIdJson>>/>": {
 	"fields": {
 \end note-json-head
 
 \procedure note-json-tail()
-		"Source": "<$text text=<<sourceTiddler>>/>"
+		"Source": "<$text text=<<sourceValue>>/>"
 	},
-	"modelName": "<<modelName>>",
-	"modelVersion": "<<modelVersion>>",
-	"deck": "<<deckName>>",
+	"modelName": "<$text text=<<modelNameJson>>/>",
+	"modelVersion": "<$text text=<<modelVersionJson>>/>",
+	"deck": "<$text text=<<deckNameJson>>/>",
 	"tags": <<tagsArray>>,
-	"status": "<<noteStatus>>"
+	"status": "<$text text=<<noteStatusJson>>/>"
 }
 \end note-json-tail
 
@@ -62,12 +62,18 @@ code-body: yes
 				sourceData={{{ [<dataTiddler>get[text]] }}}
 				sourceTiddler={{{ [<dataTiddler>get[source]] }}}
 				deckName={{{ [function[get-target-deck],<sourceTiddler>] }}}
-				tagsArray={{{ [function[get-tags-array],<sourceTiddler>] }}}>
+				tagsArray={{{ [function[get-tags-array],<sourceTiddler>] }}}
+				sourceValue={{{ [<sourceTiddler>jsonstringify:rawunicode[]] }}}
+				deckNameJson={{{ [<deckName>jsonstringify:rawunicode[]] }}}>
 				<$list filter="[<dataTiddler>get[text]jsonindexes[]]" variable="noteId" join=",">
 					<$let
 						modelName={{{ [<sourceData>jsonget<noteId>,[modelName]] }}}
-						modelVersion={{{ [<sourceData>jsonget<noteId>,[modelVersion]] }}}
-						noteStatus={{{ [<sourceData>jsonget<noteId>,[status]else[unsuspend]] }}}>
+						modelVersion={{{ [<sourceData>jsonget<noteId>,[modelVersion]] :else[<dataTiddler>get[model-version]] }}}
+						noteStatus={{{ [<sourceData>jsonget<noteId>,[status]else[unsuspend]] }}}
+						noteIdJson={{{ [<noteId>jsonstringify:rawunicode[]] }}}
+						modelNameJson={{{ [<modelName>jsonstringify:rawunicode[]] }}}
+						modelVersionJson={{{ [<modelVersion>jsonstringify:rawunicode[]] }}}
+						noteStatusJson={{{ [<noteStatus>jsonstringify:rawunicode[]] }}}>
 						<!-- Wikify TFCloze Flashcards -->
 						<% if [<modelName>match[TFCloze]] %>
 							<$wikify name="wikifiedText" text={{{ [<sourceData>jsonget<noteId>,[fields],[Text]] }}} output="html">
@@ -100,7 +106,7 @@ code-body: yes
 							<$wikify name="wikifiedFront" text={{{ [<sourceData>jsonget<noteId>,[fields],[Front]] }}} output="html">
 								<$let
 									frontValue={{{ [<wikifiedFront>jsonstringify:rawunicode[]] }}}
-									backValue={{{ [<sourceData>jsonget<noteId>,[fields],[Back]] }}}>
+									backValue={{{ [<sourceData>jsonget<noteId>,[fields],[Back]] +[jsonstringify:rawunicode[]] }}}>
 									<<note-json-head>>
 										"Front": "<$text text=<<frontValue>>/>",
 										"Back": "<$text text=<<backValue>>/>",
@@ -113,7 +119,7 @@ code-body: yes
 								<$let
 									frontValue={{{ [<wikifiedFront>jsonstringify:rawunicode[]] }}}
 									backValue={{{ [<wikifiedBack>jsonstringify:rawunicode[]] }}}
-									reverseValue={{{ [<sourceData>jsonget<noteId>,[fields],[Add Reverse]] }}}>
+									reverseValue={{{ [<sourceData>jsonget<noteId>,[fields],[Add Reverse]] +[jsonstringify:rawunicode[]] }}}>
 									<<note-json-head>>
 										"Front": "<$text text=<<frontValue>>/>",
 										"Back": "<$text text=<<backValue>>/>",

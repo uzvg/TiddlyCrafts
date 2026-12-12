@@ -5,8 +5,8 @@ code-body: yes
 \import [[$:/plugins/uzvg/TiddlyFlashcards/actions/editor-input]]
 \import [[$:/plugins/uzvg/TiddlyFlashcards/actions/editor-draft]]
 
-\function get-editor-placeholder() [<modelTiddler>get[placeholders-list]enlist-input[]nth<nth>else[]]
-\function get-editor-class() [<modelTiddler>get[editor-classes-list]enlist-input[]nth<nth>else[tc-edit-texteditor]]
+\function get-editor-placeholder() [<modelTiddler>get[placeholders-list]enlist-input[]nth<index>else[]]
+\function get-editor-class() [<modelTiddler>get[editor-classes-list]enlist-input[]nth<index>else[tc-edit-texteditor]]
 \function get-focus-status() [<index>compare:number:eq[1]then[yes]]
 
 <$keyboard key="((tcf-tfc-switch-previous-tab))" actions=<<action.switch-previous-tab>>>

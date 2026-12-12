@@ -67,17 +67,19 @@ code-body: yes
 				deckNameJson={{{ [<deckName>jsonstringify:rawunicode[]] }}}>
 				<$list filter="[<dataTiddler>get[text]jsonindexes[]]" variable="noteId" join=",">
 					<$let
-						modelName={{{ [<sourceData>jsonget<noteId>,[modelName]] }}}
-						modelVersion={{{ [<sourceData>jsonget<noteId>,[modelVersion]] :else[<dataTiddler>get[model-version]] }}}
-						noteStatus={{{ [<sourceData>jsonget<noteId>,[status]else[unsuspend]] }}}
+						noteData={{{ [<sourceData>jsonextract<noteId>] }}}
+						fieldsData={{{ [<noteData>jsonextract[fields]] }}}
+						modelName={{{ [<noteData>jsonget[modelName]] }}}
+						modelVersion={{{ [<noteData>jsonget[modelVersion]] :else[<dataTiddler>get[model-version]] }}}
+						noteStatus={{{ [<noteData>jsonget[status]else[unsuspend]] }}}
 						noteIdJson={{{ [<noteId>jsonstringify:rawunicode[]] }}}
 						modelNameJson={{{ [<modelName>jsonstringify:rawunicode[]] }}}
 						modelVersionJson={{{ [<modelVersion>jsonstringify:rawunicode[]] }}}
 						noteStatusJson={{{ [<noteStatus>jsonstringify:rawunicode[]] }}}>
 						<!-- Wikify TFCloze Flashcards -->
 						<% if [<modelName>match[TFCloze]] %>
-							<$wikify name="wikifiedText" text={{{ [<sourceData>jsonget<noteId>,[fields],[Text]] }}} output="html">
-							<$wikify name="wikifiedExtra" text={{{ [<sourceData>jsonget<noteId>,[fields],[Back Extra]] }}} output="html">
+							<$wikify name="wikifiedText" text={{{ [<fieldsData>jsonget[Text]] }}} output="html">
+							<$wikify name="wikifiedExtra" text={{{ [<fieldsData>jsonget[Back Extra]] }}} output="html">
 								<$let
 									textValue={{{ [<wikifiedText>jsonstringify:rawunicode[]] }}}
 									extraValue={{{ [<wikifiedExtra>jsonstringify:rawunicode[]] }}}>
@@ -90,8 +92,8 @@ code-body: yes
 							</$wikify>
 						<!-- Wikify TFBasic Flashcards -->
 						<% elseif [<modelName>match[TFBasic]] [<modelName>match[TFPair]] %>
-							<$wikify name="wikifiedFront" text={{{ [<sourceData>jsonget<noteId>,[fields],[Front]] }}} output="html">
-							<$wikify name="wikifiedBack" text={{{ [<sourceData>jsonget<noteId>,[fields],[Back]] }}} output="html">
+							<$wikify name="wikifiedFront" text={{{ [<fieldsData>jsonget[Front]] }}} output="html">
+							<$wikify name="wikifiedBack" text={{{ [<fieldsData>jsonget[Back]] }}} output="html">
 								<$let
 									frontValue={{{ [<wikifiedFront>jsonstringify:rawunicode[]] }}}
 									backValue={{{ [<wikifiedBack>jsonstringify:rawunicode[]] }}}>
@@ -103,10 +105,10 @@ code-body: yes
 							</$wikify>
 							</$wikify>
 						<% elseif [<modelName>match[TFType]] %>
-							<$wikify name="wikifiedFront" text={{{ [<sourceData>jsonget<noteId>,[fields],[Front]] }}} output="html">
+							<$wikify name="wikifiedFront" text={{{ [<fieldsData>jsonget[Front]] }}} output="html">
 								<$let
 									frontValue={{{ [<wikifiedFront>jsonstringify:rawunicode[]] }}}
-									backValue={{{ [<sourceData>jsonget<noteId>,[fields],[Back]] +[jsonstringify:rawunicode[]] }}}>
+									backValue={{{ [<fieldsData>jsonget[Back]] +[jsonstringify:rawunicode[]] }}}>
 									<<note-json-head>>
 										"Front": "<$text text=<<frontValue>>/>",
 										"Back": "<$text text=<<backValue>>/>",
@@ -114,12 +116,12 @@ code-body: yes
 								</$let>
 							</$wikify>
 						<% elseif [<modelName>match[TFOptionalPair]] %>
-							<$wikify name="wikifiedFront" text={{{ [<sourceData>jsonget<noteId>,[fields],[Front]] }}} output="html">
-							<$wikify name="wikifiedBack" text={{{ [<sourceData>jsonget<noteId>,[fields],[Back]] }}} output="html">
+							<$wikify name="wikifiedFront" text={{{ [<fieldsData>jsonget[Front]] }}} output="html">
+							<$wikify name="wikifiedBack" text={{{ [<fieldsData>jsonget[Back]] }}} output="html">
 								<$let
 									frontValue={{{ [<wikifiedFront>jsonstringify:rawunicode[]] }}}
 									backValue={{{ [<wikifiedBack>jsonstringify:rawunicode[]] }}}
-									reverseValue={{{ [<sourceData>jsonget<noteId>,[fields],[Add Reverse]] +[jsonstringify:rawunicode[]] }}}>
+									reverseValue={{{ [<fieldsData>jsonget[Add Reverse]] +[jsonstringify:rawunicode[]] }}}>
 									<<note-json-head>>
 										"Front": "<$text text=<<frontValue>>/>",
 										"Back": "<$text text=<<backValue>>/>",

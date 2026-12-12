@@ -7,99 +7,82 @@ order: 0
 
 <<page-navigator>>
 
-This chapter explains the design philosophy and workflow behind TiddlyFlashcards. If you want to get started right away, skip ahead to ➡ <<readme-link index:"1">>.
+This chapter explains the design philosophy and workflow; if you want to get started right away ➡ <<readme-link index:"1">>.
 
-!! 1. Introduction:
+!! 1. Introduction
 
-> Leave the friction to knowledge extraction, not card creation.
-> Create cards in TiddlyWiki while staying in flow, then sync them to Anki for review.
+> Leave the friction to extraction, not to card creation.
+> Record your understanding in tiddlers, review cards in Anki.
 
-TiddlyFlashcards does not try to implement spaced repetition inside TiddlyWiki. It does one thing: let you turn content you already understand into cards right where you write your notes, without leaving the keyboard, and sync them one-way to Anki. Review stays in Anki.
+TiddlyFlashcards does not do spaced repetition inside TiddlyWiki. It only turns what you already understand into cards right where your notes live, and sends them one-way to Anki. Review stays in Anki.
 
 |tc-max-width|k
 | !Component | !Role |
 |TiddlyWiki |Saving, organizing and linking notes |
-|TiddlyFlashcards |Creating and managing cards under each note, and syncing them one-way to Anki |
+|TiddlyFlashcards |Creating cards below each note, syncing them one-way to Anki |
 |Anki |Spaced repetition and review |
 
-!! 2. Quick preview:
+!! 2. Why write notes first, then create cards?
 
-<details>
-  <summary><strong>1. TiddlyFlashcards on the TiddlyWiki side</strong></summary>
-  <<readme-img img:"$:/plugins/uzvg/TiddlyFlashcards/images/TiddlyFlashcardsOnTWSide.png" caption:"Card editor in TiddlyWiki">>
-</details>
-
-<details>
-  <summary><strong>2. TiddlyFlashcards on the Anki side</strong></summary>
-  <<readme-img img:"$:/plugins/uzvg/TiddlyFlashcards/images/TiddlyFlashcardsOnAnkiSide.png" caption:"Reviewing in Anki">>
-</details>
-
-!! 3. Why separate organizing notes from creating cards?
-
-Because they are two different cognitive activities:
+These are two different cognitive activities:
 
 > Notes decide what you want to keep; cards decide what you want to internalize.
 
-Card creation has one important principle: understand first, create cards later. Never memorize what you do not yet understand. The real friction lies in extracting information from your notes, not in generating cards themselves. If you skip that extraction at the card-creation step and just dump information into cards, it often ends up memorized as a string of meaningless symbols, and review suffers. Leave your understanding of the knowledge—its context and links—in the notes.
+Understanding, context and links belong in the notes; a card holds only the one question-and-answer you have already understood and decided to internalize. Skipping the extraction step and dumping external information straight into cards, without anchoring it to what your brain already knows, simply moves the friction from extraction to memory—and a pile of careless cards ends up dragging down your review.
 
-Mixing the two usually leads to one of two awkward habits:
+The two common approaches are both unsatisfying:
 
 ; 1. Creating cards while writing:
-: Writing already demands organizing content and structure, and now you also have to quiz yourself; the cognitive load jumps, and both your line of thought and your flow break.
+* You organize content and switch to quizzing yourself at the same time; your attention jumps back and forth and the flow of writing breaks.
+; 2. Inserting cards into the body text after writing:
+* Cards scatter through the text; editing, deleting or suspending any of them means going back into the editor and fiddling with layout, so no flow of recall ever forms during card creation.
 
-; 2. Going back to insert cards after writing:
-: Cards end up scattered through the body text, hard to review together and hard to manage—checking a card's state, editing it or deleting it all means opening the editor and working by hand.
+TiddlyFlashcards takes a different route: cards sit right under the tiddler, but you only touch them after the note is written and understood—''next to it in place, separate in stage''.
 
-!! 4. About AI-generated cards:
+!! 3. About AI card creation
 
-> Don't create cards for the sake of creating cards; create them for the sake of learning. The point of card creation is not to mass-produce cards with standard answers, but to internalize part of the external information as your own.
-> The real friction lies in extraction, not in generating cards.
+> Don't create cards for the sake of creating cards; create them for the sake of learning.
+> Leave the friction to your brain's extraction, not to card creation.
 
-I am not against using AI—most of my technical notes are organized with its help. But I insist on creating cards myself, for two reasons:
+I have nothing against AI—most of my notes are organized with its help. But I prefer to create cards myself, mainly for the following reasons:
 
-; 1. Asking and answering are themselves learning.
-: Only I know where my blind spots are and where I want to attach the new knowledge, so no one can take over the "asking" step. Organizing the answer both tests whether I truly understand and helps me find memory anchors in my existing knowledge network. Handing notes to AI for automatic card creation is like letting a robot chew a finished dish before serving it to you—you can barely taste a thing.
+; 1. Asking and answering is learning in itself
+* Only you know where your blind spots are and how the new knowledge should connect to your existing network, so extraction cannot be outsourced. Posing the question and shaping the answer both tests your understanding and builds links and anchors for the new knowledge.
+; 2. Easy come, easy go
+* Cards generated without active extraction push the friction of extraction into the memory stage. With no stable links between old and new knowledge, review costs more. AI-made cards also lack the personal value that comes from your own investment: you don't feel like reviewing them, and deleting them costs nothing. What comes too easily is put down just as easily.
+; 3. Careless cards eventually ruin the whole review experience
+* Low-quality cards mixed into a carefully made collection raise the friction of the entire review. Not only are they hard to review themselves, they make the whole process feel like a chore—until even the cards genuinely worth remembering and carefully written get set aside.
 
-; 2. Cards that come too easily are put down just as easily.
-: Things produced in bulk, made without extraction by your own brain, essentially leave most of the friction to memory instead of extraction, so there are no clear, solid anchors between new and old knowledge. Your brain subconsciously does not value such cards: you are unwilling to review them on purpose, and deleting them costs nothing—easy come, easy go. Only cards you wrote yourself get revisited again and again.
+Of course, this is not an iron rule. I believe AI card creation still has great value in many fields, especially knowledge with standard answers and highly templated material. But overall I prefer to let AI do the supporting work: organizing notes, correcting content, checking the accuracy of cards I have already made—rather than generating cards for me.
 
-Of course, this is a default principle, not an iron rule. AI also can help you organize notes and check the accuracy of cards you have already made, but only you know the answer to "what to reinforce, from which angle to ask, and which prior knowledge to connect it to".
+In other words, how a knowledge point should be extracted, what is worth reinforcing, from which angle to ask, and how to connect it to what you already know—these are decisions I would rather make myself.
 
-!! 5. How TiddlyFlashcards works:
+!! 4. Workflow
 
 > Understand first, remember later: learning is the process of linking new knowledge to old knowledge.
 
-That is why I split "understanding" and "remembering" into two activities and connect them with the workflow below.
+!!! 1. Record knowledge points and context in TiddlyWiki
 
-!!! 1. Record and understand in TiddlyWiki
+Write as you normally would: explore ideas, collect material, connect related knowledge. This step is only about understanding, not about remembering. Notes can be handwritten or organized by AI—one prompt turns a discussion into a note; but the pen can be outsourced, understanding cannot: whether you truly got it is verified at the card-creation step.
 
-Write notes as you normally do: explore ideas, collect material, and connect related knowledge. This step is only about understanding; do not think about cards, and do not worry about breaking your flow.
+!!! 2. Create cards below the note
 
-Notes can be handwritten or produced with AI—many of my technical notes are organized by AI: one prompt turns a discussion into a complete note. But the pen can be outsourced; understanding cannot: whether you truly understand will be tested at the card-creation step.
+Scroll down to the card editor that comes with the tiddler, all by keyboard, hands never leaving the keys:
 
-!!! 2. Create cards with TiddlyFlashcards
+* One card holds one knowledge point: compress what is worth remembering into a single question and answer;
+* One tiddler can carry several cards, each with a different Anki note type, and each can be previewed, edited, suspended or deleted on its own;
+* Every card stays attached to its original tiddler, so you can go back to the full context at any time.
 
-> Leave the friction to extraction; don't let card creation get in the way of it.
+Extraction is already hard work; the tool should not add more friction.
 
-Once the note is ready, scroll down to the card editor below the current tiddler. The whole card-making process can be done with keyboard shortcuts, without your hands leaving the keyboard:
+!!! 3. Sync one-way to Anki
 
-* Find the parts worth remembering and turn them into question-and-answer pairs; one card focuses on one knowledge point;
-* A single tiddler can hold several cards, each using a different Anki note type;
-* Cards can be previewed, edited and deleted individually, and suspended or resumed individually;
-* Every card stays attached to its original tiddler, so you can return to the full context at any time.
+> Cards have only one source of truth: TiddlyWiki.
 
-!!! 3. Sync to Anki
-
-> Card data has only one source: TiddlyWiki.
-
-Sync is one-way: card data flows only from TiddlyWiki to Anki. This is a deliberate choice—TiddlyWiki is the single source of truth for cards, and one-way sync avoids the conflicts and complexity of two-way sync. The plugin only sends cards over and never fetches them back.
-
-So to change a card, change it in TiddlyWiki. Anything you do to a card managed by TiddlyFlashcards in Anki—editing fields, changing decks, deleting—is not sent back, and the next sync overwrites it with TiddlyWiki data.
+Cards flow only from TiddlyWiki to Anki and are never fetched back: no two-way conflicts, no wondering which side wins. So change cards in TiddlyWiki—anything you do to a plugin-managed card in Anki (editing fields, changing decks, deleting) is not sent back and will be overwritten on the next sync.
 
 !!! 4. Review in Anki
 
-Spaced repetition and review scheduling are left to Anki. Just focus on recall, and let the things you decided to remember slowly become solid.
-
-Review guarantees that you can still retrieve it months later; truly making the knowledge your own happens each time you use it. Cards keep the anchors from rusting, until the day you put them to use.
+Scheduling and spaced repetition are left to Anki. Review guarantees you can still retrieve it months later; truly making it your own happens each time you use it.
 
 <<page-navigator>>

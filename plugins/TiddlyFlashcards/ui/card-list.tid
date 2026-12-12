@@ -102,18 +102,19 @@ code-body: yes
     statePrefix="$:/state/TiddlyFlashcards/tcf-tfc-card-editor/">
     <$let
         previewerStateTiddler={{{ [[$:/state/TiddlyFlashcards/tcf-tfc-cards-previewer/]addsuffix<identifier>] }}}
-        currentPage={{{ [<previewerStateTiddler>get[text]else[1]] }}}
-        pageSize={{{  [<storyTiddler>get[tcf-tfc-list-size]] [[$:/config/TiddlyFlashcards/CardListSize]get[text]] :else[[6]] }}}
+        currentPage={{{ [<previewerStateTiddler>get[text]else[1]] +[compare:integer:gteq[1]else[1]] }}}
+        pageSize={{{  [<storyTiddler>get[tcf-tfc-list-size]] [[$:/config/TiddlyFlashcards/CardListSize]get[text]] :else[[6]] +[compare:integer:gteq[1]else[6]] }}}
         cardsCount={{{ [<dataTiddler>get[text]jsonindexes[]count[]] }}}
         pageCount={{{ [<cardsCount>divide<pageSize>ceil[]] }}}
-        nextPage={{{ [<currentPage>add[1]] }}}
-        previousPage={{{ [<currentPage>subtract[1]] }}}
-        restCount={{{ [<currentPage>subtract[1]multiply<pageSize>] }}}
+        safePage={{{ [<currentPage>compare:integer:gt<pageCount>then<pageCount>else<currentPage>] +[compare:integer:gteq[1]else[1]] }}}
+        nextPage={{{ [<safePage>add[1]] }}}
+        previousPage={{{ [<safePage>subtract[1]] }}}
+        restCount={{{ [<safePage>subtract[1]multiply<pageSize>] }}}
         btnDisabled={{{ [<nextPage>compare:integer:gt<pageCount>then[yes]] [<previousPage>compare:integer:lt[1]then[yes]] }}}
         displayStatus={{{ [<previewerStateTiddler>get[display-all]] }}}
         setValue={{{ [<displayStatus>match[yes]then[]else[yes]] }}}
         btnIcon={{{ [<displayStatus>match[yes]then[$:/core/images/up-arrow]else[$:/core/images/down-arrow]] }}}
-        currentIndicatorCount={{{ [<displayStatus>match[yes]then[1]else<currentPage>] }}}
+        currentIndicatorCount={{{ [<displayStatus>match[yes]then[1]else<safePage>] }}}
         pageIndicatorCount={{{ [<displayStatus>match[yes]then[1]else<pageCount>] }}}>
         <%if [<dataTiddler>is[tiddler]] %>
             <<tcf-tfc-card-list-header>>

@@ -3,11 +3,15 @@ code-body: yes
 
 \procedure tcf-tfc-card-buttons()
 <div class="tcf-tfc-card-btns">
-  <$let cardMode={{{ [<storeTiddler>is[tiddler]then[edit]else[display]] }}>
-    <$list filter="[all[tiddlers+shadows]tag[$:/tcf/TfcBtns]tcf-tfc-mode<cardMode>sort[order]]">
+  <% if [<storeTiddler>is[tiddler]] %>
+    <$list filter="[all[tiddlers+shadows]tag[$:/tcf/TfcBtns]tcf-tfc-mode[edit]sort[order]]">
       <$transclude $tiddler=<<currentTiddler>>/>
     </$list>
-  </$let>
+  <% else %>
+    <$list filter="[all[tiddlers+shadows]tag[$:/tcf/TfcBtns]tcf-tfc-mode[display]sort[order]]">
+      <$transclude $tiddler=<<currentTiddler>>/>
+    </$list>
+  <% endif %>
 </div>
 \end tcf-tfc-card-buttons
 

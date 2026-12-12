@@ -54,7 +54,7 @@ caption: TiddlyFlashcards
 
 \function get-orphaned-tiddlers()
   [all[tiddlers]prefix[$:/Storage/TiddlyFlashcards/DataTiddlers/]]
-  :filter[get[source]!is[tiddler]]
+  :filter[get[source]is[missing]]
 \end get-orphaned-tiddlers
 
 <!------------------------------Batch Suspend Table----------------------------->

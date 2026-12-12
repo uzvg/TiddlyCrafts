@@ -3,9 +3,10 @@ code-body: yes
 
 \import [[$:/plugins/uzvg/TiddlyFlashcards/ui/card-editor]]
 
+<!-- The store must stay under $:/temp/volatile/ so that keystroke writes are refresh-throttled (see RefreshThrottling) -->
 <<tcf-tfc-card-editor
     modelTiddler=<<currentTab>>
-    storeTiddler={{{ [<qualify $:/temp/TiddlyFlashcards>] }}}
+    storeTiddler={{{ [<qualify $:/temp/volatile/TiddlyFlashcards>] }}}
     stateTiddler=<<explicitStateTiddler>>
     dataTiddler={{{ [[$:/Storage/TiddlyFlashcards/DataTiddlers/]addsuffix<identifier>] }}}
     mode="create">>

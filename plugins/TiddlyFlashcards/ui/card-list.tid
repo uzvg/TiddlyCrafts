@@ -93,11 +93,12 @@ code-body: yes
 \end tcf-tfc-card-list-paginator
 
 \procedure tcf-tfc-card-list-panel()
+<!-- The store must stay under $:/temp/volatile/ so that keystroke writes are refresh-throttled (see RefreshThrottling) -->
 <$let
     dataPrefix="$:/Storage/TiddlyFlashcards/DataTiddlers/"
     identifier={{{ [<storyTiddler>get[created]] }}}
     dataTiddler={{{ [<dataPrefix>addsuffix<identifier>] }}}
-    storePrefix="$:/temp/TiddlyFlashcards/tcf-tfc-card-editor/"
+    storePrefix="$:/temp/volatile/TiddlyFlashcards/tcf-tfc-card-editor/"
     statePrefix="$:/state/TiddlyFlashcards/tcf-tfc-card-editor/">
     <$let
         previewerStateTiddler={{{ [[$:/state/TiddlyFlashcards/tcf-tfc-cards-previewer/]addsuffix<identifier>] }}}

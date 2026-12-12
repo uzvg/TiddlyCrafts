@@ -26,7 +26,7 @@ code-body: yes
           <<currentField>>
         </label>
         <div class="tcf-tfc-field-value">
-          <$transclude $variable="fieldValue" $mode="block">>
+          <$transclude $variable="fieldValue" $mode="block"/>
         </div>
       <% endif %>
     </$let>

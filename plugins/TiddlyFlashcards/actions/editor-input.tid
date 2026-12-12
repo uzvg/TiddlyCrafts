@@ -56,7 +56,7 @@ code-body: yes
 <% else %>
 	<$action-sendmessage
 		$message="tm-focus-selector"
-		$param=`[data-tiddler-title="$(storyTiddler)$"] .tcf-tfc-fields-container[data-tcf-tfc-mode="create"] [data-tcf-tfc-input-index="$(nth)$"] :is(input, textarea)`
+		$param=`[data-tiddler-title="${[<storyTiddler>escapecss[]]}$"] .tcf-tfc-fields-container[data-tcf-tfc-mode="create"] [data-tcf-tfc-input-index="$(nth)$"] :is(input, textarea)`
 		focusVisible="true"
 		preventScroll="true"/>
 <% endif %>

@@ -7,9 +7,8 @@ code-body: yes
 \procedure action.on-input-click()
 <%if [<stateTiddler>!is[tiddler]] %>
 	<$action-setfield $tiddler=<<stateTiddler>> text=<<default>>/>
-<% else %>
-	<$action-setfield $tiddler=<<stateTiddler>> focus-index=<<dom-data-tcf-tfc-input-index>>/>
 <% endif %>
+<$action-setfield $tiddler=<<stateTiddler>> focus-index=<<dom-data-tcf-tfc-input-index>>/>
 \end action.on-input-click
 
 <!-- ---------------- switch to next tab ---------------- -->

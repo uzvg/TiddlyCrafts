@@ -6,7 +6,6 @@ tags: $:/tcf/TfcBtns
 \import [[$:/plugins/uzvg/TiddlyFlashcards/actions/card]]
 
 <$let
-    cardStatus=<<card-status>>
     btnIcon={{{ [<cardStatus>match[suspend]then[$:/core/images/timestamp-off]else[$:/core/images/timestamp-on]] }}}
     btnToolTip={{{ [<cardStatus>match[suspend]then[Unsuspend this flashcard]else[Suspend this flashcard]] }}}>
     <$button actions=<<action.suspend-card>> tooltip=<<btnToolTip>> class="tc-btn-invisible">

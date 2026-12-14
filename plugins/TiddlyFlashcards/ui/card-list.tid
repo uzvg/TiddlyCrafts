@@ -1,10 +1,6 @@
 title: $:/plugins/uzvg/TiddlyFlashcards/ui/card-list
 code-body: yes
 
-\function all-card-ids()
-    [<dataTiddler>get[text]jsonindexes[]]
-\end all-card-ids
-
 \procedure tcf-tfc-card-list-header()
 <div class="tcf-tfc-list-header">
     <div class="tcf-tfc-page-indicator">
@@ -28,8 +24,8 @@ code-body: yes
 
 \function list-filter()
     [<previewerStateTiddler>get[reverse-status]match[yes]then<tcf-tfc-reverse-order>else<tcf-tfc-natural-order>] =>orderFilter
-    [(all-card-ids)subfilter<orderFilter>] =>sortedIndexes
-    [(all-card-ids)count[]] =>indexCount
+    [(allCardIds)subfilter<orderFilter>] =>sortedIndexes
+    [<cardsCount>] =>indexCount
     [<displayStatus>match[yes]then<indexCount>else<pageSize>] =>pageLimit
     [<displayStatus>match[yes]then[0]else<restCount>] =>pageStart
     [(sortedIndexes)rest<pageStart>first<pageLimit>]
@@ -111,7 +107,8 @@ code-body: yes
         previewerStateTiddler={{{ [[$:/state/TiddlyFlashcards/tcf-tfc-cards-previewer/]addsuffix<identifier>] }}}
         currentPage={{{ [<previewerStateTiddler>get[text]else[1]] +[compare:integer:gteq[1]else[1]] }}}
         pageSize={{{  [<storyTiddler>get[tcf-tfc-list-size]] [[$:/config/TiddlyFlashcards/CardListSize]get[text]] :else[[6]] +[compare:integer:gteq[1]else[6]] }}}
-        cardsCount={{{ [(all-card-ids)count[]] }}}
+        allCardIds={{{ [<dataTiddler>get[text]jsonindexes[]] }}}
+        cardsCount={{{ [(allCardIds)count[]] }}}
         pageCount={{{ [<cardsCount>divide<pageSize>ceil[]] }}}
         safePage={{{ [<currentPage>compare:integer:gt<pageCount>then<pageCount>else<currentPage>] +[compare:integer:gteq[1]else[1]] }}}
         nextPage={{{ [<safePage>add[1]] }}}

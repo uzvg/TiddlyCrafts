@@ -3,8 +3,6 @@ code-body: yes
 
 <!-- Card actions shared by the card buttons and the card list header buttons. -->
 
-\function card-status() [<dataTiddler>get[text]jsonget<cardId>,[status]]
-
 <!-- ---------------- edit a card ---------------- -->
 \procedure action.edit-card()
 \function get-field-value() [<fieldsData>jsonget<currentTiddler>]
@@ -38,7 +36,7 @@ code-body: yes
 <!-- ---------------- suspend / unsuspend a card ---------------- -->
 \procedure action.suspend-card()
 \function get-note-data()
-	[<card-status>match[suspend]]
+	[<cardStatus>match[suspend]]
 	:then[<dataTiddler>get[text]jsondelete<cardId>,[status]]
 	:else[<dataTiddler>get[text]jsonset<cardId>,[status],[suspend]]
 	+[format:json[2]]

@@ -1,7 +1,7 @@
 title: $:/plugins/uzvg/TiddlyFlashcards/ui/card-editor
 code-body: yes
 
-\procedure tcf-tfc-card-editor(modelTiddler,storeTiddler,stateTiddler,dataTiddler,mode)
+\procedure tcf-tfc-card-editor(modelTiddler,storeTiddler,refreshTiddler,stateTiddler,dataTiddler,mode)
 \import [[$:/plugins/uzvg/TiddlyFlashcards/actions/editor-input]]
 \import [[$:/plugins/uzvg/TiddlyFlashcards/actions/editor-draft]]
 
@@ -33,7 +33,7 @@ code-body: yes
                             field=<<currentField>>
                             placeholder=<<placeHolder>>
                             focus=<<focusStatus>>
-                            refreshTitle=<<refresh-tiddler>>
+                            refreshTitle=<<refreshTiddler>>
                             class=<<editClass>>/>
                     </div>
             </$let>

@@ -54,6 +54,7 @@ code-body: yes
     <<tcf-tfc-card-editor
       modelTiddler=<<modelTiddler>>
       storeTiddler=<<storeTiddler>>
+      refreshTiddler=<<refreshTiddler>>
       stateTiddler=<<stateTiddler>>
       dataTiddler=<<dataTiddler>>
       mode="edit">>

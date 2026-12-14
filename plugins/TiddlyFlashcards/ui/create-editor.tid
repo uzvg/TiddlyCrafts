@@ -7,6 +7,7 @@ code-body: yes
 <<tcf-tfc-card-editor
     modelTiddler=<<currentTab>>
     storeTiddler={{{ [<qualify $:/temp/volatile/TiddlyFlashcards>] }}}
+    refreshTiddler={{{ [<qualify $:/temp/TiddlyFlashcards/refresh>] }}}
     stateTiddler=<<explicitStateTiddler>>
     dataTiddler={{{ [[$:/Storage/TiddlyFlashcards/DataTiddlers/]addsuffix<identifier>] }}}
     mode="create">>

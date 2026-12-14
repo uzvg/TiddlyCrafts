@@ -42,6 +42,7 @@ code-body: yes
             modelName={{{ [<cardData>jsonget[modelName]] }}}
             modelTiddler={{{ [all[tiddlers+shadows]tag[$:/tcf/TfcModels]model-name<modelName>] }}}
             storeTiddler={{{ [<storePrefix>addsuffix<cardId>] }}}
+            refreshTiddler={{{ [<refreshPrefix>addsuffix<cardId>] }}}
             stateTiddler={{{ [<statePrefix>addsuffix<cardId>] }}}
             cardStatus={{{ [<cardData>jsonget[status]match[suspend]else[unsuspend]] }}}>
             <<tcf-tfc-card cardId=<<cardId>> cardData=<<cardData>>>>
@@ -104,6 +105,7 @@ code-body: yes
     identifier={{{ [<storyTiddler>get[created]] }}}
     dataTiddler={{{ [<dataPrefix>addsuffix<identifier>] }}}
     storePrefix="$:/temp/volatile/TiddlyFlashcards/tcf-tfc-card-editor/"
+    refreshPrefix="$:/temp/TiddlyFlashcards/refresh/"
     statePrefix="$:/state/TiddlyFlashcards/tcf-tfc-card-editor/">
     <$let
         previewerStateTiddler={{{ [[$:/state/TiddlyFlashcards/tcf-tfc-cards-previewer/]addsuffix<identifier>] }}}

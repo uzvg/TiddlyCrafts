@@ -3,9 +3,6 @@ code-body: yes
 
 <!-- Draft lifecycle of the card editor: write the draft into the data tiddler, or throw it away. -->
 
-<!-- Editors skip setText while focused; bumping the refreshTitle tiddler forces them to re-read the store -->
-\function refresh-tiddler() [<storeTiddler>addsuffix[/refresh]]
-
 <!-- Write one note into the data tiddler -->
 \widget $action.set-note(dataTiddler,noteId,noteData)
 \function get-target-data() [<dataTiddler>get[text]else[]jsonset:json<noteId>,<noteData>format:json[2]]
@@ -20,7 +17,8 @@ code-body: yes
 \import [[$:/plugins/uzvg/TiddlyFlashcards/actions/editor-input]]
 
 <$action-deletetiddler $tiddler=<<storeTiddler>>/>
-<$action-setfield $tiddler=<<refresh-tiddler>> text="1"/>
+<!-- Editors skip setText while focused; the non-volatile refreshTiddler forces them to re-read the store -->
+<$action-setfield $tiddler=<<refreshTiddler>> text="1"/>
 <<action.focus-input nth="1">>
 \end action.clear-draft
 

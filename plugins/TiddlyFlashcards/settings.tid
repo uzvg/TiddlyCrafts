@@ -12,6 +12,8 @@ caption: TiddlyFlashcards
  -->
 
 \import $:/plugins/uzvg/TiddlyFlashcards/actions/config
+\import $:/plugins/uzvg/TiddlyFlashcards/actions/orphans
+\import $:/plugins/uzvg/TiddlyFlashcards/actions/settings
 
 \procedure save-display-filter-btn() <<tcf-tfc-save-config-btn title:"Save" tooltip:"Save the display filter">>
 \procedure apply-batch-filter-btn()
@@ -22,7 +24,7 @@ caption: TiddlyFlashcards
 
 \procedure clear-batch-filter-btn()
 <$button
-  actions="""<$action-deletefield $tiddler=<<configTiddler>> store-input text/>"""
+  actions=<<action.clear-batch-filter>>
   tooltip="Clear the batch filter">
   {{$:/core/images/erase}}
 </$button>
@@ -30,7 +32,7 @@ caption: TiddlyFlashcards
 
 \procedure delete-orphaned-tiddler-btn()
 <$button
-  actions="""<$action-deletetiddler $tiddler=<<dataTiddler>>/>"""
+  actions=<<action.delete-orphaned-tiddler>>
   tooltip="Delete this orphaned data tiddler"
   class="tc-btn-invisible">
   {{$:/core/images/delete-button}}
@@ -39,40 +41,15 @@ caption: TiddlyFlashcards
 
 \procedure delete-all-orphaned-tiddlers-btn()
 <$button
-  actions="""<$action-deletetiddler $filter="[(orphanedTiddlers)]"/>"""
+  actions=<<action.delete-all-orphaned-tiddlers>>
   tooltip="Delete all orphaned data tiddlers">
   Delete All
 </$button>
 \end delete-all-orphaned-tiddlers-btn
 
-\function get-batch-filtered-tiddlers()
-  [<get-config-tiddler BatchSuspend>get[text]] =>CheckFilter
-  +[<CheckFilter>!is[blank]]
-  :then[all[tiddlers]prefix<get-data-prefix>]
-  :filter[get[source]is[tiddler]filter<CheckFilter>]
-\end get-batch-filtered-tiddlers
-
-\function get-orphaned-tiddlers()
-  [all[tiddlers]prefix<get-data-prefix>]
-  :filter[get[source]is[missing]]
-\end get-orphaned-tiddlers
-
 <!------------------------------Batch Suspend Table----------------------------->
 \procedure batch-suspend-table()
 \import $:/plugins/uzvg/TiddlyFlashcards/actions/card
-
-\function is-all-cards-unsuspended()
-  [<dataTiddler>get[text]jsonindexes[]count[]] =>cardCount
-  [<cardCount>compare:integer:eq[0]then[yes]]
-  [<dataTiddler>get[text]!regexp["status":\s"suspend"]then[yes]]
-\end is-all-cards-unsuspended
-
-\function is-all-cards-suspended()
-  [<dataTiddler>get[text]jsonindexes[]count[]] =>cardCount
-  [<dataTiddler>get[text]splitregexp["status":\s"suspend"]count[]subtract[1]] =>suspendedCount
-  [<cardCount>compare:integer:eq[0]then[yes]]
-  [<suspendedCount>compare:integer:gteq<cardCount>then[yes]]
-\end is-all-cards-suspended
 
 \procedure suspend-data-tiddler-btn()
 <$button
@@ -93,18 +70,6 @@ caption: TiddlyFlashcards
   {{$:/core/images/timestamp-on}}
 </$button>
 \end unsuspend-data-tiddler-btn
-
-\procedure action.suspend-checked-tiddlers()
-<$list filter="[title(checkedTiddlers)]" variable="dataTiddler">
-  <<action.suspend-all-cards>>
-</$list>
-\end action.suspend-checked-tiddlers
-
-\procedure action.unsuspend-checked-tiddlers()
-<$list filter="[title(checkedTiddlers)]" variable="dataTiddler">
-  <<action.unsuspend-all-cards>>
-</$list>
-\end action.unsuspend-checked-tiddlers
 
 \procedure suspend-checked-tiddlers-btn()
 <$button actions=<<action.suspend-checked-tiddlers>> tooltip="Suspend all cards in the matched data tiddlers">

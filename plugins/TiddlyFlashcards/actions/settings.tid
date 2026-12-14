@@ -1,0 +1,50 @@
+title: $:/plugins/uzvg/TiddlyFlashcards/actions/settings
+code-body: yes
+
+<!-- Actions and queries used by the settings page. -->
+
+\procedure action.suspend-checked-tiddlers()
+\import [[$:/plugins/uzvg/TiddlyFlashcards/actions/card]]
+<$list filter="[title(checkedTiddlers)]" variable="dataTiddler">
+  <<action.suspend-all-cards>>
+</$list>
+\end action.suspend-checked-tiddlers
+
+\procedure action.unsuspend-checked-tiddlers()
+\import [[$:/plugins/uzvg/TiddlyFlashcards/actions/card]]
+<$list filter="[title(checkedTiddlers)]" variable="dataTiddler">
+  <<action.unsuspend-all-cards>>
+</$list>
+\end action.unsuspend-checked-tiddlers
+
+\function get-batch-filtered-tiddlers()
+  [<get-config-tiddler BatchSuspend>get[text]] =>CheckFilter
+  +[<CheckFilter>!is[blank]]
+  :then[all[tiddlers]prefix<get-data-prefix>]
+  :filter[get[source]is[tiddler]filter<CheckFilter>]
+\end get-batch-filtered-tiddlers
+
+\function is-all-cards-unsuspended()
+  [<dataTiddler>get[text]jsonindexes[]count[]] =>cardCount
+  [<cardCount>compare:integer:eq[0]then[yes]]
+  [<dataTiddler>get[text]!regexp["status":\s"suspend"]then[yes]]
+\end is-all-cards-unsuspended
+
+\function is-all-cards-suspended()
+  [<dataTiddler>get[text]jsonindexes[]count[]] =>cardCount
+  [<dataTiddler>get[text]splitregexp["status":\s"suspend"]count[]subtract[1]] =>suspendedCount
+  [<cardCount>compare:integer:eq[0]then[yes]]
+  [<suspendedCount>compare:integer:gteq<cardCount>then[yes]]
+\end is-all-cards-suspended
+
+\procedure action.clear-batch-filter()
+<$action-deletefield $tiddler=<<configTiddler>> store-input text/>
+\end action.clear-batch-filter
+
+\procedure action.delete-orphaned-tiddler()
+<$action-deletetiddler $tiddler=<<dataTiddler>>/>
+\end action.delete-orphaned-tiddler
+
+\procedure action.delete-all-orphaned-tiddlers()
+<$action-deletetiddler $filter="[(orphanedTiddlers)]"/>
+\end action.delete-all-orphaned-tiddlers

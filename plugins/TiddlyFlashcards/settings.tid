@@ -109,7 +109,7 @@ caption: TiddlyFlashcards
 \end batch-suspend-table
 
 \procedure clean-orphan-checkbox()
-<$checkbox tiddler="$:/plugins/uzvg/TiddlyFlashcards/actions/orphans" tag="$:/tags/BackgroundAction">
+<$checkbox tiddler="$:/config/TiddlyFlashcards/DeleteOrphanData" field="text" checked="yes" unchecked="no">
   Automatically delete the flashcard data tiddler when its source tiddler is deleted
 </$checkbox>
 \end clean-orphan-checkbox

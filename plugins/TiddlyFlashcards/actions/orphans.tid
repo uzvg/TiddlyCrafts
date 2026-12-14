@@ -1,10 +1,12 @@
 title: $:/plugins/uzvg/TiddlyFlashcards/actions/orphans
 tags: $:/tags/BackgroundAction
 code-body: yes
-track-filter: [all[tiddlers]prefix[$:/Storage/TiddlyFlashcards/DataTiddlers/]get[source]is[missing]]
+track-filter: [all[tiddlers]prefix{$:/config/TiddlyFlashcards/DataPrefix!!text}get[source]is[missing]]
+
+\import [[$:/plugins/uzvg/TiddlyFlashcards/actions/config]]
 
 \function get-orphaned-tiddlers()
-  [all[tiddlers]prefix[$:/Storage/TiddlyFlashcards/DataTiddlers/]]
+  [all[tiddlers]prefix<get-data-prefix>]
   :filter[get[source]is[missing]]
 \end get-orphaned-tiddlers
 

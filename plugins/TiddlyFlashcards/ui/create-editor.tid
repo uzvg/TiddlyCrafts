@@ -2,6 +2,7 @@ title: $:/plugins/uzvg/TiddlyFlashcards/ui/create-editor
 code-body: yes
 
 \import [[$:/plugins/uzvg/TiddlyFlashcards/ui/card-editor]]
+\import [[$:/plugins/uzvg/TiddlyFlashcards/actions/config]]
 
 <!-- The store must stay under $:/temp/volatile/ so that keystroke writes are refresh-throttled (see RefreshThrottling) -->
 <<tcf-tfc-card-editor
@@ -10,6 +11,6 @@ code-body: yes
     refreshTiddler={{{ [<qualify $:/temp/TiddlyFlashcards/refresh>] }}}
     focusStateTiddler=<<focusStateTiddler>>
     tabsStateTiddler=<<explicitStateTiddler>>
-    dataTiddler={{{ [[$:/Storage/TiddlyFlashcards/DataTiddlers/]addsuffix<identifier>] }}}
+    dataTiddler={{{ [function[get-data-prefix]addsuffix<identifier>] }}}
     mode="create"
     cardId="">>

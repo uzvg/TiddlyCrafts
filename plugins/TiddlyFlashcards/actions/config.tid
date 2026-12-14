@@ -4,6 +4,7 @@ code-body: yes
 <!-- Copy the edited config value from its store tiddler into the config tiddler. -->
 
 \function get-config-tiddler(item) [[$:/config/TiddlyFlashcards/]addsuffix<item>]
+\function get-data-prefix() [[$:/config/TiddlyFlashcards/DataPrefix]get[text]trim[]]
 \procedure storeField() store-input
 
 \procedure action.save-config()

@@ -16,16 +16,22 @@ var wikitext = require("$:/plugins/flibbles/relink/js/fieldtypes/wikitext.js");
 
 var FILTER_CONFIG = "$:/config/TiddlyFlashcards/Relink/Filter",
 	FIELDS_CONFIG = "$:/config/TiddlyFlashcards/Relink/Fields",
+	DATA_PREFIX_CONFIG = "$:/config/TiddlyFlashcards/DataPrefix",
 	DEFAULT_FILTER = "[prefix[$:/Storage/TiddlyFlashcards/DataTiddlers/]]",
 	DEFAULT_FIELDS = "fields/*";
 
 exports.type = "application/json";
 
+function defaultFilter(wiki) {
+	var prefix = (wiki.getTiddlerText(DATA_PREFIX_CONFIG) || "").trim();
+	return prefix ? "[prefix[" + prefix + "]]" : DEFAULT_FILTER;
+}
+
 // The cache is cleared by TiddlyWiki whenever any tiddler changes.
 function selectedTiddlers(wiki) {
 	return wiki.getGlobalCache("TiddlyFlashcards/relinkJSON/selected", function() {
 		var selected = Object.create(null),
-			filter = wiki.getTiddlerText(FILTER_CONFIG) || DEFAULT_FILTER;
+			filter = wiki.getTiddlerText(FILTER_CONFIG) || defaultFilter(wiki);
 		try {
 			$tw.utils.each(wiki.filterTiddlers(filter), function(title) {
 				selected[title] = true;

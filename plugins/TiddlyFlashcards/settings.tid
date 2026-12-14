@@ -48,12 +48,12 @@ caption: TiddlyFlashcards
 \function get-batch-filtered-tiddlers()
   [<get-config-tiddler BatchSuspend>get[text]] =>CheckFilter
   +[<CheckFilter>!is[blank]]
-  :then[all[tiddlers]prefix[$:/Storage/TiddlyFlashcards/DataTiddlers/]]
+  :then[all[tiddlers]prefix<get-data-prefix>]
   :filter[get[source]is[tiddler]filter<CheckFilter>]
 \end get-batch-filtered-tiddlers
 
 \function get-orphaned-tiddlers()
-  [all[tiddlers]prefix[$:/Storage/TiddlyFlashcards/DataTiddlers/]]
+  [all[tiddlers]prefix<get-data-prefix>]
   :filter[get[source]is[missing]]
 \end get-orphaned-tiddlers
 

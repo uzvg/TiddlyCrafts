@@ -4,6 +4,8 @@ tags: $:/tcf/TfcListHeaderBtns
 order: 4
 
 \procedure tcf-tfc-open-setting-btn()
+<!-- Core 5.4.1 has no public API for selecting nested ControlPanel tabs;
+     these state titles mirror $:/ControlPanel and $:/core/ui/ControlPanel/Settings. -->
 \procedure open-setting-actions()
 <$action-setfield
     $tiddler="$:/state/tab-1749438307"

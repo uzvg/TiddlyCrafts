@@ -5,6 +5,7 @@ code-body: yes
 
 <!-- Import ToAnki transformer -->
 \import [all[tiddlers+shadows]tag[$:/tcf/TfcTransformer]tag[ToAnki]!is[draft]]
+\import [[$:/plugins/uzvg/TiddlyFlashcards/actions/config]]
 
 \function array-reduce-step()
 	[<index>compare:number:eq[0]]
@@ -52,7 +53,7 @@ code-body: yes
 \end note-json-tail
 
 <$let
-	storageFolder="$:/Storage/TiddlyFlashcards/DataTiddlers/"
+	storageFolder=<<get-data-prefix>>
 	DeckMappingRules={{{ [[$:/config/TiddlyFlashcards/DeckMappingRules]get[text]] }}}
 	TagMappingRules={{{ [[$:/config/TiddlyFlashcards/TagMappingRules]get[text]] }}}>
 	<!-- ------------------------------Wikify All Flashcards of model-version 1.0------------------------------ -->

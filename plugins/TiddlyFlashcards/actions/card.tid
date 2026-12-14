@@ -17,8 +17,6 @@ code-body: yes
 		$timestamp="no"/>
 </$let>
 
-<!-- Remember which card is being edited so that save and focus know the mode -->
-<$action-setfield $tiddler=<<stateTiddler>> card-index=<<cardId>>/>
 \end action.edit-card
 
 <!-- ---------------- delete a card ---------------- -->

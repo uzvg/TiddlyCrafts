@@ -3,12 +3,15 @@ code-body: yes
 
 <!-- Editor input actions: field focus, click tracking and create-mode tab switching. -->
 
+<!--
+Context contract (provided by ui/card-editor.tid or ui/card.tid):
+	mode=create|edit, cardId (edit mode), modelTiddler, focusStateTiddler,
+	tabsStateTiddler (create mode), storyTiddler (create mode)
+-->
+
 <!-- ---------------- remember the clicked input ---------------- -->
 \procedure action.on-input-click()
-<%if [<stateTiddler>!is[tiddler]] %>
-	<$action-setfield $tiddler=<<stateTiddler>> text=<<default>>/>
-<% endif %>
-<$action-setfield $tiddler=<<stateTiddler>> focus-index=<<dom-data-tcf-tfc-input-index>>/>
+<$action-setfield $tiddler=<<focusStateTiddler>> focus-index=<<dom-data-tcf-tfc-input-index>>/>
 \end action.on-input-click
 
 <!-- ---------------- switch to next tab ---------------- -->
@@ -18,7 +21,8 @@ code-body: yes
 		get-tabs-list="[all[tiddlers+shadows]tag[$:/tcf/TfcModels]!is[draft]sort[order]]"
 		nextTab={{{ [subfilter<get-tabs-list>after<modelTiddler>] }}}>
 		<%if [<nextTab>!is[blank]] %>
-			<$action-setfield $tiddler=<<stateTiddler>> text=<<nextTab>> focus-index="1"/>
+			<$action-setfield $tiddler=<<tabsStateTiddler>> text=<<nextTab>>/>
+			<$action-setfield $tiddler=<<focusStateTiddler>> focus-index="1"/>
 		<% else %>
 			<<action.focus-input nth="1">>
 		<% endif %>
@@ -33,7 +37,8 @@ code-body: yes
 		get-tabs-list="[all[tiddlers+shadows]tag[$:/tcf/TfcModels]!is[draft]sort[order]]"
 		previousTab={{{ [subfilter<get-tabs-list>before<modelTiddler>] }}}>
 		<%if [<previousTab>!is[blank]] %>
-			<$action-setfield $tiddler=<<stateTiddler>> text=<<previousTab>> focus-index="1"/>
+			<$action-setfield $tiddler=<<tabsStateTiddler>> text=<<previousTab>>/>
+			<$action-setfield $tiddler=<<focusStateTiddler>> focus-index="1"/>
 		<% else %>
 			<<action.focus-input nth="1">>
 		<% endif %>
@@ -44,14 +49,12 @@ code-body: yes
 <!-- ---------------- focus on the nth input ---------------- -->
 \procedure action.focus-input(nth)
 <!-- In edit mode the editor lives inside a card container; in create mode inside the tiddler view -->
-<%if [<stateTiddler>get[card-index]!is[blank]] %>
-	<$let cardIndex={{{ [<stateTiddler>get[card-index]] }}}>
-		<$action-sendmessage
-			$message="tm-focus-selector"
-			$param=`.tcf-tfc-card-container[data-tcf-tfc-card-index="$(cardIndex)$"] [data-tcf-tfc-input-index="$(nth)$"] :is(input, textarea)`
-			focusVisible="true"
-			preventScroll="true"/>
-	</$let>
+<%if [<mode>match[edit]] %>
+	<$action-sendmessage
+		$message="tm-focus-selector"
+		$param=`.tcf-tfc-card-container[data-tcf-tfc-card-index="$(cardId)$"] [data-tcf-tfc-input-index="$(nth)$"] :is(input, textarea)`
+		focusVisible="true"
+		preventScroll="true"/>
 <% else %>
 	<$action-sendmessage
 		$message="tm-focus-selector"
@@ -65,13 +68,10 @@ code-body: yes
 \procedure action.focus-next-input()
 <$let
 	inputCount={{{ [<modelTiddler>get[fields-list]enlist-input[]count[]] }}}
-	currentIndex={{{ [<stateTiddler>get[focus-index]else[1]] }}}
+	currentIndex={{{ [<focusStateTiddler>get[focus-index]else[1]] }}}
 	nextIndex={{{ [<currentIndex>add[1]compare:number:lt<inputCount>else<inputCount>] }}}>
-	<%if [<stateTiddler>!is[tiddler]] %>
-		<$action-setfield $tiddler=<<stateTiddler>> text=<<default>>/>
-	<% endif %>
 	<%if [<currentIndex>compare:number:ne<nextIndex>] %>
-		<$action-setfield $tiddler=<<stateTiddler>> focus-index=<<nextIndex>>/>
+		<$action-setfield $tiddler=<<focusStateTiddler>> focus-index=<<nextIndex>>/>
 	<% endif %>
 	<<action.focus-input nth=<<nextIndex>>>>
 </$let>
@@ -81,13 +81,10 @@ code-body: yes
 \procedure action.focus-previous-input()
 <$let
 	inputCount={{{ [<modelTiddler>get[fields-list]enlist-input[]count[]] }}}
-	currentIndex={{{ [<stateTiddler>get[focus-index]] }}}
+	currentIndex={{{ [<focusStateTiddler>get[focus-index]] }}}
 	previousIndex={{{ [<currentIndex>subtract[1]compare:number:gt[1]else[1]] }}}>
-	<%if [<stateTiddler>!is[tiddler]] %>
-		<$action-setfield $tiddler=<<stateTiddler>> text=<<default>>/>
-	<% endif %>
 	<%if [<currentIndex>compare:number:ne<previousIndex>] %>
-		<$action-setfield $tiddler=<<stateTiddler>> focus-index=<<previousIndex>>/>
+		<$action-setfield $tiddler=<<focusStateTiddler>> focus-index=<<previousIndex>>/>
 	<% endif %>
 	<<action.focus-input nth=<<previousIndex>>>>
 </$let>

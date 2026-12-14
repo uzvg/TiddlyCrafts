@@ -7,7 +7,8 @@ code-body: yes
     tabsList="[all[tiddlers+shadows]tag[$:/tcf/TfcModels]!is[draft]sort[order]]"
     default={{{ [subfilter<tabsList>first[]] }}}
     template="$:/plugins/uzvg/TiddlyFlashcards/ui/create-editor"
-    explicitStateTiddler={{{ [[$:/state/TiddlyFlashcards/tcf-tfc-creator-tabs/]addsuffix<identifier>] }}}>
+    explicitStateTiddler={{{ [[$:/state/TiddlyFlashcards/tcf-tfc-creator-tabs/]addsuffix<identifier>] }}}
+    focusStateTiddler={{{ [[$:/state/TiddlyFlashcards/tcf-tfc-create-editor/]addsuffix<identifier>] }}}>
 
     <$transclude $variable="tabs"
         tabsList=<<tabsList>>

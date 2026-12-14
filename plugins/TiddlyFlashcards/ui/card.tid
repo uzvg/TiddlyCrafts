@@ -1,17 +1,11 @@
 title: $:/plugins/uzvg/TiddlyFlashcards/ui/card
 code-body: yes
 
-\procedure tcf-tfc-card-buttons()
+\procedure tcf-tfc-card-buttons(mode)
 <div class="tcf-tfc-card-btns">
-  <% if [<storeTiddler>is[tiddler]] %>
-    <$list filter="[all[tiddlers+shadows]tag[$:/tcf/TfcBtns]tcf-tfc-mode[edit]sort[order]]">
-      <$transclude $tiddler=<<currentTiddler>>/>
-    </$list>
-  <% else %>
-    <$list filter="[all[tiddlers+shadows]tag[$:/tcf/TfcBtns]tcf-tfc-mode[display]sort[order]]">
-      <$transclude $tiddler=<<currentTiddler>>/>
-    </$list>
-  <% endif %>
+  <$list filter="[all[tiddlers+shadows]tag[$:/tcf/TfcBtns]tcf-tfc-mode<mode>sort[order]]">
+    <$transclude $tiddler=<<currentTiddler>>/>
+  </$list>
 </div>
 \end tcf-tfc-card-buttons
 
@@ -39,6 +33,7 @@ code-body: yes
 
 \import [[$:/plugins/uzvg/TiddlyFlashcards/ui/card-editor]]
 
+<$let mode={{{ [<storeTiddler>is[tiddler]then[edit]else[display]] }}}>
 <div
   class="tcf-tfc-card-container"
   data-tcf-tfc-card-index=`$(cardId)$`
@@ -48,18 +43,21 @@ code-body: yes
     <<cardId>>
   </div>
 
-  <<tcf-tfc-card-buttons>>
+  <<tcf-tfc-card-buttons mode=<<mode>>>>
 
-  <%if [<storeTiddler>is[tiddler]] %>
+  <%if [<mode>match[edit]] %>
     <<tcf-tfc-card-editor
       modelTiddler=<<modelTiddler>>
       storeTiddler=<<storeTiddler>>
       refreshTiddler=<<refreshTiddler>>
-      stateTiddler=<<stateTiddler>>
+      focusStateTiddler=<<focusStateTiddler>>
+      tabsStateTiddler=""
       dataTiddler=<<dataTiddler>>
-      mode="edit">>
+      mode="edit"
+      cardId=<<cardId>>>>
   <% else %>
     <<tcf-tfc-card-display cardId=<<cardId>> cardData=<<cardData>>>>
   <% endif %>
 </div>
+</$let>
 \end tcf-tfc-card

@@ -8,6 +8,8 @@ code-body: yes
     modelTiddler=<<currentTab>>
     storeTiddler={{{ [<qualify $:/temp/volatile/TiddlyFlashcards>] }}}
     refreshTiddler={{{ [<qualify $:/temp/TiddlyFlashcards/refresh>] }}}
-    stateTiddler=<<explicitStateTiddler>>
+    focusStateTiddler=<<focusStateTiddler>>
+    tabsStateTiddler=<<explicitStateTiddler>>
     dataTiddler={{{ [[$:/Storage/TiddlyFlashcards/DataTiddlers/]addsuffix<identifier>] }}}
-    mode="create">>
+    mode="create"
+    cardId="">>

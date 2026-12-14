@@ -3,6 +3,12 @@ code-body: yes
 
 <!-- Draft lifecycle of the card editor: write the draft into the data tiddler, or throw it away. -->
 
+<!--
+Context contract (provided by ui/card-editor.tid or ui/card.tid):
+	mode=create|edit, cardId (edit mode), modelTiddler, dataTiddler,
+	storeTiddler, refreshTiddler, focusStateTiddler, storyTiddler
+-->
+
 <!-- Write one note into the data tiddler -->
 \widget $action.set-note(dataTiddler,noteId,noteData)
 \function get-target-data() [<dataTiddler>get[text]else[]jsonset:json<noteId>,<noteData>format:json[2]]
@@ -51,10 +57,9 @@ code-body: yes
 	-[function[get-valid-fields]]
 \end get-invalid-fields
 
-<!-- In edit mode the card id was recorded when the edit button was clicked;
-     in create mode the note id is the creation timestamp of the store tiddler. -->
+<!-- Edit mode uses the explicit card id; create mode uses the store creation timestamp. -->
 \function get-note-id()
-	[<stateTiddler>get[card-index]]
+	[<mode>match[edit]then<cardId>]
 	:else[<storeTiddler>get[created]format:date[YYYY0MM0DD0hh0mm0ss0XXX]]
 \end get-note-id
 
@@ -89,7 +94,7 @@ code-body: yes
 		noteData=<<get-note-data>>/>
 
 	<<action.clear-draft>>
-	<% if [<stateTiddler>get[card-index]!is[blank]] %>
+	<% if [<mode>match[edit]] %>
 		<<tcf-tfc-notify "Card updated.">>
 	<% else %>
 		<<tcf-tfc-notify "Card created.">>

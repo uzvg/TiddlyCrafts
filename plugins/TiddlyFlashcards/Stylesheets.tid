@@ -691,6 +691,29 @@ type: text/css
 }
 
 /* ==========================================================================
+   Panel toggle
+   ========================================================================== */
+
+.tcf-tfc-panel-toggle {
+  display: flex;
+  justify-content: flex-end;
+
+  margin-block-start: 0.75em;
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+
+    & svg.tc-image-button {
+      width: 1em;
+      height: 1em;
+      fill: currentColor;
+    }
+  }
+}
+
+/* ==========================================================================
    Cloze
    ========================================================================== */
 

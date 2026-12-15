@@ -3,17 +3,30 @@ tags: $:/tags/ViewTemplate
 list-after: $:/core/ui/ViewTemplate/body
 code-body: yes
 
-\import [[$:/plugins/uzvg/TiddlyFlashcards/ui/editor-tabs]]
-
-\import [[$:/plugins/uzvg/TiddlyFlashcards/ui/card-list]]
-
 <$let
     configTiddler="$:/config/TiddlyFlashcards/DisplayFilter"
     displaySubfilter={{{ [<configTiddler>get[text]] }}}>
     <% if [<storyTiddler>!has[tcf-tfc-hide]subfilter<displaySubfilter>] %>
 
-        <<tcf-tfc-editor-tabs>>
-        <<tcf-tfc-card-list-panel>>
+        <$let
+            identifier={{{ [<storyTiddler>get[created]] }}}
+            panelStateTiddler={{{ [[$:/state/TiddlyFlashcards/tcf-tfc-cards-previewer/]addsuffix<identifier>] }}}
+            panelOpen={{{ [<panelStateTiddler>get[panel-open]] }}}
+            panelIcon={{{ [<panelOpen>match[yes]then[$:/plugins/uzvg/TiddlyFlashcards/icons/CardsStarOutlinedFill]else[$:/plugins/uzvg/TiddlyFlashcards/icons/CardsStarOutlined]] }}}>
+            <div class="tcf-tfc-panel-toggle">
+                <$button
+                    setTitle=<<panelStateTiddler>>
+                    setField="panel-open"
+                    setTo={{{ [<panelOpen>match[yes]then[]else[yes]] }}}
+                    tooltip={{{ [<panelOpen>match[yes]then[Hide flashcards]else[Show flashcards]] }}}>
+                    <$transclude $tiddler=<<panelIcon>>/>
+                    Flashcards
+                </$button>
+            </div>
+            <% if [<panelOpen>match[yes]] %>
+                <$transclude $tiddler="$:/plugins/uzvg/TiddlyFlashcards/ui/panel"/>
+            <% endif %>
+        </$let>
 
     <% endif %>
 </$let>

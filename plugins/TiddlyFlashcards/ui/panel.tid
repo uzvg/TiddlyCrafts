@@ -1,0 +1,8 @@
+title: $:/plugins/uzvg/TiddlyFlashcards/ui/panel
+code-body: yes
+
+\import [[$:/plugins/uzvg/TiddlyFlashcards/ui/editor-tabs]]
+\import [[$:/plugins/uzvg/TiddlyFlashcards/ui/card-list]]
+
+<<tcf-tfc-editor-tabs>>
+<<tcf-tfc-card-list-panel>>

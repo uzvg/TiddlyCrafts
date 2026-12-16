@@ -3,11 +3,11 @@ tags: $:/tags/ViewTemplate
 list-after: $:/core/ui/ViewTemplate/body
 code-body: yes
 
+\whitespace trim
 <$let
     configTiddler="$:/config/TiddlyFlashcards/DisplayFilter"
     displaySubfilter={{{ [<configTiddler>get[text]] }}}>
     <% if [<storyTiddler>!has[tcf-tfc-hide]subfilter<displaySubfilter>] %>
-
         <$let
             identifier={{{ [<storyTiddler>get[created]] }}}
             panelStateTiddler={{{ [[$:/state/TiddlyFlashcards/tcf-tfc-cards-previewer/]addsuffix<identifier>] }}}
@@ -24,9 +24,10 @@ code-body: yes
                 </$button>
             </div>
             <% if [<panelOpen>match[yes]] %>
-                <$transclude $tiddler="$:/plugins/uzvg/TiddlyFlashcards/ui/panel"/>
+                <div class="tcf-tfc-panel">
+                    <$transclude $tiddler="$:/plugins/uzvg/TiddlyFlashcards/ui/panel"/>
+                </div>
             <% endif %>
         </$let>
-
     <% endif %>
 </$let>

@@ -694,11 +694,14 @@ type: text/css
    Panel toggle
    ========================================================================== */
 
+.tcf-tfc-panel .tc-tab-buttons {
+  padding-top: 0;
+}
+
 .tcf-tfc-panel-toggle {
   display: flex;
   justify-content: flex-end;
-
-  margin-block-start: 0.75em;
+  <!-- margin-block-start: 0.75em; -->
 
   button {
     display: inline-flex;
